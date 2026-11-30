@@ -589,6 +589,26 @@
 @media(min-width:800px){#home #tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){#home .atlas-intro{grid-template-columns:1fr}.atlas-globe{display:none}.atlas-paths{grid-template-columns:1fr}.atlas-paths a{grid-template-columns:auto 1fr;column-gap:12px;padding:14px}.atlas-icon{grid-row:span 2}.atlas-paths small{grid-column:2}.atlas-arrow{right:12px}}
 @media(prefers-reduced-motion:reduce){.atlas-paths a{transition:none}.atlas-paths a:hover{transform:none}}
+
+  /* Inimi pentru modul 3 vieți */
+  .ticks.hearts { gap: 10px; justify-content: flex-start; }
+  .heart { width: 44px; height: 41px; display: inline-block; position: relative; }
+  .heart svg { width: 100%; height: 100%; overflow: visible; display: block; }
+  .heart .empty path { fill: color-mix(in srgb, var(--rule) 70%, transparent); stroke: var(--rule-strong); stroke-width: 2px; stroke-dasharray: 3 3; stroke-linejoin: round; }
+  .heart .full path:first-child, .heart .hl path:first-child, .heart .hr path:first-child { fill: var(--red); stroke: var(--red-d); stroke-width: 1.6px; stroke-linejoin: round; }
+  .heart .shine { fill: none; stroke: rgba(255, 255, 255, 0.8); stroke-width: 2px; stroke-linecap: round; }
+  .heart .hl, .heart .hr { opacity: 0; transform-box: fill-box; }
+  .heart .empty { opacity: 0; }
+  .heart:not(.lost) .full { animation: heartbeat 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .heart.lost .full { display: none; }
+  .heart.lost .empty { animation: heartEmpty 0.4s 0.95s ease forwards; }
+  .heart.lost .hl { animation: breakL 1s ease-in forwards; transform-origin: 100% 50%; }
+  .heart.lost .hr { animation: breakR 1s ease-in forwards; transform-origin: 0% 50%; }
+  @keyframes heartbeat { 0%, 60%, 100% { transform: scale(1); } 70% { transform: scale(1.12); } 80% { transform: scale(0.97); } 88% { transform: scale(1.07); } }
+  @keyframes breakL { 0% { opacity: 1; transform: none; } 25% { opacity: 1; transform: translate(-1px, 0) rotate(-4deg); } 100% { opacity: 0; transform: translate(-9px, 22px) rotate(-38deg); } }
+  @keyframes breakR { 0% { opacity: 1; transform: none; } 25% { opacity: 1; transform: translate(1px, 0) rotate(4deg); } 100% { opacity: 0; transform: translate(9px, 22px) rotate(38deg); } }
+  @keyframes heartEmpty { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .heart:not(.lost) .full { animation: none; } .heart.lost .hl, .heart.lost .hr { animation: none; opacity: 0; } .heart.lost .empty { animation: none; opacity: 1; } }
 </style>
 </head>
 <body>
@@ -1519,12 +1539,32 @@
     } finally { noMemory = snm; }
   }
   function buildViata() { viataSeen = {}; return viataBatch(); }
+  var HEART = 'M16 27.5C16 27.5 2 18.2 2 9.6C2 5 5.4 2 9.4 2C12.4 2 14.9 3.8 16 6.3C17.1 3.8 19.6 2 22.6 2C26.6 2 30 5 30 9.6C30 18.2 16 27.5 16 27.5Z';
+  function heartEl() {
+    var sp = document.createElement('span'); sp.className = 'heart';
+    var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 32 30'); svg.setAttribute('aria-hidden', 'true');
+    if (!document.getElementById('hcL')) {
+      var d = document.createElementNS(NS, 'svg'); d.setAttribute('width', 0); d.setAttribute('height', 0); d.style.position = 'absolute'; d.setAttribute('aria-hidden', 'true');
+      var df = document.createElementNS(NS, 'defs');
+      [['hcL', '0,0 16,0 12.5,8 18,14 13,20 16.5,31 0,31'], ['hcR', '16,0 32,0 32,31 16.5,31 13,20 18,14 12.5,8']].forEach(function (c) {
+        var cp = document.createElementNS(NS, 'clipPath'), pg = document.createElementNS(NS, 'polygon');
+        cp.setAttribute('id', c[0]); pg.setAttribute('points', c[1]); cp.appendChild(pg); df.appendChild(cp);
+      });
+      d.appendChild(df); document.body.appendChild(d);
+    }
+    function mk(cls, clip) {
+      var g = document.createElementNS(NS, 'g'); g.setAttribute('class', cls);
+      if (clip) g.setAttribute('clip-path', 'url(#' + clip + ')');
+      var p = document.createElementNS(NS, 'path'); p.setAttribute('d', HEART); g.appendChild(p);
+      if (cls !== 'empty') { var h = document.createElementNS(NS, 'path'); h.setAttribute('d', 'M7 8.5C7 6.8 8.3 5.6 10 5.6'); h.setAttribute('class', 'shine'); g.appendChild(h); }
+      svg.appendChild(g);
+    }
+    mk('empty'); mk('full'); mk('hl', 'hcL'); mk('hr', 'hcR');
+    sp.appendChild(svg); return sp;
+  }
   function renderLives() {
     var t = $('ticks').children;
-    for (var i = 0; i < t.length; i++) t[i].className = 'tick ' + (i < S.lives ? 'good' : 'bad');
-    var h = '';
-    for (var j = 0; j < 3; j++) h += j < S.lives ? '♥' : '♡';
-    $('st-lives-v').textContent = h;
+    for (var i = 0; i < t.length; i++) t[i].classList.toggle('lost', i >= S.lives);
   }
 
   // ---------- steaguri ----------
@@ -2547,10 +2587,11 @@
     S = o;
     S.i = 0; S.score = 0; S.streak = 0; S.results = []; S.wrong = []; S.answered = false; S.sent = false;
     S.t0 = Date.now(); S.finishMs = 0; S.sfxDone = false; S.lives = 3; S.speedXp = 0; S.newKnown = 0; S.limit = 0;
-    $('st-q').hidden = !!S.endless; $('st-lives').hidden = !S.endless;
+    $('st-q').hidden = !!S.endless; $('st-lives').hidden = true;
     renderOppBar();
-    var t = $('ticks'); t.textContent = '';
-    (S.endless ? [0, 1, 2] : S.rounds).forEach(function () { var d = document.createElement('span'); d.className = 'tick'; t.appendChild(d); });
+    var t = $('ticks'); t.textContent = ''; t.className = S.endless ? 'ticks hearts' : 'ticks';
+    if (S.endless) for (var hh = 0; hh < 3; hh++) t.appendChild(heartEl());
+    else S.rounds.forEach(function () { var d = document.createElement('span'); d.className = 'tick'; t.appendChild(d); });
     if (S.endless) renderLives();
     $('st-total').textContent = S.rounds.length;
     track('start', { joc: S.mode === 'daily' ? 'zilnic' : S.mode === 'repeat' ? 'repetare' : S.mode === 'duel' ? 'duel' : S.id });
