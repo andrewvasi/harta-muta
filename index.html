@@ -1173,23 +1173,82 @@
     if (audio && audio.state === 'suspended') { try { audio.resume(); } catch (e) {} }
     return audio;
   }
-  function tone(freq, start, dur, type, vol) {
-    var c = actx(); if (!c) return;
+  var master = null;
+  function bus() {
+    var c = actx(); if (!c) return null;
+    if (!master || master.__c !== c) {
+      try {
+        var comp = c.createDynamicsCompressor(); comp.connect(c.destination);
+        master = c.createGain(); master.gain.value = 0.9; master.connect(comp); master.__c = c;
+      } catch (e) { return null; }
+    }
+    return master;
+  }
+  // notă cu glisare opțională de înălțime (end) și vibrato ușor (vib)
+  function tone(freq, start, dur, type, vol, end, vib) {
+    var c = actx(), out = bus(); if (!c || !out) return;
     try {
       var o = c.createOscillator(), g = c.createGain(), t = c.currentTime + start;
-      o.type = type || 'sine'; o.frequency.value = freq;
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(freq, t);
+      if (end) o.frequency.exponentialRampToValueAtTime(end, t + dur * 0.9);
+      if (vib) {
+        var l = c.createOscillator(), lg = c.createGain();
+        l.frequency.value = 7; lg.gain.value = freq * 0.02; l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(t + dur + 0.05);
+      }
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(vol || 0.15, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(vol || 0.15, t + 0.015);
       g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o.connect(g); g.connect(c.destination);
+      o.connect(g); g.connect(out);
       o.start(t); o.stop(t + dur + 0.03);
     } catch (e) {}
   }
-  function sfx(kind) {
+  function noise(start, dur, vol, hp) {
+    var c = actx(), out = bus(); if (!c || !out) return;
+    try {
+      var n = Math.floor(c.sampleRate * dur), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+      var src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), t = c.currentTime + start;
+      src.buffer = buf; f.type = 'highpass'; f.frequency.value = hp || 3000;
+      g.gain.setValueAtTime(vol || 0.05, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      src.connect(f); f.connect(g); g.connect(out); src.start(t);
+    } catch (e) {}
+  }
+  var PENTA = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66];
+  function sfx(kind, streak) {
     if (muted) return;
-    if (kind === 'ok') { tone(660, 0, 0.12, 'sine'); tone(880, 0.1, 0.2, 'sine'); }
-    else if (kind === 'no') { tone(200, 0, 0.22, 'sawtooth', 0.09); tone(150, 0.13, 0.28, 'sawtooth', 0.09); }
-    else if (kind === 'win') { tone(523, 0, 0.12, 'triangle'); tone(659, 0.12, 0.12, 'triangle'); tone(784, 0.24, 0.3, 'triangle'); }
+    if (kind === 'ok') {
+      var i = Math.min(Math.max((streak || 1) - 1, 0), 5), f = PENTA[i];
+      tone(380, 0, 0.09, 'sine', 0.12, 900);                       // „pop” de bulă
+      tone(f, 0.05, 0.28, 'triangle', 0.16);
+      tone(f * 1.25, 0.12, 0.28, 'triangle', 0.13);
+      tone(f * 1.5, 0.19, 0.4, 'triangle', 0.13);
+      tone(f * 2, 0.19, 0.35, 'sine', 0.05);
+      if ((streak || 0) >= 3) { tone(f * 3, 0.3, 0.2, 'sine', 0.04); noise(0.22, 0.18, 0.03, 6000); }
+    } else if (kind === 'no') {
+      tone(330, 0, 0.32, 'sine', 0.16, 170);                        // „boing” care cade
+      tone(247, 0.1, 0.34, 'triangle', 0.1, 130, true);
+    } else if (kind === 'win') {
+      [523.25, 659.25, 783.99, 1046.5].forEach(function (n, k) { tone(n, k * 0.1, 0.22, 'triangle', 0.15); });
+      tone(1046.5, 0.45, 0.7, 'triangle', 0.14); tone(783.99, 0.45, 0.7, 'triangle', 0.1); tone(659.25, 0.45, 0.7, 'triangle', 0.1);
+      noise(0.45, 0.5, 0.035, 7000);
+    } else if (kind === 'sad') {
+      [392, 370, 349, 330].forEach(function (n, k) { tone(n, k * 0.22, 0.34, 'triangle', 0.12, n * 0.97, true); });
+    } else if (kind === 'combo') {
+      [1046.5, 1318.5, 1568, 2093].forEach(function (n, k) { tone(n, k * 0.055, 0.18, 'sine', 0.09); });
+      noise(0, 0.25, 0.04, 6500);
+    } else if (kind === 'level') {
+      [392, 523.25, 659.25, 783.99, 1046.5, 1318.5].forEach(function (n, k) { tone(n, k * 0.09, 0.3, 'triangle', 0.14); tone(n * 2, k * 0.09, 0.2, 'sine', 0.04); });
+      noise(0.5, 0.6, 0.04, 6000);
+    } else if (kind === 'start') {
+      tone(523.25, 0, 0.12, 'triangle', 0.12); tone(783.99, 0.1, 0.22, 'triangle', 0.13);
+    } else if (kind === 'tick') {
+      tone(1200, 0, 0.04, 'square', 0.035);
+    } else if (kind === 'go') {
+      tone(880, 0, 0.35, 'triangle', 0.16); tone(1318.5, 0, 0.35, 'sine', 0.07);
+    } else if (kind === 'tap') {
+      tone(720, 0, 0.05, 'sine', 0.06, 520);
+    }
   }
   function renderSound() {
     var b = $('snd');
@@ -1833,7 +1892,7 @@
   function celebrate(el) {
     var n = S.streak >= 3 ? 46 : 18;
     burstAt(el, n, S.streak >= 3 ? 1.25 : 0.9);
-    if (COMBOS.indexOf(S.streak) !== -1) toast('🔥 ' + S.streak + ' la rând!');
+    if (COMBOS.indexOf(S.streak) !== -1) { toast('🔥 ' + S.streak + ' la rând!'); setTimeout(function () { sfx('combo'); }, 350); }
   }
   function countUp(el, n) {
     if (REDUCED || n < 2) { el.textContent = n; return; }
@@ -1913,7 +1972,9 @@
       var l = left();
       fill.style.width = (100 * l / (S.limit * 1000)) + '%';
       box.classList.toggle('low', l < 3000);
-      $('tlabel').textContent = Math.ceil(l / 1000) + ' s';
+      var sec = Math.ceil(l / 1000);
+      if (sec !== S.lastSec) { S.lastSec = sec; if (sec > 0 && sec <= 3) sfx('tick'); }
+      $('tlabel').textContent = sec + ' s';
     };
     paint();
     tmr.id = setInterval(function () {
@@ -2279,6 +2340,7 @@
     $('st-total').textContent = S.rounds.length;
     track('start', { joc: S.mode === 'daily' ? 'zilnic' : S.mode === 'repeat' ? 'repetare' : S.mode === 'duel' ? 'duel' : S.id });
     show('play');
+    sfx('start');
     var need = null;
     o.rounds.forEach(function (r) { if (r.map) need = r.map.src; });
     if (!need) { renderRound(); return; }
@@ -2354,7 +2416,7 @@
     S.answered = true;
     S.results[S.i] = ok;
     if (ok) { S.score++; S.streak++; } else { S.streak = 0; S.wrong.push(r); }
-    sfx(ok ? 'ok' : 'no');
+    sfx(ok ? 'ok' : 'no', S.streak);
     stopTimer();
     var extra = '';
     if (ok && S.limit) {
@@ -2473,7 +2535,7 @@
     if (kc >= 50) award('col50', bag);
     if (kc >= COUNTRIES.length) award('col194', bag);
     var xr = addXp(xpGain);
-    if (xr.leveled) setTimeout(function () { toast('⭐ Nivel nou: ' + LEVELS[xr.level][1] + '!'); confetti(innerWidth / 2, innerHeight * 0.3, 80, 1.5); }, 900);
+    if (xr.leveled) setTimeout(function () { sfx('level'); toast('⭐ Nivel nou: ' + LEVELS[xr.level][1] + '!'); confetti(innerWidth / 2, innerHeight * 0.3, 80, 1.5); }, 900);
     S.xpText = '+' + xpGain + ' XP' + (S.speedXp ? ' (viteză ' + S.speedXp + ')' : '') + (S.newKnown ? ' · ' + S.newKnown + ' țări noi în colecție' : '') + ' · ' + (xr.leveled ? 'Nivel nou: ' + LEVELS[xr.level][1] + '!' : LEVELS[xr.level][1] + ', ' + xr.xp + ' XP');
     $('end-xp').textContent = S.xpText; $('end-xp').hidden = xpGain === 0 && !xr.leveled;
     $('end-rec').textContent = rec;
@@ -2490,7 +2552,7 @@
 
     track('final', { joc: S.mode === 'daily' ? 'zilnic' : S.mode === 'repeat' ? 'repetare' : S.mode === 'duel' ? 'duel' : S.id, scor: score });
     var isDuel = S.mode === 'duel' && !!D;
-    if (isDuel) { duelProgress(true); } else sfx(score >= total * 0.6 ? 'win' : 'no');
+    if (isDuel) { duelProgress(true); } else sfx(score >= total * 0.6 ? 'win' : 'sad');
     show('end');
     if (!isDuel) endFx(score, total, S.endless);
     $('duel-end').hidden = true;
@@ -2677,8 +2739,8 @@
     var n = 3;
     var tick = function () {
       if (!D) return;
-      if (n === 0) { D.countdown = ''; track('duel-start', { joc: entry.k }); begin(o); return; }
-      D.countdown = entry.label + ' · începe în ' + n + '…';
+      if (n === 0) { sfx('go'); D.countdown = ''; track('duel-start', { joc: entry.k }); begin(o); return; }
+      D.countdown = entry.label + ' · începe în ' + n + '…'; sfx('tick');
       renderRoom(); n--;
       countdownTimer = setTimeout(tick, 1000);
     };
@@ -2722,7 +2784,7 @@
     $('duel-verdict').textContent = v;
     $('duel-rematch').disabled = !!o.left;
     if (o.done && !S.sfxDone) {
-      S.sfxDone = true; sfx(S.score >= o.score ? 'win' : 'no');
+      S.sfxDone = true; sfx(S.score >= o.score ? 'win' : 'sad');
       if (S.score > o.score || (S.score === o.score && S.finishMs < o.ms)) { addXp(25); $('end-xp').textContent += ' · +25 XP pentru victorie'; }
     }
   }
@@ -2738,6 +2800,10 @@
   $('cont-back').addEventListener('click', renderHome);
   $('col-back').addEventListener('click', renderHome);
   $('hello-box').addEventListener('click', renderHello);
+  document.addEventListener('pointerdown', function (e) {
+    var t = e.target.closest ? e.target.closest('.btn, .tile, .tab, .chip, .mbtn, .link, .seg label') : null;
+    if (t && !t.disabled) sfx('tap');
+  });
   fillMascots();
   if (!REDUCED) window.addEventListener('pointermove', lookAt);
   $('tmr').addEventListener('click', function () { timerOn = !timerOn; store.set('hm-timer', timerOn ? '1' : '0'); renderTimerChip(); });
