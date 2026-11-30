@@ -6,7 +6,7 @@ const bank=[
 {c:'Europa',q:'Numește un stat membru al Uniunii Europene.',rows:[['România',10],['Franța',10],['Germania',10],['Italia',10],['Spania',10],['Polonia',20],['Grecia',20],['Ungaria',20],['Portugalia',30],['Austria',30],['Belgia',30],['Țările de Jos',30,'Olanda'],['Suedia',30],['Danemarca',40],['Finlanda',40],['Irlanda',40],['Bulgaria',40],['Cehia',50,'Republica Cehă'],['Croația',60],['Slovacia',70],['Slovenia',80],['Lituania',80],['Letonia',90],['Estonia',90],['Luxemburg',90,'Luxembourg'],['Cipru',90],['Malta',100]]},
 {c:'Hidrografie',q:'Numește un stat traversat sau mărginit de Dunăre.',rows:[['România',10],['Ungaria',20],['Germania',20],['Austria',30],['Bulgaria',30],['Serbia',40],['Slovacia',70],['Croația',80],['Ucraina',90],['Republica Moldova',100,'Moldova']]},
 {c:'România',q:'Numește un județ al României care se învecinează cu Ucraina.',rows:[['Suceava',10],['Maramureș',20],['Botoșani',40],['Satu Mare',60],['Tulcea',100]]},
-{c:'Europa',q:'Numește un stat european fără ieșire la mare (inclusiv microstate și Kosovo).',rows:[['Elveția',10,'Switzerland'],['Austria',20],['Ungaria',20],['Cehia',30,'Republica Cehă'],['Slovacia',40],['Serbia',40],['Belarus',50,'Bielorusia'],['Republica Moldova',50,'Moldova'],['Macedonia de Nord',70],['Luxemburg',80,'Luxembourg'],['Andorra',80],['San Marino',90],['Liechtenstein',100,'Lichtenstein'],['Vatican',90,'Cetatea Vaticanului','Statul Cetății Vaticanului'],['Kosovo',80]]},
+{c:'Europa',q:'Numește un stat european fără ieșire la mare (inclusiv microstate și Kosovo).',rows:[['Elveția',10,'Switzerland'],['Austria',20],['Ungaria',20],['Cehia',30,'Republica Cehă'],['Slovacia',40],['Serbia',40],['Belarus',50,'Bielorusia'],['Republica Moldova',50,'Moldova'],['Macedonia de Nord',70],['Luxemburg',80,'Luxembourg'],['Andorra',80],['San Marino',90],['Liechtenstein',100,'Lichtenstein','Lichetein','Lichenstein','Lichtentein'],['Vatican',90,'Cetatea Vaticanului','Statul Cetății Vaticanului'],['Kosovo',80]]},
 {c:'Africa',q:'Numește un stat african traversat de Ecuator (inclusiv insule).',rows:[['Kenya',10],['Uganda',30],['Republica Democratică Congo',40,'RD Congo','R D Congo','Congo Kinshasa','Republica Democrată Congo'],['Republica Congo',60,'Congo Brazzaville','Republica Congoului'],['Gabon',70],['Somalia',80],['São Tomé și Príncipe',100,'Sao Tome si Principe','Sao Tome and Principe']]},
 {c:'America de Sud',q:'Numește un stat suveran din America de Sud.',rows:[['Brazilia',10],['Argentina',10],['Chile',20],['Peru',20],['Columbia',30,'Colombia'],['Venezuela',40],['Ecuador',50],['Bolivia',50],['Uruguay',60],['Paraguay',70],['Guyana',90],['Surinam',100,'Suriname']]},
 {c:'Europa',q:'Numește un stat care are litoral la Marea Baltică.',rows:[['Germania',10],['Suedia',20],['Polonia',20],['Danemarca',30],['Finlanda',40],['Rusia',50,'Federația Rusă'],['Estonia',80],['Letonia',90],['Lituania',100]]},
@@ -24,11 +24,33 @@ const bank=[
 {c:'Asia',q:'Numește un stat care se învecinează terestru cu Thailanda.',rows:[['Myanmar',10,'Birmania'],['Cambodgia',30],['Laos',60],['Malaysia',100,'Malaezia']]},
 {c:'România',q:'Numește un județ al României cu litoral la Marea Neagră.',rows:[['Constanța',10],['Tulcea',100]]},
 {c:'Europa',q:'Numește un stat din Benelux.',rows:[['Belgia',10],['Țările de Jos',30,'Olanda'],['Luxemburg',100]]},
-{c:'Asia',q:'Numește un stat suveran de pe Peninsula Coreeană.',rows:[['Coreea de Sud',10,'Republica Coreea'],['Coreea de Nord',100]]}
+{c:'Asia',q:'Numește un stat suveran de pe Peninsula Coreeană.',rows:[['Coreea de Sud',10,'Republica Coreea'],['Coreea de Nord',100]]},
+{"c":"Europa","q":"Numește un stat care are frontieră terestră cu România.","rows":[["Ungaria",10],["Bulgaria",15],["Republica Moldova",30,"Moldova"],["Ucraina",60],["Serbia",100]]},
+{"c":"Europa","q":"Numește un stat care are frontieră terestră cu Elveția.","rows":[["Franța",10],["Germania",15],["Italia",30],["Austria",60],["Liechtenstein",100,"Lichetein","Lichtenstein"]]},
+{"c":"Europa","q":"Numește un stat cu litoral la Marea Neagră.","rows":[["România",10],["Turcia",15],["Bulgaria",30],["Ucraina",60],["Rusia",85],["Georgia",100]]},
+{"c":"Europa","q":"Numește un stat care se învecinează terestru cu Austria.","rows":[["Germania",10],["Italia",15],["Ungaria",30],["Elveția",30],["Cehia",60],["Slovacia",85],["Slovenia",85],["Liechtenstein",100,"Lichetein","Lichtenstein"]]},
+{"c":"Africa","q":"Numește un stat care se învecinează terestru cu Egiptul.","rows":[["Libia",10],["Israel",60],["Sudan",100]]},
+{"c":"America","q":"Numește un stat suveran cu frontieră terestră cu Mexicul.","rows":[["Statele Unite ale Americii",10,"SUA","Statele Unite","USA"],["Guatemala",60],["Belize",100]]},
+{"c":"Asia","q":"Numește un stat cu frontieră terestră cu Mongolia.","rows":[["China",10],["Rusia",100]]},
+{"c":"Europa","q":"Numește un stat baltic.","rows":[["Lituania",10],["Letonia",60],["Estonia",100]]},
+{"c":"Asia","q":"Numește un stat cu frontieră terestră cu Vietnamul.","rows":[["China",10],["Cambodgia",60],["Laos",100]]},
+{"c":"Africa","q":"Numește un stat cu frontieră terestră cu Kenya.","rows":[["Tanzania",10],["Uganda",15],["Somalia",30],["Etiopia",60],["Sudanul de Sud",100,"Sudan de Sud"]]},
+{"c":"America de Sud","q":"Numește un stat cu frontieră terestră cu Argentina.","rows":[["Brazilia",10],["Chile",15],["Uruguay",30],["Paraguay",85],["Bolivia",100]]},
+{"c":"Asia","q":"Numește un stat cu frontieră terestră cu Nepalul.","rows":[["India",10],["China",100]]},
+{"c":"Europa","q":"Numește un stat cu frontieră terestră cu Grecia.","rows":[["Turcia",10],["Albania",30],["Bulgaria",60],["Macedonia de Nord",100]]},
+{"c":"Africa","q":"Numește un stat suveran cu frontieră terestră cu Marocul, în afara Saharei Occidentale.","rows":[["Algeria",10],["Spania",100]]},
+{"c":"Asia","q":"Numește un stat cu frontieră terestră cu Bangladesh.","rows":[["India",10],["Myanmar",100,"Birmania"]]},
+{"c":"Europa","q":"Numește un stat cu frontieră terestră cu Norvegia.","rows":[["Suedia",10],["Finlanda",60],["Rusia",100]]},
+{"c":"Africa","q":"Numește un stat cu frontieră terestră cu Rwanda.","rows":[["Uganda",10],["Tanzania",30],["Republica Democratică Congo",85,"RD Congo"],["Burundi",100]]},
+{"c":"America de Sud","q":"Numește un stat cu frontieră terestră cu Ecuadorul.","rows":[["Columbia",10,"Colombia"],["Peru",100]]},
+{"c":"Asia","q":"Numește un stat cu frontieră terestră cu Laos.","rows":[["China",10],["Vietnam",15],["Thailanda",30],["Cambodgia",60],["Myanmar",100,"Birmania"]]}
 ];
 const $=id=>document.getElementById(id);
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[-’']/g,' ').replace(/\s+/g,' ').trim();
-const match=(q,s)=>q.rows.find(r=>[r[0],...r.slice(2)].some(a=>norm(a)===norm(s)));
+function distance(a,b){const d=Array.from({length:a.length+1},(_,i)=>Array.from({length:b.length+1},(_,j)=>i===0?j:j===0?i:0));for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[a.length][b.length]}
+const compact=s=>norm(s).replace(/[^a-z0-9]/g,'');
+function match(q,s){const a=compact(s);if(!a)return;const candidates=q.rows.map(r=>({r,names:[r[0],...r.slice(2)].map(compact)}));const exact=candidates.filter(x=>x.names.includes(a));if(exact.length===1)return exact[0].r;if(exact.length>1||a.length<4)return;const scored=candidates.map(x=>({r:x.r,d:Math.min(...x.names.map(b=>{let limit=b.length<=4?0:b.length<=7?1:b.length<=11?2:3;let n=distance(a,b);return n<=limit&&n/Math.max(a.length,b.length)<=.28?n:Infinity}))})).sort((x,y)=>x.d-y.d);if(scored.length&&Number.isFinite(scored[0].d)&&(!scored[1]||scored[0].d<scored[1].d))return scored[0].r}
+
 let order=[],i=0,total=0,history=[],locked=false,sound=false,ctx;
 $('sound').onclick=()=>{sound=!sound;$('sound').setAttribute('aria-pressed',String(sound));$('sound').textContent=sound?'♪ Sunet pornit':'♪ Sunet oprit';if(sound)tone(40)};
 function tone(p){if(!sound)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();let n=p?[440,550,660,p>=80?880:740]:[220,165];n.forEach((f,j)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+j*.09;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.055,t);g.gain.exponentialRampToValueAtTime(.001,t+.17);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.18)})}catch(e){}}
@@ -38,7 +60,7 @@ const dayIndex=Math.floor(Date.parse(day+'T00:00:00Z')/86400000);
 let timer=0,deadline=0,preview=false;
 const tiers=[10,15,30,60,85,100];
 bank.forEach(q=>q.rows.forEach(r=>{r[1]=tiers.reduce((a,b)=>Math.abs(b-r[1])<Math.abs(a-r[1])?b:a)}));
-function dailyQuestions(){let a=bank.slice(),seed=17431;for(let j=a.length-1;j>0;j--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;let k=seed%(j+1);[a[j],a[k]]=[a[k],a[j]]}let offset=(dayIndex*7)%a.length;return Array.from({length:7},(_,j)=>a[(offset+j)%a.length])}
+function dailyQuestions(){let a=(day<'2026-12-01'?bank.slice(0,22):bank.slice()),seed=17431;for(let j=a.length-1;j>0;j--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;let k=seed%(j+1);[a[j],a[k]]=[a[k],a[j]]}let offset=(dayIndex*7)%a.length;return Array.from({length:7},(_,j)=>a[(offset+j)%a.length])}
 function readDaily(){try{return JSON.parse(localStorage.getItem(key)||'null')}catch(e){return null}}
 function saveDaily(status){try{localStorage.setItem(key,JSON.stringify({status,total,history}));return true}catch(e){return false}}
 function showDaily(){let d=readDaily();$('dailyInfo').textContent=day.split('-').reverse().join('.')+' · Aceleași întrebări pentru toți';if(d){$('beginDaily').disabled=true;$('dailyMessage').textContent=d.status==='done'?'Ai terminat provocarea: '+d.total+' / 700 P. Următoarea la 00:00 UTC.':'Ai început deja provocarea de azi. O nouă încercare nu este disponibilă.'}}
