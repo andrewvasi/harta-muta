@@ -310,6 +310,94 @@
   .foot a { color: var(--ink-soft); text-underline-offset: 3px; }
   .ad-slot { width: 100%; min-height: 90px; display: grid; gap: 4px; justify-items: stretch; overflow: hidden; }
   .ad-label { font: 500 0.7rem var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+
+  /* ===== Variantă caldă și jucăușă ===== */
+  :root {
+    --sea: #FFF1D6; --paper: #FFFBF1; --ink: #2B1D45; --ink-soft: #6A5A80;
+    --rule: #F3DDB0; --rule-strong: #D8B97A; --accent: #D01C62; --accent-ink: #FFFFFF;
+    --good: #11875A; --good-bg: #D8F4E4; --bad: #DC3030; --bad-bg: #FFE0DC;
+    --land: #FFFDF4; --land-dim: #E8D9B6; --water: #BFE3F2; --sun: #FFB300;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --sea: #1C1230; --paper: #2A1D42; --ink: #FBEFE0; --ink-soft: #BBAAD0;
+      --rule: #38274F; --rule-strong: #5D4780; --accent: #FF6FA8; --accent-ink: #2A1D42;
+      --good: #5ED9A2; --good-bg: #173A33; --bad: #FF7A72; --bad-bg: #4A2030;
+      --land: #5A4880; --land-dim: #2C2144; --water: #173553; --sun: #FFC933;
+    }
+  }
+  :root[data-theme="dark"] {
+    --sea: #1C1230; --paper: #2A1D42; --ink: #FBEFE0; --ink-soft: #BBAAD0;
+    --rule: #38274F; --rule-strong: #5D4780; --accent: #FF6FA8; --accent-ink: #2A1D42;
+    --good: #5ED9A2; --good-bg: #173A33; --bad: #FF7A72; --bad-bg: #4A2030;
+    --land: #5A4880; --land-dim: #2C2144; --water: #173553; --sun: #FFC933;
+  }
+  body {
+    background-image:
+      linear-gradient(180deg, color-mix(in srgb, var(--sun) 22%, transparent), transparent 420px),
+      radial-gradient(var(--rule-strong) 1.3px, transparent 1.6px);
+    background-size: auto, 26px 26px;
+    background-position: 0 0, 0 0;
+  }
+  .tile, .play, .end, .mapbox, .board, .badges-box { border-width: 2px; border-radius: 18px; box-shadow: 0 5px 0 var(--ink); }
+  .play, .end { box-shadow: 0 6px 0 var(--ink); }
+  .opt { border-width: 2px; border-radius: 14px; box-shadow: 0 3px 0 var(--ink); }
+  .opt:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 5px 0 var(--accent); border-color: var(--accent); }
+  .opt:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+  .opt.right, .opt.wrong, .opt.dim { box-shadow: none; }
+  .btn { border-radius: 14px; box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 55%, #000); transition: transform 0.1s ease, box-shadow 0.1s ease; }
+  .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 55%, #000); }
+  .btn.ghost { border-width: 2px; box-shadow: 0 3px 0 var(--ink); }
+  .btn.ghost:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+  .chip, .tab { border-width: 2px; box-shadow: 0 2px 0 var(--ink); }
+  .tab[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .tile { background: linear-gradient(160deg, color-mix(in srgb, var(--tc, var(--paper)) 38%, var(--paper)), var(--paper) 72%); transition: transform 0.14s ease, box-shadow 0.14s ease; }
+  .tile:hover:not(:disabled) { transform: translateY(-4px) rotate(-0.5deg); box-shadow: 0 9px 0 var(--accent); }
+  .tile:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
+  .tile .ico { width: 3.2rem; height: 3.2rem; border-radius: 16px; display: grid; place-items: center; font-size: 1.7rem; background: var(--tc, var(--rule)); border: 2px solid var(--ink); box-shadow: 0 3px 0 var(--ink); }
+  .tile:hover .ico { animation: wiggle 0.6s ease; }
+  .tile h2 { font-size: 1.5rem; }
+  .tile.daily { border-color: var(--ink); }
+  .tile .record { color: var(--accent); font-weight: 600; }
+  .streak { background: var(--accent); color: var(--accent-ink); }
+  .xpbar span { background: linear-gradient(90deg, var(--sun), var(--accent)); }
+  .tick { height: 10px; border-radius: 6px; }
+  .tick.now { background: var(--accent); animation: beat 1s ease-in-out infinite; }
+  .mapbox { background: var(--water); }
+  .brand svg { transition: transform 0.25s ease-out; }
+  .brand h1 { font-weight: 700; }
+
+  .strip:not(.all) .badge.locked { display: none; }
+  .strip .chip[aria-pressed="false"] { border-style: solid; color: var(--ink); }
+  .hello { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+  .hello-ico { font-size: 2rem; flex: none; animation: bob 3s ease-in-out infinite; }
+  .hello p { position: relative; background: var(--paper); border: 2px solid var(--ink); border-radius: 16px; padding: 0.7rem 1rem; font-weight: 600; box-shadow: 0 3px 0 var(--ink); animation: rise 0.4s ease both; }
+  .hello p::before { content: ''; position: absolute; left: -9px; top: 50%; width: 14px; height: 14px; background: var(--paper); border-left: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: translateY(-50%) rotate(45deg); }
+
+  #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
+  .toast { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 70; background: var(--ink); color: var(--sea); font: 700 1.05rem var(--f-display); padding: 0.7rem 1.3rem; border-radius: 999px; box-shadow: 0 5px 0 var(--accent); white-space: nowrap; }
+  .toast.show { animation: toastin 2.2s ease both; }
+
+  .play.enter .q, .play.enter .opt, .play.enter .flag { animation: rise 0.35s ease both; }
+  .play.enter .opt:nth-child(2) { animation-delay: 0.05s; }
+  .play.enter .opt:nth-child(3) { animation-delay: 0.1s; }
+  .play.enter .opt:nth-child(4) { animation-delay: 0.15s; }
+  .play.flash-ok { animation: glowok 0.55s ease; }
+  .play.flash-bad { animation: glowbad 0.45s ease; }
+  .fb-text { font-size: 1.1rem; }
+  .fact { border-radius: 0 12px 12px 0; background: color-mix(in srgb, var(--sun) 22%, var(--paper)); }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
+  @keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-12deg) scale(1.1); } 60% { transform: rotate(10deg) scale(1.1); } }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-5px) rotate(6deg); } }
+  @keyframes beat { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+  @keyframes toastin { 0% { opacity: 0; transform: translate(-50%, 20px) scale(0.9); } 12% { opacity: 1; transform: translate(-50%, 0) scale(1.08); } 20% { transform: translate(-50%, 0) scale(1); } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, 8px); } }
+  @keyframes glowok { 0% { box-shadow: 0 6px 0 var(--ink), 0 0 0 0 color-mix(in srgb, var(--good) 60%, transparent); } 40% { box-shadow: 0 6px 0 var(--ink), 0 0 0 12px color-mix(in srgb, var(--good) 30%, transparent); } 100% { box-shadow: 0 6px 0 var(--ink), 0 0 0 0 transparent; } }
+  @keyframes glowbad { 0% { box-shadow: 0 6px 0 var(--ink), 0 0 0 0 color-mix(in srgb, var(--bad) 60%, transparent); } 40% { box-shadow: 0 6px 0 var(--ink), 0 0 0 10px color-mix(in srgb, var(--bad) 28%, transparent); } 100% { box-shadow: 0 6px 0 var(--ink), 0 0 0 0 transparent; } }
+  @media (prefers-reduced-motion: reduce) {
+    .tile:hover .ico, .hello-ico, .hello p, .tick.now, .play.enter .q, .play.enter .opt, .play.enter .flag, .play.flash-ok, .play.flash-bad, .toast.show { animation: none; }
+    .brand svg { transition: none; }
+  }
 </style>
 </head>
 <body>
@@ -330,13 +418,18 @@
       </svg>
       <div>
         <h1>Harta Mută</h1>
-        <p class="coords">Jocuri de geografie · 46° N 25° E</p>
+        <p class="coords">Jocuri de geografie · hai să jucăm!</p>
       </div>
     </a>
   </header>
 
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="toast" id="toast" role="status" hidden></div>
+
   <!-- ECRAN: alegerea jocului -->
   <main id="home" class="wrap" style="gap:22px">
+    <div class="hello" id="hello-box" title="Atinge ca să schimbi mesajul"><span class="hello-ico" aria-hidden="true">🧭</span><p id="hello"></p></div>
+
     <p class="lead">Peste zece moduri de joc, cu <strong>zece întrebări</strong> fiecare. Gratuit și fără cont. Alege unul și vezi cât de bine știi harta.</p>
 
     <div class="strip" id="strip" aria-label="Seria și insignele tale"></div>
@@ -1419,6 +1512,7 @@
       : 'Ai atins ' + shapeName(r.map.src, key) + '. ' + shapeName(r.map.src, r.map.target) + ' este marcată cu verde.';
     settle(ok, r, text);
     revealMap(r, key, ok);
+    if (ok) celebrate(M.by[key]);
   }
   function setupMapInput() {
     var svg = $('map'), ptrs = {}, drag = null, pinchD = 0;
@@ -1514,6 +1608,108 @@
     var before = getXp(), after = before + Math.max(0, n);
     store.set('hm-xp', String(after));
     return { gain: n, xp: after, leveled: levelOf(after) > levelOf(before), level: levelOf(after) };
+  }
+
+  // ---------- viață: confetti, reacții, mesaje ----------
+  var FX = { ps: [], on: false };
+  var CONFETTI_COLORS = ['#D01C62', '#FFB300', '#11A36A', '#2F80ED', '#FF7A00', '#9B51E0'];
+  function pickOne(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function confetti(x, y, n, power) {
+    if (REDUCED) return;
+    var cv = $('fx'); if (!cv) return;
+    var dpr = window.devicePixelRatio || 1;
+    if (cv.width !== Math.round(innerWidth * dpr) || cv.height !== Math.round(innerHeight * dpr)) { cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); }
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * Math.PI * 2, v = (3 + Math.random() * 6) * (power || 1);
+      FX.ps.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4 * (power || 1), w: 5 + Math.random() * 6, h: 3 + Math.random() * 5,
+        r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, c: pickOne(CONFETTI_COLORS), life: 70 + Math.random() * 40 });
+    }
+    if (!FX.on) { FX.on = true; requestAnimationFrame(fxStep); }
+  }
+  function fxStep() {
+    var cv = $('fx'), ctx = cv.getContext('2d'), dpr = window.devicePixelRatio || 1;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    FX.ps = FX.ps.filter(function (p) { return p.life > 0 && p.y < innerHeight + 40; });
+    FX.ps.forEach(function (p) {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.vx *= 0.985; p.r += p.vr; p.life--;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+      ctx.globalAlpha = Math.min(1, p.life / 25);
+      ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+    });
+    if (FX.ps.length) requestAnimationFrame(fxStep);
+    else { FX.on = false; ctx.clearRect(0, 0, cv.width, cv.height); }
+  }
+  function burstAt(el, n, power) {
+    if (!el || !el.getBoundingClientRect) return;
+    var r = el.getBoundingClientRect();
+    confetti(r.left + r.width / 2, r.top + r.height / 2, n, power);
+  }
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg; t.hidden = false;
+    t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
+    clearTimeout(toast.id);
+    toast.id = setTimeout(function () { t.hidden = true; }, 2300);
+  }
+  function flash(ok) {
+    var pl = $('play'), c = ok ? 'flash-ok' : 'flash-bad';
+    pl.classList.remove('flash-ok', 'flash-bad'); void pl.offsetWidth; pl.classList.add(c);
+    setTimeout(function () { pl.classList.remove(c); }, 600);
+  }
+  var PRAISE = ['Bravo!', 'Exact!', 'Așa da!', 'Perfect!', 'Excelent!', 'Ești bun!', 'Bine jucat!', 'Corect!', 'Ai prins ritmul!'];
+  var OOPS = ['Aproape!', 'Nu-i nimic!', 'Se mai întâmplă!', 'Data viitoare!', 'Hopa!'];
+  var COMBOS = [3, 5, 7, 10, 15, 20, 30];
+  function celebrate(el) {
+    var n = S.streak >= 3 ? 46 : 18;
+    burstAt(el, n, S.streak >= 3 ? 1.25 : 0.9);
+    if (COMBOS.indexOf(S.streak) !== -1) toast('🔥 ' + S.streak + ' la rând!');
+  }
+  function countUp(el, n) {
+    if (REDUCED || n < 2) { el.textContent = n; return; }
+    var t0 = null;
+    el.textContent = 0;
+    requestAnimationFrame(function step(ts) {
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / 800);
+      el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    });
+  }
+  function endFx(score, total, endless) {
+    var good = endless ? score >= 10 : score >= total * 0.8;
+    if (!good) return;
+    var perfect = !endless && score === total;
+    setTimeout(function () {
+      confetti(innerWidth * 0.25, innerHeight * 0.35, perfect ? 90 : 55, 1.5);
+      confetti(innerWidth * 0.75, innerHeight * 0.35, perfect ? 90 : 55, 1.5);
+    }, 250);
+    if (perfect) setTimeout(function () { confetti(innerWidth * 0.5, innerHeight * 0.25, 110, 1.7); }, 700);
+  }
+  function helloLines() {
+    var xp = getXp(), li = levelOf(xp), nx = LEVELS[li + 1], L = [];
+    if (xp === 0 && !knownList().length) return ['Salut! Sunt Busola. Hai să descoperim lumea împreună!'];
+    var n = currentStreak();
+    if (n >= 2) L.push('Ai o serie de ' + n + ' zile 🔥 Nu o rupe azi!');
+    var d = getJSON('hm-daily', {});
+    if (d.date !== todayStr()) L.push('Provocarea zilei te așteaptă: aceleași întrebări pentru toți!');
+    if (nx) L.push('Încă ' + (nx[0] - xp) + ' XP și ajungi ' + nx[1] + ' ⭐');
+    L.push('Ai descoperit ' + knownList().length + ' din ' + COUNTRIES.length + ' țări 🌍');
+    L.push('Poți provoca un prieten la un duel ⚔️', 'Pornește cronometrul: joci mai repede și câștigi XP în plus ⏱️', 'Poți găsi țările direct pe hartă 📍', 'Mă bucur că ești aici! Ce descoperim azi?');
+    return L;
+  }
+  function renderHello() { $('hello').textContent = pickOne(helloLines()); }
+  var ICONS = {
+    zilnic: ['📅', '#FFE08A'], duel: ['⚔️', '#FFB4C8'], colectie: ['🏆', '#FFD27A'],
+    capitale: ['🏛️', '#FFD6A5'], judete: ['🏘️', '#C8E6A0'], compara: ['⚖️', '#BFD8FF'], continente: ['🌍', '#A8E6CF'],
+    viata: ['❤️', '#FFB3B3'], steaguri: ['🚩', '#FFC9A3'], vecini: ['🤝', '#D9C2FF'], romania: ['🏔️', '#B5E0C8'],
+    harta: ['📍', '#FFD1DC'], 'harta-judete': ['🗺️', '#BEEAF5']
+  };
+  function decorate(b, key) {
+    var ic = ICONS[key]; if (!ic) return;
+    b.style.setProperty('--tc', ic[1]);
+    var sp = document.createElement('span'); sp.className = 'ico'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = ic[0];
+    b.insertBefore(sp, b.firstChild);
   }
 
   // ---------- colecția de țări ----------
@@ -1627,14 +1823,20 @@
     var sk = document.createElement('span'); sk.className = 'streak';
     sk.textContent = n > 0 ? 'Serie: ' + n + (n === 1 ? ' zi' : ' zile') : 'Joacă azi ca să începi o serie';
     host.appendChild(sk);
-    var have = earnedBadges();
+    var have = earnedBadges(), got = 0;
     BADGES.forEach(function (b) {
       var s = document.createElement('span');
       var ok = have.indexOf(b.id) !== -1;
+      if (ok) got++;
       s.className = 'badge' + (ok ? '' : ' locked');
-      s.textContent = b.name; s.title = b.desc;
+      s.textContent = (ok ? '🏅 ' : '🔒 ') + b.name; s.title = b.desc;
       host.appendChild(s);
     });
+    var tg = document.createElement('button');
+    tg.type = 'button'; tg.className = 'chip'; tg.setAttribute('aria-pressed', String(host.classList.contains('all')));
+    tg.textContent = 'Insigne ' + got + '/' + BADGES.length + (host.classList.contains('all') ? ' · ascunde' : ' · vezi toate');
+    tg.addEventListener('click', function () { host.classList.toggle('all'); renderStrip(); });
+    host.insertBefore(tg, host.children[2] || null);
   }
 
   // ---------- clasamente (Supabase) ----------
@@ -1835,6 +2037,7 @@
 
   function renderHome() {
     duelLeave();
+    renderHello();
     var host = $('tiles');
     host.textContent = '';
 
@@ -1848,6 +2051,7 @@
     var dr = document.createElement('p'); dr.className = 'record';
     dr.textContent = daily.date === today ? 'Ai jucat azi: ' + daily.score + '/10' : 'Nejucată azi';
     db.appendChild(dh); db.appendChild(dp); db.appendChild(ds); db.appendChild(dr);
+    decorate(db, 'zilnic');
     db.addEventListener('click', startDaily);
     host.appendChild(db);
 
@@ -1857,6 +2061,7 @@
     var up = document.createElement('p'); up.textContent = 'Joci în timp real cu un prieten: aceleași 10 întrebări, vezi cum răspunde el în direct.';
     var us = document.createElement('p'); us.className = 'record'; us.textContent = 'Nou · trimiți un link și începeți';
     du.appendChild(uh); du.appendChild(up); du.appendChild(us);
+    decorate(du, 'duel');
     du.addEventListener('click', function () { duelOpen(''); });
     host.appendChild(du);
 
@@ -1866,6 +2071,7 @@
     var cp = document.createElement('p'); cp.textContent = 'Ghicește corect o țară și se deblochează în colecție, cu steag cu tot. Le poți aduna pe toate?';
     var cs = document.createElement('p'); cs.className = 'record'; cs.textContent = knownList().length + ' / ' + COUNTRIES.length + ' descoperite';
     cl.appendChild(ch); cl.appendChild(cp); cl.appendChild(cs);
+    decorate(cl, 'colectie');
     cl.addEventListener('click', openCol);
     host.appendChild(cl);
 
@@ -1880,6 +2086,7 @@
       var r = document.createElement('p'); r.className = 'record';
       r.textContent = best === null ? 'Încă nejucat' : 'Record: ' + best + (id === 'viata' ? '' : '/10');
       b.appendChild(h); b.appendChild(p); b.appendChild(s); b.appendChild(r);
+      decorate(b, id);
       b.addEventListener('click', function () { if (id === 'harta') openCont(); else startGame(id); });
       host.appendChild(b);
     });
@@ -1932,7 +2139,7 @@
     S.answered = false;
     $('st-round').textContent = S.i + 1;
     $('st-score').textContent = S.score;
-    $('st-streak').textContent = S.streak;
+    $('st-streak').textContent = (S.streak >= 3 ? '🔥 ' : '') + S.streak;
     var ticks = $('ticks').children;
     if (S.endless) renderLives();
     else for (var k = 0; k < ticks.length; k++) {
@@ -1940,6 +2147,8 @@
     }
     if (S.i === 0) S.t0 = Date.now();
     S.limit = 0;
+    var pl = $('play'); pl.classList.remove('enter'); void pl.offsetWidth; pl.classList.add('enter');
+    clearTimeout(pl.__t); pl.__t = setTimeout(function () { pl.classList.remove('enter'); }, 800);
     $('kicker').textContent = r.kicker;
     $('prompt').textContent = r.prompt;
     $('prompt').classList.toggle('long', r.prompt.length > 26);
@@ -1984,10 +2193,11 @@
     if (ok && r.cc && markKnown(r.cc)) { S.newKnown = (S.newKnown || 0) + 1; extra += ' ✦ Țară nouă în colecție.'; }
     var fb = $('fb');
     fb.className = 'fb-text ' + (ok ? 'good' : 'bad');
-    fb.textContent = (ok ? '✓ Corect. ' : S.timedOut ? '⏱ Timpul a expirat. ' : '✗ Greșit. ') + text + extra;
+    fb.textContent = (ok ? '🎉 ' + pickOne(PRAISE) + ' ' : S.timedOut ? '⏱ Timpul a expirat. ' : '😅 ' + pickOne(OOPS) + ' ') + text + extra;
+    flash(ok);
     if (r.fact) { $('fact').textContent = 'Știai că? ' + r.fact; $('fact').hidden = false; }
     $('st-score').textContent = S.score;
-    $('st-streak').textContent = S.streak;
+    $('st-streak').textContent = (S.streak >= 3 ? '🔥 ' : '') + S.streak;
     if (S.endless) { if (!ok) S.lives--; renderLives(); }
     else $('ticks').children[S.i].className = 'tick ' + (ok ? 'good' : 'bad');
     var nx = $('next');
@@ -2011,6 +2221,7 @@
       var d = btns[k].querySelector('.detail'); if (d) d.hidden = false;
     }
     settle(ok, r, r.reveal);
+    if (ok && idx >= 0) celebrate(btns[idx]);
     if (r.map && M) revealMap(r, null, ok);
   }
 
@@ -2064,13 +2275,13 @@
     }
 
     $('end-game').textContent = S.label;
-    $('end-score').textContent = score;
+    countUp($('end-score'), score);
     $('end-total').textContent = total;
-    $('end-msg').textContent = score === total ? 'Perfect. Harta nu mai are secrete pentru tine.'
-      : score >= total * 0.6 ? 'Bine. Încă o rundă și îți depășești scorul.'
-      : 'Se învață repede. Încearcă din nou, întrebările se schimbă.';
+    $('end-msg').textContent = score === total ? '🏆 Perfect! Harta nu mai are secrete pentru tine.'
+      : score >= total * 0.6 ? '👏 Bine! Încă o rundă și îți depășești scorul.'
+      : '💪 Se învață repede! Încearcă din nou, întrebările se schimbă.';
     if (S.endless) {
-      $('end-msg').textContent = 'Ai rămas fără vieți. Ai nimerit ' + score + (score === 1 ? ' întrebare.' : ' întrebări.');
+      $('end-msg').textContent = '💔 Ai rămas fără vieți. Ai nimerit ' + score + (score === 1 ? ' întrebare.' : ' întrebări.');
     }
     $('end-total').parentNode.hidden = !!S.endless;
     var xpGain = score * (S.mode === 'repeat' ? 5 : 10);
@@ -2082,6 +2293,7 @@
     if (kc >= 50) award('col50', bag);
     if (kc >= COUNTRIES.length) award('col194', bag);
     var xr = addXp(xpGain);
+    if (xr.leveled) setTimeout(function () { toast('⭐ Nivel nou: ' + LEVELS[xr.level][1] + '!'); confetti(innerWidth / 2, innerHeight * 0.3, 80, 1.5); }, 900);
     S.xpText = '+' + xpGain + ' XP' + (S.speedXp ? ' (viteză ' + S.speedXp + ')' : '') + (S.newKnown ? ' · ' + S.newKnown + ' țări noi în colecție' : '') + ' · ' + (xr.leveled ? 'Nivel nou: ' + LEVELS[xr.level][1] + '!' : LEVELS[xr.level][1] + ', ' + xr.xp + ' XP');
     $('end-xp').textContent = S.xpText; $('end-xp').hidden = xpGain === 0 && !xr.leveled;
     $('end-rec').textContent = rec;
@@ -2100,6 +2312,7 @@
     var isDuel = S.mode === 'duel' && !!D;
     if (isDuel) { duelProgress(true); } else sfx(score >= total * 0.6 ? 'win' : 'no');
     show('end');
+    if (!isDuel) endFx(score, total, S.endless);
     $('duel-end').hidden = true;
     if (isDuel) { renderDuelEnd(); $('end-msg').textContent = ''; $('again').hidden = true; }
     showAd('end');
@@ -2344,6 +2557,13 @@
   $('boards-back').addEventListener('click', renderHome);
   $('cont-back').addEventListener('click', renderHome);
   $('col-back').addEventListener('click', renderHome);
+  $('hello-box').addEventListener('click', renderHello);
+  (function () {
+    var bs = document.querySelector('#brand svg');
+    if (!bs || REDUCED) return;
+    window.addEventListener('pointermove', function (e) { bs.style.transform = 'rotate(' + ((e.clientX / innerWidth - 0.5) * 70).toFixed(1) + 'deg)'; });
+    bs.addEventListener('click', function () { bs.style.transform = 'rotate(' + (360 + Math.random() * 360) + 'deg)'; });
+  })();
   $('tmr').addEventListener('click', function () { timerOn = !timerOn; store.set('hm-timer', timerOn ? '1' : '0'); renderTimerChip(); });
   renderTimerChip();
   $('brand').addEventListener('click', function (e) {
