@@ -538,6 +538,40 @@
   .play.flash-bad { animation: glowbad 0.4s ease; }
   @keyframes glowok { 0% { background: transparent; } 30% { background: color-mix(in srgb, var(--btn) 14%, transparent); } 100% { background: transparent; } }
   @keyframes glowbad { 0% { background: transparent; } 30% { background: color-mix(in srgb, var(--red) 12%, transparent); } 100% { background: transparent; } }
+
+  /* Relief montan și joc de munți */
+  .mapbox.relief { background: var(--water); }
+  .mapbox.relief .mp { fill: transparent; fill-opacity: 0; stroke: rgba(255, 255, 255, 0.75); stroke-width: 0.8px; }
+  .mapbox.relief .mp.on:hover { fill: var(--blue); fill-opacity: 0.28; }
+  .mapbox.relief .mp.mark, .mapbox.relief .mp.right, .mapbox.relief .mp.wrong { fill-opacity: 0.55; stroke: #fff; stroke-width: 1.6px; }
+  .relimg { filter: saturate(1.08); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .relimg { filter: brightness(0.78) saturate(1.05); } }
+  :root[data-theme="dark"] .relimg { filter: brightness(0.78) saturate(1.05); }
+  .pinbody { fill: var(--orange, #FF9600); stroke: #fff; stroke-width: 3px; stroke-linejoin: round; paint-order: stroke; }
+  .pincap { fill: #fff; }
+  .pinring { fill: none; stroke: var(--orange, #FF9600); stroke-width: 3px; transform-box: fill-box; transform-origin: center; animation: pinring 1.5s ease-out infinite; }
+  .pin.ok .pinbody { fill: var(--btn); }
+  .pin .pinring { }
+  .mapbox.done .pinring { animation: none; opacity: 0; }
+  @keyframes pinring { 0% { transform: scale(0.5); opacity: 0.9; } 100% { transform: scale(2.2); opacity: 0; } }
+
+  /* Banner de pe prima pagină */
+  :root { --sky1: #6FD0FF; --sky2: #DDF5FF; --sunc: #FFD84D; --cloud: #fff; --mt1: #B9A8F5; --mt2: #8E7BE0; --mt3: #58CC02; --snowc: #fff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sky1: #1B2B52; --sky2: #3C4F86; --sunc: #F6E7A8; --cloud: #5A6C9C; --mt1: #4A4E8F; --mt2: #343A78; --mt3: #3C8A1C; --snowc: #C9D3F0; } }
+  :root[data-theme="dark"] { --sky1: #1B2B52; --sky2: #3C4F86; --sunc: #F6E7A8; --cloud: #5A6C9C; --mt1: #4A4E8F; --mt2: #343A78; --mt3: #3C8A1C; --snowc: #C9D3F0; }
+  .scene { position: relative; height: clamp(120px, 26vw, 190px); border-radius: 24px; overflow: hidden; background: linear-gradient(var(--sky1), var(--sky2)); border: 2px solid var(--rule); border-bottom-width: 5px; }
+  .scene svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .scene .sun { fill: var(--sunc); animation: sunpulse 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .scene .cl { fill: var(--cloud); opacity: 0.95; animation: cloud 38s linear infinite; }
+  .scene .cl.c2 { animation-duration: 54s; animation-delay: -20s; opacity: 0.8; }
+  .scene .ly { transition: transform 0.25s ease-out; transform: translateX(calc(var(--px, 0) * var(--k, 1) * 1px)); }
+  .scene .l1 { --k: 6; } .scene .l2 { --k: 12; } .scene .l3 { --k: 20; }
+  .scene .m1 { fill: var(--mt1); } .scene .m2 { fill: var(--mt2); } .scene .m3 { fill: var(--mt3); } .scene .snow { fill: var(--snowc); }
+  @keyframes cloud { 0% { transform: translateX(-260px); } 100% { transform: translateX(980px); } }
+  @keyframes sunpulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+  .tile { transition: transform 0.15s ease, border-color 0.12s ease; }
+  @media (hover: hover) { .tile:hover:not(:disabled) { transform: translateY(-4px) rotate(-0.6deg); } .tile:nth-child(even):hover:not(:disabled) { transform: translateY(-4px) rotate(0.6deg); } }
+  @media (prefers-reduced-motion: reduce) { .scene .cl, .scene .sun, .pinring { animation: none; } .scene .ly { transition: none; } }
 </style>
 </head>
 <body>
@@ -558,6 +592,16 @@
 
   <!-- ECRAN: alegerea jocului -->
   <main id="home" class="wrap" style="gap:22px">
+    <div class="scene" id="scene" aria-hidden="true">
+      <svg viewBox="0 0 800 200" preserveAspectRatio="xMidYMax slice">
+        <circle class="sun" cx="640" cy="62" r="34"/>
+        <g class="cl c1"><ellipse cx="150" cy="60" rx="46" ry="15"/><ellipse cx="180" cy="48" rx="30" ry="16"/><ellipse cx="124" cy="52" rx="24" ry="12"/></g>
+        <g class="cl c2"><ellipse cx="470" cy="36" rx="38" ry="12"/><ellipse cx="494" cy="27" rx="24" ry="13"/><ellipse cx="450" cy="30" rx="20" ry="10"/></g>
+        <g class="ly l1"><path class="m1" d="M-40,200 L90,86 L150,128 L250,52 L350,140 L440,78 L560,150 L650,96 L760,140 L840,90 L840,200Z"/><path class="snow" d="M250,52 L232,68 L246,64 L252,72 L262,62 L270,68Z M90,86 L76,98 L88,95 L94,102 L102,94Z M440,78 L424,92 L438,88 L444,96 L454,88Z M650,96 L636,108 L648,105 L654,112 L662,104Z"/></g>
+        <g class="ly l2"><path class="m2" d="M-40,200 L40,130 L120,170 L210,110 L300,168 L400,120 L500,172 L610,118 L710,170 L840,124 L840,200Z"/></g>
+        <g class="ly l3"><path class="m3" d="M-40,200 Q80,150 200,178 T440,176 T700,170 T840,176 L840,200Z"/></g>
+      </svg>
+    </div>
     <div class="hello" id="hello-box" title="Atinge ca să schimbi mesajul"><span class="mascot-slot" data-size="92"></span><p id="hello"></p></div>
 
     <p class="lead">Peste zece moduri de joc, cu <strong>zece întrebări</strong> fiecare. Gratuit și fără cont. Alege unul și vezi cât de bine știi harta.</p>
@@ -1537,6 +1581,42 @@
         reveal: 'Țara marcată este ' + x.n + '.', short: 'Marcată: ' + x.n, fact: FACTS_C[x.n], cc: x.cca };
     });
   }
+  // [masiv, lat, lon, vârf, înălțime, curiozitate]
+  var MUNTI = [
+    ['Făgăraș', 45.60, 24.60, 'Moldoveanu', 2544, 'Aici e Moldoveanu, cel mai înalt vârf din România.'],
+    ['Bucegi', 45.42, 25.45, 'Omu', 2505, 'Pe vârful Omu e cea mai înaltă cabană din țară. Tot în Bucegi sunt Sfinxul și Babele.'],
+    ['Retezat', 45.36, 22.90, 'Peleaga', 2509, 'Aici a fost primul parc național din România, înființat în 1935.'],
+    ['Parâng', 45.34, 23.55, 'Parângu Mare', 2519, 'Parângul e unul dintre cele mai înalte masive din Carpații Meridionali.'],
+    ['Rodna', 47.57, 24.75, 'Pietrosul Rodnei', 2303, 'Pietrosul Rodnei e cel mai înalt vârf din Carpații Orientali.'],
+    ['Piatra Craiului', 45.53, 25.22, 'La Om', 2238, 'E o creastă calcaroasă lungă, ca un zid de piatră.'],
+    ['Ceahlău', 46.98, 25.95, 'Toaca', 1904, 'Ceahlăul e numit „Olimpul Moldovei”.'],
+    ['Postăvaru', 45.57, 25.57, 'Postăvaru', 1799, 'La poalele lui se află Poiana Brașov, stațiune de schi.'],
+    ['Ciucaș', 45.52, 25.93, 'Ciucaș', 1954, 'Are stânci cu forme ciudate, făcute din conglomerate.'],
+    ['Apuseni', 46.45, 22.70, 'Curcubăta Mare', 1849, 'Curcubăta Mare e cel mai înalt vârf din Munții Apuseni.'],
+    ['Țarcu', 45.22, 22.43, 'Țarcu', 2190, 'Face parte din Carpații Meridionali, în partea de sud-vest.'],
+    ['Călimani', 47.12, 25.20, 'Pietrosul Călimani', 2102, 'Au un crater vulcanic stins, printre cele mai mari din Europa.'],
+    ['Harghita', 46.43, 25.60, 'Harghita Mădăraș', 1801, 'Sunt un lanț de munți vulcanici stinși.'],
+    ['Nemira', 46.12, 26.30, 'Nemira', 1649, 'Se află la granița dintre Moldova și Transilvania.'],
+    ['Vrancea', 45.75, 26.50, 'Goru', 1785, 'Zona e cunoscută pentru cutremurele din Vrancea.'],
+    ['Gutâi', 47.75, 23.75, 'Gutâi', 1443, 'Sunt munți vulcanici din Maramureș.'],
+    ['Rarău', 47.45, 25.55, 'Rarău', 1651, 'Aici sunt Pietrele Doamnei, stânci celebre.'],
+    ['Măcin', 45.20, 28.22, 'Țuțuiatu', 467, 'Sunt printre cei mai vechi și mai joși munți din România, în Dobrogea.'],
+    ['Cozia', 45.32, 24.35, 'Cozia', 1668, 'La poalele lor, pe Olt, se află Mănăstirea Cozia.'],
+    ['Penteleu', 45.57, 26.40, 'Penteleu', 1772, 'Sunt în Munții Buzăului, în Carpații de Curbură.'],
+    ['Semenic', 45.15, 22.05, 'Semenic', 1446, 'Aici e o stațiune de schi din Banat.']
+  ];
+  function fmtM(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function buildMunti() {
+    return shuffle(MUNTI).slice(0, ROUNDS).map(function (x) {
+      var opts = shuffle([x].concat(shuffle(MUNTI.filter(function (y) { return y !== x; })).slice(0, 3)));
+      return {
+        kicker: 'Munții României', prompt: 'Ce munți sunt marcați?', ask: 'Privește harta cu relief: unde se află triunghiul?',
+        map: { src: 'judete', mode: 'pin', lat: x[1], lon: x[2], name: x[0] },
+        options: opts.map(function (o) { return { label: o[0] }; }), correct: opts.indexOf(x),
+        reveal: 'Munții ' + x[0] + '. Vârf: ' + x[3] + ', ' + fmtM(x[4]) + ' m.', short: 'Marcat: ' + x[0], fact: x[5]
+      };
+    });
+  }
   function buildHartaJudete() {
     return planMap(COUNTIES, function (x) { return x.j; }).map(function (it) {
       var x = it.x, map = { src: 'judete', target: x.j, mode: it.mode };
@@ -1567,9 +1647,97 @@
   }
   function shapeName(src, key) { return src === 'lume' ? BYC[key].n : key; }
 
+  // ---------- relief stilizat al României (generat în browser, fără date externe) ----------
+  function proj(lat, lon) { return [23.7 + (lon - 20.26) * 79.8, 6 + (48.27 - lat) * 113.5]; }
+  var RIDGES = [
+    { s: 24, p: [[47.9, 24.3, 0.5], [47.65, 24.55, 0.85], [47.55, 24.95, 0.95], [47.45, 25.4, 0.62], [47.15, 25.3, 0.72], [46.95, 25.85, 0.6], [46.6, 25.7, 0.55], [46.2, 26.0, 0.55], [45.95, 26.35, 0.6], [45.65, 26.5, 0.66], [45.5, 26.1, 0.62], [45.5, 25.7, 0.76], [45.45, 25.4, 0.9], [45.55, 25.2, 0.82], [45.6, 24.8, 1.0], [45.6, 24.4, 0.95], [45.35, 23.8, 0.82], [45.35, 23.55, 0.95], [45.38, 23.0, 0.96], [45.3, 22.6, 0.82], [45.2, 22.3, 0.72], [45.15, 22.0, 0.5], [45.0, 21.6, 0.4]] },
+    { s: 22, p: [[46.9, 22.6, 0.45], [46.77, 22.82, 0.6], [46.5, 22.75, 0.68], [46.45, 23.2, 0.5], [46.2, 23.0, 0.45], [45.95, 22.8, 0.35]] },
+    { s: 30, p: [[47.3, 26.2, 0.2], [46.5, 26.6, 0.2], [45.9, 27.0, 0.2], [45.4, 26.7, 0.22], [45.2, 26.0, 0.2], [45.1, 25.2, 0.2], [45.1, 24.0, 0.18], [45.0, 23.0, 0.16]] },
+    { s: 14, p: [[45.3, 28.25, 0.2], [45.0, 28.05, 0.16]] },
+    { s: 60, p: [[46.4, 24.3, 0.1], [46.9, 24.0, 0.1]] }
+  ];
+  function hash2(ix, iy) {
+    var n = Math.imul(ix, 374761393) ^ Math.imul(iy, 668265263);
+    n = Math.imul(n ^ (n >>> 13), 1274126177); n ^= n >>> 16;
+    return (n >>> 0) / 4294967296;
+  }
+  function vnoise(x, y) {
+    var ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy;
+    var u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
+    var a = hash2(ix, iy), b = hash2(ix + 1, iy), c = hash2(ix, iy + 1), d = hash2(ix + 1, iy + 1);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  }
+  var RAMP = [[0, 176, 220, 128], [0.1, 150, 205, 112], [0.26, 205, 205, 124], [0.45, 196, 164, 116], [0.68, 176, 160, 150], [0.88, 238, 240, 242], [1.2, 255, 255, 255]];
+  function ramp(h) {
+    for (var i = 1; i < RAMP.length; i++) if (h <= RAMP[i][0]) {
+      var a = RAMP[i - 1], b = RAMP[i], t = (h - a[0]) / (b[0] - a[0]);
+      return [a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t];
+    }
+    return [255, 255, 255];
+  }
+  var reliefCache = '';
+  function reliefURL(w, h) {
+    if (reliefCache) return reliefCache;
+    try {
+      var k = 0.75, W = Math.round(w * k), H = Math.round(h * k);
+      var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      var ctx = cv.getContext('2d'), img = ctx.createImageData(W, H);
+      var segs = [];
+      RIDGES.forEach(function (c) {
+        for (var i = 0; i < c.p.length - 1; i++) {
+          var a = proj(c.p[i][0], c.p[i][1]), b = proj(c.p[i + 1][0], c.p[i + 1][1]);
+          segs.push({ ax: a[0], ay: a[1], bx: b[0], by: b[1], a1: c.p[i][2], a2: c.p[i + 1][2], s2: c.s * c.s });
+        }
+      });
+      var hm = new Float32Array(W * H), x, y, i2;
+      for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+        var px = x / k, py = y / k, best = 0;
+        for (i2 = 0; i2 < segs.length; i2++) {
+          var g = segs[i2], dx = g.bx - g.ax, dy = g.by - g.ay, L = dx * dx + dy * dy;
+          var t = L ? Math.max(0, Math.min(1, ((px - g.ax) * dx + (py - g.ay) * dy) / L)) : 0;
+          var ex = px - (g.ax + dx * t), ey = py - (g.ay + dy * t), d2 = ex * ex + ey * ey;
+          if (d2 > 9 * g.s2) continue;
+          var v = (g.a1 + (g.a2 - g.a1) * t) * Math.exp(-d2 / g.s2);
+          if (v > best) best = v;
+        }
+        var n = 0, amp = 0.5, fr = 0.035, rg = 0;
+        for (var o = 0; o < 5; o++) { var q = vnoise(px * fr, py * fr); n += q * amp; rg += (1 - Math.abs(2 * q - 1)) * amp; amp *= 0.5; fr *= 2; }
+        n /= 0.969; rg /= 0.969;
+        hm[y * W + x] = Math.max(0, best * (0.7 + 0.55 * rg) + 0.035 * n - 0.01);
+      }
+      var lx = -0.55, ly = -0.6, lz = 0.58, ll = Math.sqrt(lx * lx + ly * ly + lz * lz); lx /= ll; ly /= ll; lz /= ll;
+      for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+        var xl = hm[y * W + Math.max(0, x - 1)], xr = hm[y * W + Math.min(W - 1, x + 1)];
+        var yu = hm[Math.max(0, y - 1) * W + x], yd = hm[Math.min(H - 1, y + 1) * W + x];
+        var nx = -(xr - xl) * 22, ny = -(yd - yu) * 22, nl = Math.sqrt(nx * nx + ny * ny + 1);
+        var sh = (nx * lx + ny * ly + lz) / nl / lz;
+        var f = Math.max(0.62, Math.min(1.35, 0.55 + 0.45 * sh));
+        var c = ramp(hm[y * W + x]), p = (y * W + x) * 4;
+        img.data[p] = Math.min(255, c[0] * f); img.data[p + 1] = Math.min(255, c[1] * f); img.data[p + 2] = Math.min(255, c[2] * f); img.data[p + 3] = 255;
+      }
+      ctx.putImageData(img, 0, 0);
+      reliefCache = cv.toDataURL('image/png');
+    } catch (e) { reliefCache = ''; }
+    return reliefCache;
+  }
+
   function buildMap(src) {
     var data = MAPDATA[src], svg = $('map');
     svg.textContent = '';
+    if (src === 'judete') {
+      var url = reliefURL(data.w, data.h);
+      if (url) {
+        var defs = document.createElementNS(NS, 'defs'), cp = document.createElementNS(NS, 'clipPath');
+        cp.setAttribute('id', 'roclip');
+        data.shapes.forEach(function (sh) { var pp = document.createElementNS(NS, 'path'); pp.setAttribute('d', sh.d); cp.appendChild(pp); });
+        defs.appendChild(cp); svg.appendChild(defs);
+        var im = document.createElementNS(NS, 'image');
+        im.setAttribute('href', url); im.setAttribute('x', 0); im.setAttribute('y', 0);
+        im.setAttribute('width', data.w); im.setAttribute('height', data.h);
+        im.setAttribute('clip-path', 'url(#roclip)'); im.setAttribute('class', 'relimg'); im.setAttribute('pointer-events', 'none');
+        svg.appendChild(im);
+      }
+    }
     M = { src: src, data: data, bounds: [0, 0, data.w, data.h], paths: [], by: {}, bb: {}, vb: [0, 0, data.w, data.h], base: [0, 0, data.w, data.h], noClick: 0, anim: 0 };
     var g = document.createElementNS(NS, 'g');
     svg.appendChild(g); M.g = g;
@@ -1584,6 +1752,18 @@
     var lg = document.createElementNS(NS, 'g');
     lg.setAttribute('pointer-events', 'none');
     svg.appendChild(lg); M.lg = lg;
+    var pg = document.createElementNS(NS, 'g');
+    pg.setAttribute('pointer-events', 'none');
+    svg.appendChild(pg); M.pg = pg;
+  }
+  function makePin(lat, lon) {
+    var p = proj(lat, lon), g = document.createElementNS(NS, 'g');
+    g.__x = p[0]; g.__y = p[1];
+    function el(t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); return e; }
+    g.appendChild(el('circle', { r: 16, class: 'pinring' }));
+    g.appendChild(el('path', { d: 'M-12,8 L0,-14 L12,8 Z', class: 'pinbody' }));
+    g.appendChild(el('path', { d: 'M-4.2,-6 L0,-14 L4.2,-6 L1.6,-4.4 L0,-6.4 L-1.6,-4.4 Z', class: 'pincap' }));
+    M.pg.appendChild(g); M.pin = g;
   }
   function styleMap(r) {
     var m = r.map;
@@ -1597,11 +1777,13 @@
       }
       p.setAttribute('class', on ? 'mp on' : 'mp off');
     });
-    M.lg.textContent = '';
+    M.lg.textContent = ''; M.pg.textContent = ''; M.pin = null;
     M.bb = {};
     if (m.mode === 'pick') M.by[m.target].setAttribute('class', 'mp mark');
+    if (m.mode === 'pin') makePin(m.lat, m.lon);
     var box = $('mapbox');
-    box.classList.toggle('pick', m.mode === 'pick');
+    box.classList.toggle('pick', m.mode === 'pick' || m.mode === 'pin');
+    box.classList.toggle('relief', m.src === 'judete' && !!reliefCache);
     box.classList.remove('done');
     $('map').setAttribute('aria-label', m.src === 'lume' ? 'Harta: ' + CONT[m.cont] : 'Harta județelor României');
   }
@@ -1616,6 +1798,7 @@
     svg.classList.toggle('zoomed', v[2] < M.base[2] * 0.98);
     var fs = v[2] / 36;
     for (var t = M.lg.firstChild; t; t = t.nextSibling) { t.setAttribute('font-size', fs); t.setAttribute('stroke-width', fs / 4); }
+    if (M.pin) M.pin.setAttribute('transform', 'translate(' + M.pin.__x + ' ' + M.pin.__y + ') scale(' + (v[2] / 800 * 1.7).toFixed(3) + ')');
   }
   function flyTo(to) {
     if (M.anim) cancelAnimationFrame(M.anim);
@@ -1681,7 +1864,19 @@
   }
   function raise(p) { p.parentNode.appendChild(p); }
   function revealMap(r, clicked, ok) {
-    var m = r.map, t = M.by[m.target];
+    var m = r.map;
+    if (m.mode === 'pin') {
+      $('mapbox').classList.add('done');
+      var tx = document.createElementNS(NS, 'text');
+      tx.setAttribute('class', 'mlab'); tx.setAttribute('text-anchor', 'middle'); tx.setAttribute('dy', '-1.5em');
+      tx.setAttribute('x', M.pin.__x); tx.setAttribute('y', M.pin.__y);
+      tx.textContent = m.name; M.lg.appendChild(tx); setView(M.vb);
+      M.pin.setAttribute('class', ok ? 'pin ok' : 'pin');
+      var w = 360, h = w * M.base[3] / M.base[2];
+      flyTo([M.pin.__x - w / 2, M.pin.__y - h / 2, w, h]);
+      return;
+    }
+    var t = M.by[m.target];
     $('mapbox').classList.add('done');
     t.setAttribute('class', 'mp right'); raise(t);
     if (clicked && !ok) { var c = M.by[clicked]; c.setAttribute('class', 'mp wrong'); raise(c); }
@@ -1785,9 +1980,10 @@
     romania: { name: 'Cunoaște România', blurb: 'Munți, râuri, orașe și locuri celebre din România.', sample: 'Moldoveanu → ?', build: buildRomania },
     viata: { name: '3 vieți', endless: true, blurb: 'Fără sfârșit: răspunzi până faci 3 greșeli. Câte poți nimeri la rând?', sample: '♥ ♥ ♥', build: buildViata },
     harta: { name: 'Găsește pe hartă', sub: function () { return CONT[mapCont]; }, blurb: 'Atinge țara pe hartă sau recunoaște-o după formă. Alegi continentul când intri.', sample: 'Unde este Peru?', build: buildHarta },
+    munti: { name: 'Munții României', blurb: 'Harta cu relief: recunoaște masivele după locul lor în Carpați.', sample: 'Unde e Retezat?', build: buildMunti },
     'harta-judete': { name: 'Județele pe hartă', blurb: 'Cele 40 de județe, direct pe harta României.', sample: 'Unde este Dolj?', build: buildHartaJudete }
   };
-  var GAME_IDS = ['capitale', 'judete', 'compara', 'continente', 'viata', 'steaguri', 'vecini', 'romania', 'harta', 'harta-judete'];
+  var GAME_IDS = ['capitale', 'judete', 'compara', 'continente', 'viata', 'steaguri', 'vecini', 'romania', 'harta', 'harta-judete', 'munti'];
   var zone = store.get('hm-zone') === 'W' ? 'W' : 'E';
 
   // ---------- puncte (XP) și niveluri ----------
@@ -1932,7 +2128,7 @@
     zilnic: ['📅', '#1CB0F6', '#1899D6'], duel: ['⚔️', '#FF4B4B', '#EA2B2B'], colectie: ['🏆', '#FFC800', '#B38F00'],
     capitale: ['🏛️', '#FF9600', '#B96E00'], judete: ['🏘️', '#58CC02', '#3F8F00'], compara: ['⚖️', '#1CB0F6', '#1485BA'], continente: ['🌍', '#2BD1A5', '#16886C'],
     viata: ['❤️', '#FF4B4B', '#D63838'], steaguri: ['🚩', '#FF9600', '#B96E00'], vecini: ['🤝', '#CE82FF', '#9B52CC'], romania: ['🏔️', '#58CC02', '#3F8F00'],
-    harta: ['📍', '#FF5FA2', '#C93A78'], 'harta-judete': ['🗺️', '#1CB0F6', '#1485BA']
+    harta: ['📍', '#FF5FA2', '#C93A78'], 'harta-judete': ['🗺️', '#1CB0F6', '#1485BA'], munti: ['⛰️', '#8B6CFF', '#5F43CC']
   };
   function decorate(b, key) {
     var ic = ICONS[key]; if (!ic) return;
@@ -2016,7 +2212,8 @@
     { id: 'p-vecini', name: '10 din 10 la Vecinii', desc: 'Scor perfect la Vecinii' },
     { id: 'p-romania', name: '10 din 10 la România', desc: 'Scor perfect la Cunoaște România' },
     { id: 'p-harta', name: '10 din 10 pe hartă', desc: 'Scor perfect la Găsește pe hartă' },
-    { id: 'p-harta-judete', name: '10 din 10 la Județe pe hartă', desc: 'Scor perfect la Județele pe hartă' }
+    { id: 'p-harta-judete', name: '10 din 10 la Județe pe hartă', desc: 'Scor perfect la Județele pe hartă' },
+    { id: 'p-munti', name: '10 din 10 la Munți', desc: 'Scor perfect la Munții României' }
   ];
   function earnedBadges() { return getJSON('hm-badges', []); }
   function award(id, bag) {
@@ -2080,7 +2277,7 @@
       ['viata', '3 vieți'], ['steaguri', 'Steaguri'], ['vecini', 'Vecinii'], ['romania', 'Cunoaște România'],
       ['harta-europa', 'Hartă · Europa'], ['harta-asia', 'Hartă · Asia'], ['harta-africa', 'Hartă · Africa'],
       ['harta-america-nord', 'Hartă · America de Nord'], ['harta-america-sud', 'Hartă · America de Sud'],
-      ['harta-oceania', 'Hartă · Oceania'], ['harta-judete', 'Hartă · Județe']
+      ['harta-oceania', 'Hartă · Oceania'], ['harta-judete', 'Hartă · Județe'], ['munti', 'Munții României']
     ];
   }
   function apiHeaders(extra) {
@@ -2576,7 +2773,7 @@
     { k: 'judete', id: 'judete', label: 'Reședințe de județ' }
   ].concat(CONT_ORDER.map(function (k) {
     return { k: 'harta-' + k, id: 'harta', cont: k, label: 'Găsește pe hartă · ' + CONT[k] };
-  })).concat([{ k: 'harta-judete', id: 'harta-judete', label: 'Județele pe hartă' }]);
+  })).concat([{ k: 'harta-judete', id: 'harta-judete', label: 'Județele pe hartă' }, { k: 'munti', id: 'munti', label: 'Munții României' }]);
   var D = null, helloTimer = 0, countdownTimer = 0;
   var CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
@@ -2800,6 +2997,12 @@
   $('cont-back').addEventListener('click', renderHome);
   $('col-back').addEventListener('click', renderHome);
   $('hello-box').addEventListener('click', renderHello);
+  (function () {
+    var sc = $('scene'); if (!sc) return;
+    function move(x) { var r = sc.getBoundingClientRect(); if (r.width) sc.style.setProperty('--px', String(((x - r.left) / r.width - 0.5) * -1)); }
+    document.addEventListener('pointermove', function (e) { if (!REDUCED && !$('home').hidden) move(e.clientX); });
+    window.addEventListener('scroll', function () { if (!REDUCED) sc.style.setProperty('--py', String(window.scrollY)); }, { passive: true });
+  })();
   document.addEventListener('pointerdown', function (e) {
     var t = e.target.closest ? e.target.closest('.btn, .tile, .tab, .chip, .mbtn, .link, .seg label') : null;
     if (t && !t.disabled) sfx('tap');
