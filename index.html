@@ -238,7 +238,7 @@
   }
 
   /* Unelte, serie, insigne */
-  .tools { display: flex; justify-content: flex-end; }
+  .tools { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
   .chip { border: 1.5px solid var(--ink); background: var(--paper); border-radius: 999px; padding: 0.3rem 0.85rem; font: 500 0.8rem var(--f-mono); cursor: pointer; }
   .chip[aria-pressed="false"] { color: var(--ink-soft); border-style: dashed; }
   .strip { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -261,6 +261,18 @@
   .opt.right { animation: pop 0.3s ease; }
   @media (prefers-reduced-motion: reduce) { .opt.wrong, .opt.right { animation: none; } }
 
+  /* Cronometru și colecție */
+  .tbar { position: relative; height: 22px; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; background: var(--paper); }
+  .tbar span { display: block; height: 100%; width: 100%; background: var(--accent); }
+  .tbar.low span { background: var(--bad); }
+  .tbar b { position: absolute; inset: 0; display: grid; place-items: center; font: 700 0.75rem var(--f-mono); color: var(--ink); mix-blend-mode: normal; }
+  .col-list { display: grid; gap: 10px; }
+  .col-list h3 { margin: 14px 0 0; font: 700 1.1rem var(--f-display); }
+  .col-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 10px; }
+  .col-grid li { display: grid; gap: 4px; justify-items: center; text-align: center; font: 600 0.8rem/1.2 var(--f-body); overflow-wrap: anywhere; }
+  .col-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--paper); }
+  .col-grid li.lock img { filter: grayscale(1) contrast(0.6) brightness(1.1); opacity: 0.3; }
+  .col-grid li.lock span { color: var(--ink-soft); }
   /* Nivele */
   .xp { flex: 1 1 100%; display: grid; gap: 6px; }
   .xp-text { font: 500 0.85rem var(--f-mono); }
@@ -303,6 +315,7 @@
 <body>
 <div class="wrap">
   <div class="tools">
+    <button class="chip" id="tmr" type="button" aria-pressed="false" title="Cronometru de 10 secunde pe întrebare, cu puncte de viteză">Cronometru: oprit</button>
     <button class="chip" id="snd" type="button" aria-pressed="true">Sunet: pornit</button>
   </div>
 
@@ -324,7 +337,7 @@
 
   <!-- ECRAN: alegerea jocului -->
   <main id="home" class="wrap" style="gap:22px">
-    <p class="lead">Unsprezece moduri de joc, <strong>zece întrebări</strong> fiecare. Gratuit și fără cont. Alege unul și vezi cât de bine știi harta.</p>
+    <p class="lead">Peste zece moduri de joc, cu <strong>zece întrebări</strong> fiecare. Gratuit și fără cont. Alege unul și vezi cât de bine știi harta.</p>
 
     <div class="strip" id="strip" aria-label="Seria și insignele tale"></div>
 
@@ -355,6 +368,7 @@
         <span>La rând <b id="st-streak">0</b></span>
       </div>
     </div>
+    <div class="tbar" id="tbar" hidden aria-hidden="true"><span></span><b id="tlabel"></b></div>
     <div class="ticks" id="ticks" aria-hidden="true"></div>
     <div class="duelbar" id="duelbar" hidden>
       <div class="stats"><span>Adversar: <b id="duel-opp-name"></b></span><span id="duel-opp-score"></span></div>
@@ -380,6 +394,16 @@
       <button class="btn" id="next" type="button" hidden>Următoarea</button>
     </div>
     <p class="fact" id="fact" hidden></p>
+  </section>
+
+  <!-- ECRAN: colecția de țări -->
+  <section id="col" class="play" hidden>
+    <div class="bar"><button class="link" id="col-back" type="button">← Toate jocurile</button></div>
+    <h2 class="prompt" style="font-size: clamp(1.8rem, 5vw, 2.6rem)">Colecția de țări</h2>
+    <p class="ask" id="col-count"></p>
+    <div class="xpbar"><span id="col-fill"></span></div>
+    <p class="ask">Țările se deblochează când le ghicești corect în orice joc: capitale, steaguri, vecini, continente sau hărți.</p>
+    <div id="col-list" class="col-list"></div>
   </section>
 
   <!-- ECRAN: alegerea continentului pentru „Găsește pe hartă” -->
@@ -961,11 +985,11 @@
       return rev ? {
         kicker: 'Capitala', prompt: x.c, ask: 'Din ce țară este capitala?',
         options: opts.map(function (o) { return { label: o.n }; }), correct: opts.indexOf(x),
-        reveal: x.c + ' este capitala: ' + x.n + '.', short: x.c + ' → ' + x.n, fact: fact
+        reveal: x.c + ' este capitala: ' + x.n + '.', short: x.c + ' → ' + x.n, fact: fact, cc: x.cca
       } : {
         kicker: 'Țara', prompt: x.n, ask: 'Care este capitala?',
         options: opts.map(function (o) { return { label: o.c }; }), correct: opts.indexOf(x),
-        reveal: 'Capitala: ' + x.c + '.', short: x.n + ' → ' + x.c, fact: fact
+        reveal: 'Capitala: ' + x.c + '.', short: x.n + ' → ' + x.c, fact: fact, cc: x.cca
       };
     });
   }
@@ -1023,7 +1047,7 @@
         options: CONT_ORDER.map(function (k) { return { label: CONT[k] }; }),
         correct: CONT_ORDER.indexOf(x.k),
         reveal: x.n + ' se află în ' + CONT[x.k] + '.',
-        short: x.n + ' → ' + CONT[x.k], fact: FACTS_C[x.n]
+        short: x.n + ' → ' + CONT[x.k], fact: FACTS_C[x.n], cc: x.cca
       };
     });
   }
@@ -1078,7 +1102,7 @@
         short = x.n + ' → ' + yes.n;
       }
       return {
-        kicker: 'Vecinii', prompt: x.n, ask: ask,
+        kicker: 'Vecinii', prompt: x.n, ask: ask, cc: x.cca,
         options: opts.map(function (o) { return { label: o.n }; }), correct: correct,
         reveal: reveal, short: short, fact: FACTS_C[x.n]
       };
@@ -1193,7 +1217,7 @@
       return {
         kicker: 'Steagul', prompt: 'Al cui este steagul?', ask: '', img: 'steaguri/' + x.cca.toLowerCase() + '.svg',
         options: opts.map(function (o) { return { label: o.n }; }), correct: opts.indexOf(x),
-        reveal: 'Acesta este steagul: ' + x.n + '.', short: 'Steagul → ' + x.n, fact: FACTS_C[x.n]
+        reveal: 'Acesta este steagul: ' + x.n + '.', short: 'Steagul → ' + x.n, fact: FACTS_C[x.n], cc: x.cca
       };
     });
   }
@@ -1222,12 +1246,12 @@
       var x = it.x, map = { src: 'lume', cont: K, target: x.cca, mode: it.mode };
       if (it.mode === 'click') {
         return { kicker: 'Găsește pe hartă', prompt: x.n, ask: 'Atinge țara pe hartă. Poți mări cu + și −.', map: map,
-          reveal: x.n + '.', short: x.n + ' (pe hartă)', fact: FACTS_C[x.n] };
+          reveal: x.n + '.', short: x.n + ' (pe hartă)', fact: FACTS_C[x.n], cc: x.cca };
       }
       var opts = shuffle([x].concat(shuffle(pool.filter(function (y) { return y !== x; })).slice(0, 3)));
       return { kicker: 'Țara marcată', prompt: 'Care este țara marcată?', ask: '', map: map,
         options: opts.map(function (o) { return { label: o.n }; }), correct: opts.indexOf(x),
-        reveal: 'Țara marcată este ' + x.n + '.', short: 'Marcată: ' + x.n, fact: FACTS_C[x.n] };
+        reveal: 'Țara marcată este ' + x.n + '.', short: 'Marcată: ' + x.n, fact: FACTS_C[x.n], cc: x.cca };
     });
   }
   function buildHartaJudete() {
@@ -1492,6 +1516,57 @@
     return { gain: n, xp: after, leveled: levelOf(after) > levelOf(before), level: levelOf(after) };
   }
 
+  // ---------- colecția de țări ----------
+  function knownList() { var k = getJSON('hm-known', []); return Array.isArray(k) ? k : []; }
+  function markKnown(cc) {
+    var k = knownList();
+    if (k.indexOf(cc) !== -1) return false;
+    k.push(cc); setJSON('hm-known', k);
+    return true;
+  }
+
+  // ---------- cronometru pe întrebare ----------
+  var timerOn = store.get('hm-timer') === '1';
+  var tmr = { id: 0 };
+  function renderTimerChip() {
+    var b = $('tmr');
+    b.setAttribute('aria-pressed', String(timerOn));
+    b.textContent = timerOn ? 'Cronometru: pornit' : 'Cronometru: oprit';
+  }
+  function stopTimer() { clearInterval(tmr.id); tmr.id = 0; }
+  function timeLimit(r) { return r.map && r.map.mode === 'click' ? 20 : r.prompt.length > 26 ? 15 : 10; }
+  function startTimer(r) {
+    stopTimer();
+    var box = $('tbar');
+    if (!timerOn || !S || S.mode === 'duel') { box.hidden = true; S.limit = 0; return; }
+    S.limit = timeLimit(r); S.qStart = Date.now();
+    box.hidden = false; box.classList.remove('low');
+    var fill = box.firstChild;
+    var left = function () { return Math.max(0, S.limit * 1000 - (Date.now() - S.qStart)); };
+    var paint = function () {
+      var l = left();
+      fill.style.width = (100 * l / (S.limit * 1000)) + '%';
+      box.classList.toggle('low', l < 3000);
+      $('tlabel').textContent = Math.ceil(l / 1000) + ' s';
+    };
+    paint();
+    tmr.id = setInterval(function () {
+      if (!S || S.answered) { stopTimer(); return; }
+      paint();
+      if (left() <= 0) { stopTimer(); timeUp(); }
+    }, 100);
+  }
+  function timeUp() {
+    var r = S.rounds[S.i];
+    S.timedOut = true;
+    if (r.options) choose(-1);
+    else if (r.map) {
+      settle(false, r, shapeName(r.map.src, r.map.target) + ' este marcată cu verde.');
+      revealMap(r, null, false);
+    }
+    S.timedOut = false;
+  }
+
   // ---------- recorduri, serie, insigne ----------
   function bestKey(id) { return 'hm-best-' + id + (id === 'capitale' ? '-' + zone : id === 'harta' ? '-' + mapCont : ''); }
   function getBest(id) { var v = parseInt(store.get(bestKey(id)), 10); return isNaN(v) ? null : v; }
@@ -1508,6 +1583,8 @@
     { id: 'p-compara', name: '10 din 10 la Mai mare', desc: 'Scor perfect la Mai mare, mai mic' },
     { id: 'p-continente', name: '10 din 10 la Continente', desc: 'Scor perfect la Continente' },
     { id: 'p-steaguri', name: '10 din 10 la Steaguri', desc: 'Scor perfect la Steaguri' },
+    { id: 'col50', name: 'Colecționar', desc: 'Ai descoperit 50 de țări în colecție' },
+    { id: 'col194', name: 'Toată lumea', desc: 'Ai descoperit toate cele 194 de țări' },
     { id: 'p-viata', name: '15 la 3 vieți', desc: 'Nimerește 15 întrebări la modul 3 vieți' },
     { id: 'p-vecini', name: '10 din 10 la Vecinii', desc: 'Scor perfect la Vecinii' },
     { id: 'p-romania', name: '10 din 10 la România', desc: 'Scor perfect la Cunoaște România' },
@@ -1709,6 +1786,29 @@
   // ---------- ecrane și joc ----------
   var S = null;
 
+  function openCol() {
+    var known = knownList(), set = {};
+    known.forEach(function (c) { set[c] = 1; });
+    var have = COUNTRIES.filter(function (x) { return set[x.cca]; }).length;
+    $('col-count').textContent = have + ' / ' + COUNTRIES.length + ' țări descoperite';
+    $('col-fill').style.width = Math.round(100 * have / COUNTRIES.length) + '%';
+    var host = $('col-list'); host.textContent = '';
+    CONT_ORDER.forEach(function (k) {
+      var list = COUNTRIES.filter(function (x) { return x.k === k; }).sort(function (a, b) { return a.n.localeCompare(b.n, 'ro'); });
+      var got = list.filter(function (x) { return set[x.cca]; }).length;
+      var h = document.createElement('h3'); h.textContent = CONT[k] + ' · ' + got + '/' + list.length;
+      var ul = document.createElement('ul'); ul.className = 'col-grid';
+      list.forEach(function (x) {
+        var li = document.createElement('li'); li.className = set[x.cca] ? 'got' : 'lock';
+        var im = document.createElement('img'); im.loading = 'lazy'; im.alt = ''; im.src = 'steaguri/' + x.cca.toLowerCase() + '.svg';
+        var nm = document.createElement('span'); nm.textContent = set[x.cca] ? x.n : '???';
+        li.appendChild(im); li.appendChild(nm); ul.appendChild(li);
+      });
+      host.appendChild(h); host.appendChild(ul);
+    });
+    show('col'); window.scrollTo(0, 0);
+  }
+
   function openCont() {
     var host = $('cont-tiles');
     host.textContent = '';
@@ -1729,7 +1829,8 @@
   }
 
   function show(which) {
-    ['home', 'play', 'end', 'boards', 'cont', 'duel'].forEach(function (id) { $(id).hidden = id !== which; });
+    if (which !== 'play') stopTimer();
+    ['home', 'play', 'end', 'boards', 'cont', 'duel', 'col'].forEach(function (id) { $(id).hidden = id !== which; });
   }
 
   function renderHome() {
@@ -1759,6 +1860,15 @@
     du.addEventListener('click', function () { duelOpen(''); });
     host.appendChild(du);
 
+    var cl = document.createElement('button');
+    cl.type = 'button'; cl.className = 'tile daily';
+    var ch = document.createElement('h2'); ch.textContent = 'Colecția de țări';
+    var cp = document.createElement('p'); cp.textContent = 'Ghicește corect o țară și se deblochează în colecție, cu steag cu tot. Le poți aduna pe toate?';
+    var cs = document.createElement('p'); cs.className = 'record'; cs.textContent = knownList().length + ' / ' + COUNTRIES.length + ' descoperite';
+    cl.appendChild(ch); cl.appendChild(cp); cl.appendChild(cs);
+    cl.addEventListener('click', openCol);
+    host.appendChild(cl);
+
     GAME_IDS.forEach(function (id) {
       var g = GAMES[id];
       var b = document.createElement('button');
@@ -1782,7 +1892,7 @@
   function begin(o) {
     S = o;
     S.i = 0; S.score = 0; S.streak = 0; S.results = []; S.wrong = []; S.answered = false; S.sent = false;
-    S.t0 = Date.now(); S.finishMs = 0; S.sfxDone = false; S.lives = 3;
+    S.t0 = Date.now(); S.finishMs = 0; S.sfxDone = false; S.lives = 3; S.speedXp = 0; S.newKnown = 0; S.limit = 0;
     $('st-q').hidden = !!S.endless; $('st-lives').hidden = !S.endless;
     renderOppBar();
     var t = $('ticks'); t.textContent = '';
@@ -1829,6 +1939,7 @@
       ticks[k].className = 'tick' + (S.results[k] === true ? ' good' : S.results[k] === false ? ' bad' : k === S.i ? ' now' : '');
     }
     if (S.i === 0) S.t0 = Date.now();
+    S.limit = 0;
     $('kicker').textContent = r.kicker;
     $('prompt').textContent = r.prompt;
     $('prompt').classList.toggle('long', r.prompt.length > 26);
@@ -1855,6 +1966,7 @@
     var fb = $('fb'); fb.textContent = ''; fb.className = 'fb-text';
     $('fact').hidden = true; $('fact').textContent = '';
     $('next').hidden = true;
+    startTimer(r);
   }
 
   function settle(ok, r, text) {
@@ -1862,9 +1974,17 @@
     S.results[S.i] = ok;
     if (ok) { S.score++; S.streak++; } else { S.streak = 0; S.wrong.push(r); }
     sfx(ok ? 'ok' : 'no');
+    stopTimer();
+    var extra = '';
+    if (ok && S.limit) {
+      var bonus = Math.round(5 * Math.max(0, S.limit * 1000 - (Date.now() - S.qStart)) / (S.limit * 1000));
+      S.speedXp = (S.speedXp || 0) + bonus;
+      if (bonus > 0) extra += ' Viteză: +' + bonus + ' XP.';
+    }
+    if (ok && r.cc && markKnown(r.cc)) { S.newKnown = (S.newKnown || 0) + 1; extra += ' ✦ Țară nouă în colecție.'; }
     var fb = $('fb');
     fb.className = 'fb-text ' + (ok ? 'good' : 'bad');
-    fb.textContent = (ok ? '✓ Corect. ' : '✗ Greșit. ') + text;
+    fb.textContent = (ok ? '✓ Corect. ' : S.timedOut ? '⏱ Timpul a expirat. ' : '✗ Greșit. ') + text + extra;
     if (r.fact) { $('fact').textContent = 'Știai că? ' + r.fact; $('fact').hidden = false; }
     $('st-score').textContent = S.score;
     $('st-streak').textContent = S.streak;
@@ -1957,8 +2077,12 @@
     if (!S.endless && S.mode !== 'repeat' && score === total) xpGain += 20;
     if (S.mode === 'daily' && canSubmit) xpGain += 30;
     if (S.mode === 'duel') xpGain += 10;
+    xpGain += (S.speedXp || 0) + (S.newKnown || 0) * 3;
+    var kc = knownList().length;
+    if (kc >= 50) award('col50', bag);
+    if (kc >= COUNTRIES.length) award('col194', bag);
     var xr = addXp(xpGain);
-    S.xpText = '+' + xpGain + ' XP · ' + (xr.leveled ? 'Nivel nou: ' + LEVELS[xr.level][1] + '!' : LEVELS[xr.level][1] + ', ' + xr.xp + ' XP');
+    S.xpText = '+' + xpGain + ' XP' + (S.speedXp ? ' (viteză ' + S.speedXp + ')' : '') + (S.newKnown ? ' · ' + S.newKnown + ' țări noi în colecție' : '') + ' · ' + (xr.leveled ? 'Nivel nou: ' + LEVELS[xr.level][1] + '!' : LEVELS[xr.level][1] + ', ' + xr.xp + ' XP');
     $('end-xp').textContent = S.xpText; $('end-xp').hidden = xpGain === 0 && !xr.leveled;
     $('end-rec').textContent = rec;
     var bb = $('end-badges');
@@ -2219,6 +2343,9 @@
   $('show-boards').addEventListener('click', openBoards);
   $('boards-back').addEventListener('click', renderHome);
   $('cont-back').addEventListener('click', renderHome);
+  $('col-back').addEventListener('click', renderHome);
+  $('tmr').addEventListener('click', function () { timerOn = !timerOn; store.set('hm-timer', timerOn ? '1' : '0'); renderTimerChip(); });
+  renderTimerChip();
   $('brand').addEventListener('click', function (e) {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
     e.preventDefault(); renderHome(); window.scrollTo(0, 0);
