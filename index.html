@@ -572,6 +572,23 @@
   .tile { transition: transform 0.15s ease, border-color 0.12s ease; }
   @media (hover: hover) { .tile:hover:not(:disabled) { transform: translateY(-4px) rotate(-0.6deg); } .tile:nth-child(even):hover:not(:disabled) { transform: translateY(-4px) rotate(0.6deg); } }
   @media (prefers-reduced-motion: reduce) { .scene .cl, .scene .sun, .pinring { animation: none; } .scene .ly { transition: none; } }
+
+/* Atlas: home-only visual refresh, preserves existing game controls. */
+#home .atlas-intro{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:18px;padding:clamp(22px,4vw,36px);border-radius:26px;background:#123d3b;color:#f7fff9;overflow:hidden;position:relative}
+#home .atlas-intro h2{font-size:clamp(2rem,5vw,3.5rem);line-height:1.02;letter-spacing:-.04em;margin:8px 0 14px;color:#fff}
+#home .atlas-intro p{max-width:43ch;color:#d4ede2;font-size:1rem}
+#home .atlas-intro .atlas-eyebrow{font-size:.72rem;font-weight:900;letter-spacing:.13em;color:#a6e2c7}
+.atlas-globe{width:100%;max-width:240px;justify-self:center;filter:drop-shadow(0 10px 24px #092b2860)}
+.atlas-cta{display:inline-block;margin-top:18px;padding:11px 17px;border-radius:12px;background:#f4cd78;color:#143936;font-weight:900;text-decoration:none}
+.atlas-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.atlas-paths a{position:relative;display:grid;gap:5px;padding:18px;border-radius:18px;background:var(--paper);border:1px solid var(--rule-strong);color:var(--ink);text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}
+.atlas-paths a:hover{transform:translateY(-3px);box-shadow:0 8px 20px #123d3b16}
+.atlas-paths strong{font-size:1.2rem}.atlas-paths small{color:var(--ink-soft);line-height:1.35}.atlas-icon{font-size:1.7rem}.atlas-arrow{position:absolute;right:14px;top:14px;color:var(--ink-soft)}
+.atlas-heading{display:grid;gap:4px;scroll-margin-top:16px}.atlas-heading h2{font-size:1.35rem}.atlas-heading p{color:var(--ink-soft);font-size:.9rem}
+#home .scene{height:clamp(82px,13vw,120px)}#home .hello{margin-top:-10px}#home .tile:not(.daily){border-radius:18px;min-height:145px}#home .tile:not(.daily):hover{box-shadow:0 8px 18px #123d3b15}
+@media(min-width:800px){#home #tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){#home .atlas-intro{grid-template-columns:1fr}.atlas-globe{display:none}.atlas-paths{grid-template-columns:1fr}.atlas-paths a{grid-template-columns:auto 1fr;column-gap:12px;padding:14px}.atlas-icon{grid-row:span 2}.atlas-paths small{grid-column:2}.atlas-arrow{right:12px}}
+@media(prefers-reduced-motion:reduce){.atlas-paths a{transition:none}.atlas-paths a:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -604,11 +621,12 @@
     </div>
     <div class="hello" id="hello-box" title="Atinge ca să schimbi mesajul"><span class="mascot-slot" data-size="92"></span><p id="hello"></p></div>
 
-    <p class="lead">Peste zece moduri de joc, cu <strong>zece întrebări</strong> fiecare. Gratuit și fără cont. Alege unul și vezi cât de bine știi harta.</p>
-
-    <section aria-label="Resurse educaționale" style="border:1px solid var(--rule-strong);background:var(--paper);border-radius:16px;padding:20px;display:grid;gap:10px"><h2>Învață și predă cu Harta Mută</h2><p>Lecții cu explicații, activități pentru tabla interactivă și fișe de lucru imprimabile. Gratuit, fără cont.</p><div><a href="educatie.html" style="display:inline-block;background:var(--accent);color:var(--accent-ink);padding:10px 18px;border-radius:10px;font-weight:700;text-decoration:none">Elevi și profesori →</a></div></section>
+    <div class="atlas-intro"><div><p class="atlas-eyebrow">ATLAS INTERACTIV • GRATUIT</p><h2>O lume întreagă<br>de descoperit.</h2><p>Alege o destinație: exersează geografia, învață ceva nou sau pregătește o activitate pentru clasă.</p><a class="atlas-cta" href="#atlas-games">Explorează jocurile ↓</a></div><svg class="atlas-globe" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="95" fill="#d5efdf" stroke="#90cbb8" stroke-width="2"/><g fill="none" stroke="#79aa9c" stroke-width="1.5"><ellipse cx="110" cy="110" rx="45" ry="95"/><ellipse cx="110" cy="110" rx="76" ry="95"/><path d="M15 110h190M30 60h160M30 160h160"/></g><g fill="#21846d"><path d="M44 50l27-14 32 9 9 16-18 17-11 24-19-3-7-21-19-9zM83 106l24 7 11 22-18 35-12 15-6-27-12-24zM124 44l31-5 36 27-8 19-25-3-9 19-24-9-11-25zM124 101l28 3 12 20-17 36-16-9-11-28zM166 152l23-6 13 14-8 16-26-3z"/></g><path d="M48 143Q106 24 179 110" fill="none" stroke="#e4a449" stroke-width="3" stroke-dasharray="5 6"/><circle cx="48" cy="143" r="5" fill="#f3b84e"/><circle cx="179" cy="110" r="5" fill="#f3b84e"/></svg></div>
+    <div class="atlas-paths" aria-label="Alege traseul tău"><a href="#atlas-games"><span class="atlas-icon" aria-hidden="true">🧭</span><strong>Joacă</strong><small>Hărți, dueluri și provocări</small><span class="atlas-arrow" aria-hidden="true">↗</span></a><a href="educatie.html#topic"><span class="atlas-icon" aria-hidden="true">📚</span><strong>Învață</strong><small>Explicații și recapitulare</small><span class="atlas-arrow" aria-hidden="true">↗</span></a><a href="educatie.html"><span class="atlas-icon" aria-hidden="true">🏫</span><strong>La clasă</strong><small>Tablă interactivă și fișe</small><span class="atlas-arrow" aria-hidden="true">↗</span></a></div>
+    <div class="atlas-heading"><h2>Jurnalul exploratorului</h2><p>Progresul și realizările tale</p></div>
     <div class="strip" id="strip" aria-label="Seria și insignele tale"></div>
 
+    <div class="atlas-heading" id="atlas-games"><h2>Alege următoarea aventură</h2><p>Explorează în ritmul tău.</p></div>
     <div class="zone">
       <span class="zone-label" id="zone-label">Zonă pentru Capitale</span>
       <div class="seg" role="radiogroup" aria-labelledby="zone-label">
