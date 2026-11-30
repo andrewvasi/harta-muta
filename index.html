@@ -623,7 +623,6 @@
 
     <div class="atlas-intro"><div><p class="atlas-eyebrow">ATLAS INTERACTIV • GRATUIT</p><h2>O lume întreagă<br>de descoperit.</h2><p>Alege o destinație: exersează geografia, învață ceva nou sau pregătește o activitate pentru clasă.</p><a class="atlas-cta" href="#atlas-games">Explorează jocurile ↓</a></div><svg class="atlas-globe" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="95" fill="#d5efdf" stroke="#90cbb8" stroke-width="2"/><g fill="none" stroke="#79aa9c" stroke-width="1.5"><ellipse cx="110" cy="110" rx="45" ry="95"/><ellipse cx="110" cy="110" rx="76" ry="95"/><path d="M15 110h190M30 60h160M30 160h160"/></g><g fill="#21846d"><path d="M44 50l27-14 32 9 9 16-18 17-11 24-19-3-7-21-19-9zM83 106l24 7 11 22-18 35-12 15-6-27-12-24zM124 44l31-5 36 27-8 19-25-3-9 19-24-9-11-25zM124 101l28 3 12 20-17 36-16-9-11-28zM166 152l23-6 13 14-8 16-26-3z"/></g><path d="M48 143Q106 24 179 110" fill="none" stroke="#e4a449" stroke-width="3" stroke-dasharray="5 6"/><circle cx="48" cy="143" r="5" fill="#f3b84e"/><circle cx="179" cy="110" r="5" fill="#f3b84e"/></svg></div>
     <div class="atlas-paths" aria-label="Alege traseul tău"><a href="#atlas-games"><span class="atlas-icon" aria-hidden="true">🧭</span><strong>Joacă</strong><small>Hărți, dueluri și provocări</small><span class="atlas-arrow" aria-hidden="true">↗</span></a><a href="educatie.html#topic"><span class="atlas-icon" aria-hidden="true">📚</span><strong>Învață</strong><small>Explicații și recapitulare</small><span class="atlas-arrow" aria-hidden="true">↗</span></a><a href="educatie.html"><span class="atlas-icon" aria-hidden="true">🏫</span><strong>La clasă</strong><small>Tablă interactivă și fișe</small><span class="atlas-arrow" aria-hidden="true">↗</span></a></div>
-    <a href="geoexpeditia.html" style="display:grid;gap:8px;background:#123d3b;color:#fff;padding:22px;border-radius:20px;text-decoration:none"><span style="color:#f4cd78;font-size:.8rem;font-weight:800;letter-spacing:.08em">JOC NOU • 5 RUNDE</span><strong style="font-size:1.55rem">⛰ GeoExpediția</strong><span>Răspunsurile comune valorează puțin. Descoperă răspunsuri rare și cucerește vârful!</span><span style="color:#f4cd78;font-weight:800">Începe expediția →</span></a>
     <div class="atlas-heading"><h2>Jurnalul exploratorului</h2><p>Progresul și realizările tale</p></div>
     <div class="strip" id="strip" aria-label="Seria și insignele tale"></div>
 
@@ -2490,16 +2489,15 @@
     var host = $('tiles');
     host.textContent = '';
 
-    var daily = getJSON('hm-daily', {});
-    var today = todayStr();
+    var dailyDate = new Date().toISOString().slice(0,10);
+    var daily = getJSON('hm-geo-daily-v1:'+dailyDate, {});
     var db = document.createElement('button');
     db.type = 'button'; db.className = 'tile daily';
-    var dh = document.createElement('h2'); dh.textContent = 'Provocarea zilei';
-    var dp = document.createElement('p'); dp.textContent = 'Zece întrebări mixte, aceleași pentru toți jucătorii, în fiecare zi.';
-    var ds = document.createElement('p'); ds.className = 'sample'; ds.textContent = today.split('-').reverse().join('.');
+    var dh = document.createElement('h2'); dh.textContent = 'GeoExpediția · Provocarea zilei';
+    var dp = document.createElement('p'); dp.textContent = '7 întrebări, răspunsuri rare și o singură încercare pe zi.';
     var dr = document.createElement('p'); dr.className = 'record';
-    dr.textContent = daily.date === today ? 'Ai jucat azi: ' + daily.score + '/10' : 'Nejucată azi';
-    db.appendChild(dh); db.appendChild(dp); db.appendChild(ds); db.appendChild(dr);
+    dr.textContent = daily.status === 'done' ? 'Scorul de azi: '+daily.total+'/700 P' : daily.status === 'started' ? 'Încercarea de azi a fost începută' : 'Expediția de azi este disponibilă';
+    db.appendChild(dh); db.appendChild(dp); db.appendChild(dr);
     decorate(db, 'zilnic');
     db.addEventListener('click', startDaily);
     host.appendChild(db);
@@ -2575,10 +2573,7 @@
   function startGame(id) {
     begin({ id: id, mode: 'normal', board: boardId(id), rounds: GAMES[id].build(), endless: !!GAMES[id].endless, label: GAMES[id].name + (GAMES[id].sub ? ' · ' + GAMES[id].sub() : '') });
   }
-  function startDaily() {
-    var d = todayStr();
-    begin({ id: 'zilnic', mode: 'daily', board: 'zilnic-' + d, date: d, rounds: buildDaily(d), label: 'Provocarea zilei' });
-  }
+  function startDaily() { location.href = 'geoexpeditia.html'; }
   function startRepeat() {
     if (!S || !S.wrong.length) return;
     begin({ id: S.id, mode: 'repeat', board: null, rounds: S.wrong.map(reshuffleRound), label: 'Repetă greșelile' });
