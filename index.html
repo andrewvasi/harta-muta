@@ -2642,7 +2642,7 @@
     if (st.user) {
       $('acct-title').textContent = 'Contul tău';
       var prof = st.profile || {};
-      body.appendChild(el('p', '', 'Intrat ca ' + (prof.username || '…') + ' (' + st.user.email + ')' + (store.get('hm-role') ? ' · ' + (store.get('hm-role') === 'student' ? 'Student' : 'Elev') : '')));
+      body.appendChild(el('p', '', 'Intrat ca ' + (prof.username || '…') + ' (' + st.user.email + ')' + (store.get('hm-role') ? ' · ' + (store.get('hm-role') === 'profesor' ? 'Profesor' : 'Elev') : '')));
       body.appendChild(el('p', 'note', st.syncing ? 'Se sincronizează…' : st.error ? 'Ultima salvare a eșuat. Progresul rămâne pe acest dispozitiv și se va retrimite.' : 'Insignele, XP-ul, recordurile și seriile sunt salvate în cont.'));
       var lab = el('label', 'chk'), cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = prof.public !== false;
       lab.appendChild(cb); lab.appendChild(document.createTextNode('Profil public (oricine cu linkul îl poate vedea)'));
@@ -2665,9 +2665,9 @@
     var go = el('button', 'btn', mode === 'up' ? 'Creează cont' : mode === 'forgot' ? 'Trimite linkul' : 'Intră'); go.type = 'button';
     var role = 'elev';
     if (mode === 'up') {
-      var rg = el('div', 'tabs'); rg.setAttribute('role', 'radiogroup'); rg.setAttribute('aria-label', 'Ești elev sau student?');
-      var rl = el('label', '', 'Ești elev sau student?'); body.appendChild(rl);
-      [['elev', 'Elev'], ['student', 'Student']].forEach(function (r) {
+      var rg = el('div', 'tabs'); rg.setAttribute('role', 'radiogroup'); rg.setAttribute('aria-label', 'Ești elev sau profesor?');
+      var rl = el('label', '', 'Ești elev sau profesor?'); body.appendChild(rl);
+      [['elev', 'Elev'], ['profesor', 'Profesor']].forEach(function (r) {
         var x = el('button', 'btn ghost', r[1]); x.type = 'button'; x.setAttribute('role', 'radio'); x.setAttribute('aria-pressed', String(role === r[0])); x.setAttribute('aria-checked', String(role === r[0]));
         x.addEventListener('click', function () { role = r[0]; Array.prototype.forEach.call(rg.children, function (c, i) { var on = i === (r[0] === 'elev' ? 0 : 1); c.setAttribute('aria-pressed', String(on)); c.setAttribute('aria-checked', String(on)); }); });
         rg.appendChild(x);
@@ -2677,7 +2677,7 @@
     body.appendChild(em.l); if (mode !== 'forgot') body.appendChild(pw.l);
     body.appendChild(go);
     if (mode === 'in') { var fg = el('button', 'btn ghost', 'Am uitat parola'); fg.type = 'button'; fg.addEventListener('click', function () { drawAcct('forgot'); }); body.appendChild(fg); }
-    if (mode === 'up') body.appendChild(el('p', 'note', 'Răspunsul elev/student rămâne privat și nu apare în profilul public. Folosim emailul doar pentru cont. Numele de jucător apare în clasamente și pe profilul public.'));
+    if (mode === 'up') body.appendChild(el('p', 'note', 'Răspunsul elev/profesor rămâne privat și nu apare în profilul public. Folosim emailul doar pentru cont. Numele de jucător apare în clasamente și pe profilul public.'));
     body.appendChild(msg);
     function run() {
       var e = em.i.value.trim(); if (!e) { say('Scrie adresa de email.', 'err'); return; }
