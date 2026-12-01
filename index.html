@@ -1427,15 +1427,16 @@
   function buildCapitale(z) {
     var pool = COUNTRIES.filter(function (x) { return x.c && (z === 'W' || x.k === 'E'); });
     return shuffle(pool).slice(0, ROUNDS).map(function (x) {
-      var rev = rng() < 0.35;
+      var okMap = x.cca !== 'TUV';
+      var canClick = okMap && x.a >= 10000 && (x.k !== 'O' || ['AUS', 'NZL', 'PNG', 'FJI', 'SLB', 'VUT', 'FSM', 'PLW'].indexOf(x.cca) !== -1);
+      var rev = canClick && rng() < 0.4;
       var near = shuffle(pool.filter(function (y) { return y !== x && y.k === x.k; }));
       var far = shuffle(pool.filter(function (y) { return y !== x && y.k !== x.k; }));
       var opts = shuffle([x].concat(near.concat(far).slice(0, 3)));
       var fact = FACTS_C[x.n];
-      var okMap = !x.amb && (x.k === 'O' ? ['AUS', 'NZL', 'PNG', 'FJI', 'SLB', 'VUT', 'FSM', 'PLW'].indexOf(x.cca) !== -1 : x.a >= 10000);
       return rev ? {
-        kicker: 'Capitala', prompt: x.c, ask: 'Din ce țară este capitala?',
-        options: opts.map(function (o) { return { label: o.n }; }), correct: opts.indexOf(x),
+        kicker: 'Capitala', prompt: x.c, ask: 'Atinge pe hartă țara cu această capitală. Poți mări cu + și −.',
+        map: { src: 'lume', cont: x.k, target: x.cca, mode: 'click' },
         reveal: x.c + ' este capitala: ' + x.n + '.', short: x.c + ' → ' + x.n, fact: fact, cc: x.cca
       } : {
         kicker: 'Țara', prompt: x.n, ask: 'Care este capitala?',
