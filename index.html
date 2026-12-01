@@ -2187,7 +2187,7 @@
     zilnic: ['📅', '#1CB0F6', '#1899D6'], duel: ['⚔️', '#FF4B4B', '#EA2B2B'], colectie: ['🏆', '#FFC800', '#B38F00'],
     capitale: ['🏛️', '#FF9600', '#B96E00'], judete: ['🏘️', '#58CC02', '#3F8F00'], compara: ['⚖️', '#1CB0F6', '#1485BA'], continente: ['🌍', '#2BD1A5', '#16886C'],
     viata: ['❤️', '#FF4B4B', '#D63838'], steaguri: ['🚩', '#FF9600', '#B96E00'], vecini: ['🤝', '#CE82FF', '#9B52CC'], romania: ['🏔️', '#58CC02', '#3F8F00'],
-    harta: ['📍', '#FF5FA2', '#C93A78'], 'harta-judete': ['🗺️', '#1CB0F6', '#1485BA'], munti: ['⛰️', '#8B6CFF', '#5F43CC']
+    harta: ['📍', '#FF5FA2', '#C93A78'], 'harta-judete': ['🗺️', '#1CB0F6', '#1485BA'], munti: ['⛰️', '#8B6CFF', '#5F43CC'], drum: ['🧭', '#2BD1A5', '#16886C']
   };
   function decorate(b, key) {
     var ic = ICONS[key]; if (!ic) return;
@@ -2561,6 +2561,17 @@
     decorate(cl, 'colectie');
     cl.addEventListener('click', openCol);
     host.appendChild(cl);
+
+    var dr = document.createElement('button');
+    dr.type = 'button'; dr.className = 'tile';
+    var drh = document.createElement('h2'); drh.textContent = 'Drumul · de la o țară la alta';
+    var drp = document.createElement('p'); drp.textContent = 'Primești o țară de start și una de final. Treci doar prin vecini, pe cel mai scurt drum, cu un punct care se mută pe hartă.';
+    var drs = document.createElement('p'); drs.className = 'record';
+    var dst = getJSON('hm-drum', {}); drs.textContent = dst.played ? 'Misiuni terminate: ' + dst.played : 'Nou · România → Africa de Sud?';
+    dr.appendChild(drh); dr.appendChild(drp); dr.appendChild(drs);
+    decorate(dr, 'drum');
+    dr.addEventListener('click', function () { location.href = 'drumul.html'; });
+    host.appendChild(dr);
 
     GAME_IDS.forEach(function (id) {
       var g = GAMES[id];
