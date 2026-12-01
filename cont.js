@@ -66,6 +66,7 @@
   // ---- încărcarea bibliotecii și a sesiunii ----
   function handler(ev, session) {
     st.user = session ? session.user : null;
+    try { var rl = st.user && st.user.user_metadata && st.user.user_metadata.role; if (rl) lsSet('hm-role', rl); } catch (e) {}
     if (ev === 'PASSWORD_RECOVERY') st.recovery = true;
     if (!session) { st.profile = null; }
     emit();
@@ -154,8 +155,8 @@
     sync: sync,
     ro: ro,
     usernameFree: function (u) { return load().then(function (sb) { return sb.rpc('username_free', { u: u }); }).then(function (r) { if (r.error) throw r.error; return !!r.data; }); },
-    signUp: function (email, pw, username) {
-      return load().then(function (sb) { return sb.auth.signUp({ email: email, password: pw, options: { data: { username: username }, emailRedirectTo: here() } }); })
+    signUp: function (email, pw, username, role) {
+      return load().then(function (sb) { return sb.auth.signUp({ email: email, password: pw, options: { data: { username: username, role: role === 'student' ? 'student' : 'elev' }, emailRedirectTo: here() } }); })
         .then(function (r) { if (r.error) throw r.error; return { needsConfirm: !r.data.session }; });
     },
     signIn: function (email, pw) {
