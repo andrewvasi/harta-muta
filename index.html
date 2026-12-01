@@ -720,16 +720,6 @@
     <div class="atlas-paths" id="atlas-paths" aria-label="Alege traseul tău"><a href="#atlas-games"><span class="atlas-icon" aria-hidden="true">🧭</span><strong>Joacă</strong><small>Hărți, dueluri și provocări</small><span class="atlas-arrow" aria-hidden="true">↗</span></a><a href="educatie.html#topic"><span class="atlas-icon" aria-hidden="true">📚</span><strong>Învață</strong><small>Explicații și recapitulare</small><span class="atlas-arrow" aria-hidden="true">↗</span></a><a href="educatie.html"><span class="atlas-icon" aria-hidden="true">🏫</span><strong>La clasă</strong><small>Tablă interactivă și fișe</small><span class="atlas-arrow" aria-hidden="true">↗</span></a></div>
 
     <div class="atlas-heading" id="atlas-games"><h2>Alege următoarea aventură</h2><p>Explorează în ritmul tău.</p></div>
-    <div class="zone">
-      <span class="zone-label" id="zone-label">Zonă pentru Capitale</span>
-      <div class="seg" role="radiogroup" aria-labelledby="zone-label">
-        <input type="radio" name="zone" id="zone-e" value="E" checked>
-        <label for="zone-e">Europa</label>
-        <input type="radio" name="zone" id="zone-w" value="W">
-        <label for="zone-w">Toată lumea</label>
-      </div>
-    </div>
-
     <div class="tiles" id="tiles"></div>
     <div><button class="btn ghost" id="show-boards" type="button" hidden>Vezi clasamentele</button></div>
     <p class="note">Suprafețele și populațiile sunt valori aproximative, rotunjite. Hărțile sunt simplificate și folosesc datele Natural Earth (domeniu public).</p>
@@ -789,8 +779,8 @@
   <!-- ECRAN: alegerea continentului pentru „Găsește pe hartă” -->
   <section id="cont" class="play" hidden>
     <div class="bar"><button class="link" id="cont-back" type="button">← Toate jocurile</button></div>
-    <h2 class="prompt" style="font-size: clamp(1.8rem, 5vw, 2.6rem)">Găsește pe hartă</h2>
-    <p class="ask">Alege continentul pe care vrei să joci.</p>
+    <h2 class="prompt" id="cont-title" style="font-size: clamp(1.8rem, 5vw, 2.6rem)">Găsește pe hartă</h2>
+    <p class="ask" id="cont-ask">Alege continentul pe care vrei să joci.</p>
     <div class="tiles" id="cont-tiles"></div>
   </section>
 
@@ -906,7 +896,7 @@
   var ADSENSE = { client: '', slots: { home: '', end: '' } };
   var ROUNDS = 10;
 
-  var CONT = { E: 'Europa', A: 'Asia', F: 'Africa', N: 'America de Nord', S: 'America de Sud', O: 'Oceania' };
+  var CONT = { E: 'Europa', A: 'Asia', F: 'Africa', N: 'America de Nord și Centrală', S: 'America de Sud', O: 'Australia și Oceania' };
   var CONT_ORDER = ['E', 'A', 'F', 'N', 'S', 'O'];
 
   // nume, capitală (null = nu apare la Capitale), continent, suprafață (km²), populație (mil.), ambiguu între continente, cod ISO
@@ -1425,7 +1415,7 @@
 
   // ---------- construirea întrebărilor ----------
   function buildCapitale(z) {
-    var pool = COUNTRIES.filter(function (x) { return x.c && (z === 'W' || x.k === 'E'); });
+    var pool = COUNTRIES.filter(function (x) { return x.c && (z === 'W' || x.k === z); });
     return shuffle(pool).slice(0, ROUNDS).map(function (x) {
       var okMap = x.cca !== 'TUV';
       var canClick = okMap && x.a >= 10000 && (x.k !== 'O' || ['AUS', 'NZL', 'PNG', 'FJI', 'SLB', 'VUT', 'FSM', 'PLW'].indexOf(x.cca) !== -1);
@@ -2117,7 +2107,7 @@
   }
 
   var GAMES = {
-    capitale: { name: 'Capitale', sub: function () { return zone === 'W' ? 'Toată lumea' : 'Europa'; }, blurb: 'Țara și capitala ei, în ambele sensuri.', sample: 'Polonia → ?', build: function () { return buildCapitale(zone); } },
+    capitale: { name: 'Capitale', sub: function () { return zone === 'W' ? 'Toată lumea' : CONT[zone]; }, blurb: 'Țara și capitala ei, în ambele sensuri.', sample: 'Polonia → ?', build: function () { return buildCapitale(zone); } },
     judete: { name: 'Reședințe de județ', blurb: 'Cele 40 de județe ale României și orașele lor de reședință.', sample: 'Cluj → ?', build: buildJudete },
     compara: { name: 'Mai mare, mai mic', blurb: 'Două țări. Care are suprafața sau populația mai mare?', sample: 'Suedia · Germania', build: buildCompara },
     continente: { name: 'Continente', blurb: 'Pune fiecare țară pe continentul ei.', sample: 'Peru → ?', build: buildContinente },
@@ -2130,7 +2120,7 @@
     'harta-judete': { name: 'Județele pe hartă', blurb: 'Cele 40 de județe, direct pe harta României.', sample: 'Unde este Dolj?', build: buildHartaJudete }
   };
   var GAME_IDS = ['capitale', 'judete', 'compara', 'continente', 'viata', 'steaguri', 'vecini', 'romania', 'harta', 'harta-judete', 'munti'];
-  var zone = store.get('hm-zone') === 'W' ? 'W' : 'E';
+  var zone = (store.get('hm-zone') === 'W' || CONT[store.get('hm-zone')]) ? store.get('hm-zone') : 'E';
 
   // ---------- puncte (XP) și niveluri ----------
   var LEVELS = window.HM_CATALOG.levels;
@@ -2394,7 +2384,7 @@
   }
 
   // ---------- clasamente (Supabase) ----------
-  function boardId(id) { return id === 'capitale' ? (zone === 'W' ? 'capitale-lume' : 'capitale-europa') : id === 'harta' ? 'harta-' + CONT_SLUG[mapCont] : id; }
+  function boardId(id) { return id === 'capitale' ? (zone === 'W' ? 'capitale-lume' : zone === 'E' ? 'capitale-europa' : null) : id === 'harta' ? 'harta-' + CONT_SLUG[mapCont] : id; }
   function boardList() {
     return [
       ['zilnic-' + todayStr(), 'Provocarea zilei'],
@@ -2565,20 +2555,26 @@
     show('col'); window.scrollTo(0, 0);
   }
 
-  function openCont() {
+  function openCont(game) {
+    game = game === 'capitale' ? 'capitale' : 'harta';
     var host = $('cont-tiles');
     host.textContent = '';
-    CONT_ORDER.forEach(function (k) {
-      var save = mapCont; mapCont = k;
-      var best = getBest('harta');
-      mapCont = save;
+    $('cont-title').textContent = game === 'capitale' ? 'Capitale' : 'Găsește pe hartă';
+    $('cont-ask').textContent = game === 'capitale' ? 'Alege zona pe care vrei să joci.' : 'Alege continentul pe care vrei să joci.';
+    (game === 'capitale' ? ['W'].concat(CONT_ORDER) : CONT_ORDER).forEach(function (k) {
+      var best;
+      if (game === 'capitale') { var sz = zone; zone = k; best = getBest('capitale'); zone = sz; }
+      else { var save = mapCont; mapCont = k; best = getBest('harta'); mapCont = save; }
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'tile';
-      var h = document.createElement('h2'); h.textContent = CONT[k];
+      var h = document.createElement('h2'); h.textContent = k === 'W' ? 'Toată lumea' : CONT[k];
       var r = document.createElement('p'); r.className = 'record';
       r.textContent = best === null ? 'Încă nejucat' : 'Record: ' + best + '/10';
       b.appendChild(h); b.appendChild(r);
-      b.addEventListener('click', function () { mapCont = k; store.set('hm-mapcont', k); startGame('harta'); });
+      b.addEventListener('click', function () {
+        if (game === 'capitale') { zone = k; store.set('hm-zone', k); startGame('capitale'); }
+        else { mapCont = k; store.set('hm-mapcont', k); startGame('harta'); }
+      });
       host.appendChild(b);
     });
     show('cont');
@@ -2789,7 +2785,7 @@
       r.textContent = best === null ? 'Încă nejucat' : 'Record: ' + best + (id === 'viata' ? '' : '/10');
       b.appendChild(h); b.appendChild(p); b.appendChild(s); b.appendChild(r);
       decorate(b, id);
-      b.addEventListener('click', function () { if (id === 'harta') openCont(); else startGame(id); });
+      b.addEventListener('click', function () { if (id === 'harta' || id === 'capitale') openCont(id); else startGame(id); });
       host.appendChild(b);
     });
     renderStrip(); accUI();
@@ -3304,12 +3300,6 @@
     if ($('play').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
     var n = parseInt(e.key, 10);
     if (n >= 1 && n <= 6) choose(n - 1);
-  });
-  document.querySelectorAll('input[name="zone"]').forEach(function (el) {
-    el.checked = el.value === zone;
-    el.addEventListener('change', function () {
-      zone = el.value; store.set('hm-zone', zone); renderHome();
-    });
   });
 
   $('duel-back').addEventListener('click', renderHome);
