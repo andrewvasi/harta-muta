@@ -1441,7 +1441,6 @@
         kicker: 'Țara', prompt: x.n, ask: 'Care este capitala?',
         options: opts.map(function (o) { return { label: o.c }; }), correct: opts.indexOf(x),
         reveal: 'Capitala: ' + x.c + '.', short: x.n + ' → ' + x.c, fact: fact, cc: x.cca,
-        img: 'steaguri/' + x.cca.toLowerCase() + '.svg',
         map: okMap ? { src: 'lume', cont: x.k, target: x.cca, mode: 'pick' } : undefined
       };
     });
