@@ -581,6 +581,7 @@
 #home .atlas-intro .atlas-eyebrow{font-size:.72rem;font-weight:900;letter-spacing:.13em;color:#a6e2c7}
 .atlas-globe{width:100%;max-width:240px;justify-self:center;filter:drop-shadow(0 10px 24px #092b2860)}
 .atlas-cta{display:inline-block;margin-top:18px;padding:11px 17px;border-radius:12px;background:#f4cd78;color:#143936;font-weight:900;text-decoration:none}
+.atlas-paths[hidden]{display:none}
 .atlas-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .atlas-paths a{position:relative;display:grid;gap:5px;padding:18px;border-radius:18px;background:var(--paper);border:1px solid var(--rule-strong);color:var(--ink);text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}
 .atlas-paths a:hover{transform:translateY(-3px);box-shadow:0 8px 20px #123d3b16}
@@ -712,7 +713,7 @@
     <div class="hello" id="hello-box" title="Atinge ca să schimbi mesajul"><span class="mascot-slot" data-size="92"></span><p id="hello"></p></div>
 
     <div class="atlas-intro"><div><p class="atlas-eyebrow">ATLAS INTERACTIV • GRATUIT</p><h2>O lume întreagă<br>de descoperit.</h2><p>Alege o destinație: exersează geografia, învață ceva nou sau pregătește o activitate pentru clasă.</p><a class="atlas-cta" href="#atlas-games">Explorează jocurile ↓</a></div><svg class="atlas-globe" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="95" fill="#d5efdf" stroke="#90cbb8" stroke-width="2"/><g fill="none" stroke="#79aa9c" stroke-width="1.5"><ellipse cx="110" cy="110" rx="45" ry="95"/><ellipse cx="110" cy="110" rx="76" ry="95"/><path d="M15 110h190M30 60h160M30 160h160"/></g><g fill="#21846d"><path d="M44 50l27-14 32 9 9 16-18 17-11 24-19-3-7-21-19-9zM83 106l24 7 11 22-18 35-12 15-6-27-12-24zM124 44l31-5 36 27-8 19-25-3-9 19-24-9-11-25zM124 101l28 3 12 20-17 36-16-9-11-28zM166 152l23-6 13 14-8 16-26-3z"/></g><path d="M48 143Q106 24 179 110" fill="none" stroke="#e4a449" stroke-width="3" stroke-dasharray="5 6"/><circle cx="48" cy="143" r="5" fill="#f3b84e"/><circle cx="179" cy="110" r="5" fill="#f3b84e"/></svg></div>
-    <div class="atlas-paths" aria-label="Alege traseul tău"><a href="#atlas-games"><span class="atlas-icon" aria-hidden="true">🧭</span><strong>Joacă</strong><small>Hărți, dueluri și provocări</small><span class="atlas-arrow" aria-hidden="true">↗</span></a><a href="educatie.html#topic"><span class="atlas-icon" aria-hidden="true">📚</span><strong>Învață</strong><small>Explicații și recapitulare</small><span class="atlas-arrow" aria-hidden="true">↗</span></a><a href="educatie.html"><span class="atlas-icon" aria-hidden="true">🏫</span><strong>La clasă</strong><small>Tablă interactivă și fișe</small><span class="atlas-arrow" aria-hidden="true">↗</span></a></div>
+    <div class="atlas-paths" id="atlas-paths" aria-label="Alege traseul tău"><a href="#atlas-games"><span class="atlas-icon" aria-hidden="true">🧭</span><strong>Joacă</strong><small>Hărți, dueluri și provocări</small><span class="atlas-arrow" aria-hidden="true">↗</span></a><a href="educatie.html#topic"><span class="atlas-icon" aria-hidden="true">📚</span><strong>Învață</strong><small>Explicații și recapitulare</small><span class="atlas-arrow" aria-hidden="true">↗</span></a><a href="educatie.html"><span class="atlas-icon" aria-hidden="true">🏫</span><strong>La clasă</strong><small>Tablă interactivă și fișe</small><span class="atlas-arrow" aria-hidden="true">↗</span></a></div>
 
     <div class="atlas-heading" id="atlas-games"><h2>Alege următoarea aventură</h2><p>Explorează în ritmul tău.</p></div>
     <div class="zone">
@@ -2583,6 +2584,7 @@
     var C = window.HM_CONT, av = $('av'), m = $('avmenu');
     if (!av) return;
     var st = C ? C.state() : {};
+    var ap = $('atlas-paths'); if (ap) ap.hidden = !!(st.user && store.get('hm-role') === 'elev');
     var nm = st.user ? ((st.profile && st.profile.username) || store.get('hm-name') || 'Explorator') : '';
     av.textContent = '';
     if (st.user) { av.classList.add('on'); av.textContent = nm.charAt(0).toUpperCase(); av.title = nm; }
@@ -2594,6 +2596,7 @@
       m.appendChild(el('strong', '', nm));
       m.appendChild(el('small', '', 'Nivel ' + (li + 1) + ' · ' + LEVELS[li][1] + ' · ' + xp + ' XP'));
       m.appendChild(el('small', '', st.syncing ? 'Se sincronizează…' : st.error ? 'Salvarea a eșuat, reîncercăm' : 'Progres salvat în cont'));
+      if (store.get('hm-role') === 'profesor') btn('Meniu profesor', '', function () { location.href = 'educatie.html'; });
       btn('Contul și jurnalul meu', '', function () { openAcct('acct'); });
       if (st.profile && st.profile.username) btn('Profilul meu', 'ghost', function () { location.href = 'profil.html?u=' + encodeURIComponent(st.profile.username); });
       btn('Ieși', 'ghost', function () { C.signOut().then(accUI); });

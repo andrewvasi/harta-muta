@@ -163,7 +163,7 @@
       return load().then(function (sb) { return sb.auth.signInWithPassword({ email: email, password: pw }); })
         .then(function (r) { if (r.error) throw r.error; });
     },
-    signOut: function () { return load().then(function (sb) { return sb.auth.signOut(); }).then(function () { st.user = null; st.profile = null; emit(); }); },
+    signOut: function () { return load().then(function (sb) { return sb.auth.signOut(); }).then(function () { try { localStorage.removeItem('hm-role'); } catch (e) {} st.user = null; st.profile = null; emit(); }); },
     reset: function (email) {
       return load().then(function (sb) { return sb.auth.resetPasswordForEmail(email, { redirectTo: here() }); })
         .then(function (r) { if (r.error) throw r.error; });
