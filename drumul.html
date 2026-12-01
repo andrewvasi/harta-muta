@@ -12,7 +12,7 @@
 :root{--bg:#fff;--paper:#fff;--ink:#3C3C3C;--soft:#6F6F6F;--rule:#E5E5E5;--rule2:#CFCFCF;--water:#CFEFFF;--land:#fff;--stroke:#8AA0AB;--btn:#58CC02;--btnd:#46A302;--btni:#163300;--blue:#1CB0F6;--blued:#1899D6;--orange:#FF9600;--red:#FF4B4B;--sun:#FFC800;--vis:#B7F28A;--cur:#58CC02;--nb:#FFF0A8;--start:#9DDCFF;--goal:#FFC98A}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#131F24;--paper:#1F2C34;--ink:#EAF2F5;--soft:#9FB3BD;--rule:#37464F;--rule2:#4D606B;--water:#16384D;--land:#3E5560;--stroke:#6C8896;--btn:#78D820;--btnd:#58A700;--btni:#0F1A1F;--vis:#3F7A1C;--cur:#78D820;--nb:#7A6A1E;--start:#2A6C8E;--goal:#8E5A1F}}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.45 Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(900px 420px at 92% -8%,rgba(28,176,246,.16),transparent 70%),radial-gradient(800px 380px at -6% 6%,rgba(88,204,2,.14),transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:700 16px/1.45 Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:900px;margin:auto;padding:12px 14px 40px;display:grid;gap:12px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .back{white-space:nowrap;font-size:.9rem;color:var(--soft);text-decoration:none;font-weight:800;padding:6px 10px;border-radius:10px}.back:hover{background:var(--rule)}
@@ -26,13 +26,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.45 Nunito,sy
 h1,h2,p{margin:0}h1{font:900 clamp(1.7rem,6vw,2.4rem)/1.1 Nunito,sans-serif}
 .soft{color:var(--soft);font-weight:700}
 .card{background:var(--paper);border:2px solid var(--rule);border-radius:20px;padding:16px}
-.levels{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.levels{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.lvl i{font-style:normal;font-size:1.6rem}
 .lvl{display:grid;gap:2px;text-align:left;border:2px solid var(--rule);border-bottom:5px solid var(--rule2);background:var(--paper);border-radius:18px;padding:14px;cursor:pointer;color:var(--ink);font:inherit}
 .lvl b{font:900 1.1rem Nunito,sans-serif}.lvl span{color:var(--soft);font-size:.85rem}.lvl:hover{border-color:var(--blue)}.lvl:active{transform:translateY(3px);border-bottom-width:2px}
 .mission{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center}
 .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:.35rem .9rem;font:900 1.1rem Nunito,sans-serif}
 .pill.s{background:var(--start);color:#0C2B3D}.pill.g{background:var(--goal);color:#3A2100}.arrow{font-size:1.4rem;color:var(--soft)}
-.stats{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-weight:800;color:var(--soft);font-size:.9rem}.stats b{color:var(--ink);font-weight:900}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;font-weight:800;color:var(--soft);font-size:.78rem}.stats span{display:grid;gap:0;text-align:center;background:var(--paper);border:2px solid var(--rule);border-radius:14px;padding:.3rem .8rem;min-width:70px;text-transform:uppercase;letter-spacing:.04em}.stats b{color:var(--ink);font-weight:900;font-size:1.15rem;letter-spacing:0;text-transform:none}.stats em{font-style:normal}
 .mapbox{position:relative;border:2px solid var(--rule);border-radius:18px;background:var(--water);overflow:hidden}
 .mapbox svg{display:block;width:100%;height:min(58vh,520px);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .mz{position:absolute;right:8px;top:8px;display:grid;gap:6px}.mz button{width:40px;height:40px;border:2px solid var(--rule);border-bottom-width:4px;border-radius:12px;background:var(--paper);color:var(--ink);font:900 1.2rem Nunito,sans-serif;cursor:pointer}
@@ -60,36 +60,64 @@ h1,h2,p{margin:0}h1{font:900 clamp(1.7rem,6vw,2.4rem)/1.1 Nunito,sans-serif}
 .chk{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--soft)}.chk input{width:20px;height:20px;accent-color:var(--btn)}
 .shake{animation:shake .4s}@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
 #fxc{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+#game{display:block}.gl{display:grid;gap:10px}.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}
+.home{display:grid;gap:18px}.hcopy{display:grid;gap:14px;align-content:start}
+.kick{justify-self:start;background:var(--btn);color:var(--btni);font-weight:900;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:.2rem .8rem}
+.hprev{position:relative;border:2px solid var(--rule);border-radius:24px;background:var(--water);overflow:hidden;min-height:220px}.hprev svg{display:block;width:100%;height:100%;min-height:220px}
+.hprev .cap{position:absolute;left:12px;bottom:12px;display:grid;background:var(--paper);border:2px solid var(--rule);border-radius:14px;padding:.35rem .8rem;font-size:.85rem}.hprev .cap span{color:var(--soft);font-weight:700}
+.mission{flex-direction:row}
+@media(min-width:960px){
+  .wrap{max-width:1320px;padding:22px 36px 48px;gap:22px}
+  .top{padding-bottom:4px}.logo{font-size:1.8rem}.back{font-size:1rem}
+  .home{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:stretch;padding-top:12px}
+  .home h1{font-size:3.2rem}.home .soft{font-size:1.1rem}
+  .levels{grid-template-columns:repeat(2,1fr)}.lvl{padding:18px}.lvl b{font-size:1.2rem}
+  .hprev{min-height:520px}.hprev svg{min-height:520px}
+  .gl{grid-template-columns:minmax(0,1fr) 380px;grid-auto-rows:min-content;gap:14px 24px;align-items:start}
+  .gl>.mapbox{grid-column:1;grid-row:1/span 6}.gl>.mission,.gl>.stats,.gl>.toast,.gl>.path,.gl>.tools{grid-column:2}.gl>.mission{grid-row:1}.gl>.stats{grid-row:2}.gl>.toast{grid-row:3}.gl>.path{grid-row:4}.gl>.tools{grid-row:5}
+  .mapbox svg{height:calc(100vh - 150px);min-height:540px;max-height:860px}
+  .mission{flex-direction:column;gap:6px;padding:20px}.mission .arrow{transform:rotate(90deg);line-height:1}.pill{font-size:1.35rem}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stats span{padding:.6rem}
+  .toast{text-align:left;font-size:1.05rem;min-height:3em;background:var(--paper);border:2px solid var(--rule);border-radius:16px;padding:.7rem 1rem}
+  .path{justify-content:flex-start;max-height:210px;overflow:auto;background:var(--paper);border:2px solid var(--rule);border-radius:16px;padding:.7rem}
+  .tools{display:grid;grid-template-columns:1fr 1fr}.tools input{grid-column:1/-1}
+  .end{max-width:720px;margin:20px auto;padding:34px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main class="wrap">
-  <div class="top"><a class="back" href="./">← Harta Mută</a><div class="logo">Drumul 🧭</div><button class="chip" id="snd" aria-pressed="true">Sunet: pornit</button></div>
+  <div class="top"><a class="back" id="back" href="./">← Harta Mută</a><div class="logo">Drumul 🧭</div><button class="chip" id="snd" aria-pressed="true">Sunet: pornit</button></div>
 
-  <section id="home" class="card" style="display:grid;gap:14px">
-    <h1>Găsește cel mai scurt drum</h1>
-    <p class="soft">Primești o țară de start și una de final. Treci din vecin în vecin, doar prin frontiere terestre, și încearcă să ajungi în cât mai puțini pași. Pe hartă se mișcă un punct după fiecare pas.</p>
-    <div class="levels">
-      <button class="lvl" data-l="easy"><b>Ușor</b><span>3–4 pași</span></button>
-      <button class="lvl" data-l="mid"><b>Mediu</b><span>5–7 pași</span></button>
-      <button class="lvl" data-l="hard"><b>Greu</b><span>8–11 pași</span></button>
-      <button class="lvl" data-l="classic"><b>România → Africa de Sud</b><span>Provocarea clasică, 11 pași</span></button>
+  <section id="home" class="home">
+    <div class="hcopy">
+      <span class="kick">Joc nou · geografie</span>
+      <h1>Găsește cel mai scurt drum</h1>
+      <p class="soft">Primești o țară de start și una de final. Treci din vecin în vecin, doar prin frontiere terestre, în cât mai puțini pași. Gândește-te bine pe unde mergi: nimeni nu îți arată vecinii.</p>
+      <div class="levels">
+        <button class="lvl" data-l="easy"><i>🌱</i><b>Ușor</b><span>3–4 pași</span></button>
+        <button class="lvl" data-l="mid"><i>🧭</i><b>Mediu</b><span>5–7 pași</span></button>
+        <button class="lvl" data-l="hard"><i>🔥</i><b>Greu</b><span>8–11 pași</span></button>
+        <button class="lvl" data-l="classic"><i>🇷🇴</i><b>România → Africa de Sud</b><span>Provocarea clasică, 11 pași</span></button>
+      </div>
+      <p class="soft" id="rec"></p>
     </div>
-    <p class="soft" id="rec"></p>
+    <div class="hprev"><svg id="prev" viewBox="0 0 1000 520" aria-hidden="true"></svg><div class="cap"><b>România → Africa de Sud</b><span>11 pași prin 10 țări</span></div></div>
   </section>
 
-  <section id="game" hidden style="display:grid;gap:10px">
-    <div class="card mission"><span class="pill s" id="from"></span><span class="arrow">➜</span><span class="pill g" id="to"></span></div>
-    <div class="stats"><span>Pași: <b id="moves">0</b></span><span>Cel mai scurt drum: <b id="par">?</b> pași</span><span>Timp: <b id="time">0:00</b></span><span>Indicii: <b id="hints">0</b></span></div>
-    <div class="mapbox" id="mapbox"><svg id="map" role="img" aria-label="Harta lumii" viewBox="0 0 1000 520"></svg><div class="mz"><button id="zi" aria-label="Mărește">+</button><button id="zo" aria-label="Micșorează">−</button><button id="zc" aria-label="Centrează">◎</button></div></div>
-    <div class="toast" id="toast" role="status"></div>
-    <div class="path" id="path"></div>
-    <div class="tools">
-      <button class="btn ghost sm" id="undo">↶ Înapoi</button>
-      <button class="btn ghost sm" id="hint">💡 Indiciu</button>
-      <input id="type" list="cl" placeholder="Sau scrie țara următoare…" autocomplete="off"><datalist id="cl"></datalist>
-      <label class="chk"><input type="checkbox" id="help" checked>Arată vecinii</label>
+  <section id="game" hidden>
+    <div class="gl">
+      <div class="card mission o1"><span class="pill s" id="from"></span><span class="arrow">➜</span><span class="pill g" id="to"></span></div>
+      <div class="stats o2"><span>Pași<b id="moves">0</b></span><span>Cel mai scurt drum<b><em id="par">?</em> pași</b></span><span>Timp<b id="time">0:00</b></span><span>Indicii<b id="hints">0</b></span></div>
+      <div class="mapbox o3" id="mapbox"><svg id="map" role="img" aria-label="Harta lumii" viewBox="0 0 1000 520"></svg><div class="mz"><button id="zi" aria-label="Mărește">+</button><button id="zo" aria-label="Micșorează">−</button><button id="zc" aria-label="Centrează">◎</button></div></div>
+      <div class="toast o4" id="toast" role="status"></div>
+      <div class="path o5" id="path"></div>
+      <div class="tools o6">
+        <input id="type" list="cl" placeholder="Scrie sau atinge țara următoare…" autocomplete="off"><datalist id="cl"></datalist>
+        <button class="btn ghost sm" id="undo">↶ Înapoi</button>
+        <button class="btn ghost sm" id="hint">💡 Indiciu</button>
+      </div>
     </div>
   </section>
 
@@ -126,11 +154,12 @@ function confetti(n,ox,oy,power){if(REDUCED)return;const W=fxc.width=innerWidth,
 function loop(){const c=fxc.getContext('2d');c.clearRect(0,0,fxc.width,fxc.height);parts=parts.filter(p=>p.life>0);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.28;p.vx*=.99;p.life--;p.rot+=.2;c.globalAlpha=Math.min(1,p.life/30);c.fillStyle=p.c;c.save();c.translate(p.x,p.y);c.rotate(p.rot);c.fillRect(-p.r,-p.r/2,p.r*2,p.r);c.restore()});c.globalAlpha=1;raf=parts.length?requestAnimationFrame(loop):0}
 function buzz(a){try{navigator.vibrate&&navigator.vibrate(a)}catch(e){}}
 // ---------- harta ----------
-const svg=$('map');let W=null,paths={},centers={},view=[0,0,1000,520],anim=0,noClick=0,gLab,gRoute,gPawn,gGoal,route,pawn,goalpin;
+const svg=$('map');let W=null,screen='home',paths={},centers={},view=[0,0,1000,520],anim=0,noClick=0,gLab,gRoute,gPawn,gGoal,route,pawn,goalpin;
 function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
-function biggestCenter(c){const p=paths[c],parts=p.getAttribute('d').split(/(?=M)/);let best=null;const tmp=el('path',{},svg);parts.forEach(d=>{tmp.setAttribute('d',d);const b=tmp.getBBox();if(!best||b.width*b.height>best.width*best.height)best=b});tmp.remove();return[best.x+best.width/2,best.y+best.height/2,best.x,best.y,best.width,best.height]}
+function biggestCenter(c,pe,host){const p=pe||paths[c],parts=p.getAttribute('d').split(/(?=M)/);let best=null;const tmp=el('path',{},host||svg);parts.forEach(d=>{tmp.setAttribute('d',d);const b=tmp.getBBox();if(!best||b.width*b.height>best.width*best.height)best=b});tmp.remove();return[best.x+best.width/2,best.y+best.height/2,best.x,best.y,best.width,best.height]}
 function center(c){return centers[c]||(centers[c]=biggestCenter(c))}
-async function loadMap(){if(W)return;const r=await fetch('harta-lume.json');W=await r.json();svg.textContent='';const g=el('g',{},svg);W.shapes.forEach(s=>{const play=s.c&&G[s.c];const p=el('path',{d:s.d,class:'c '+(play?'on':'off')},g);if(play){p.dataset.c=s.c;paths[s.c]=p;p.addEventListener('click',()=>{if(Date.now()<noClick)return;pick(s.c)})}});gRoute=el('g',{},svg);gLab=el('g',{'pointer-events':'none'},svg);gGoal=el('g',{},svg);gPawn=el('g',{},svg)}
+async function world(){if(!W)W=await(await fetch('harta-lume.json')).json();return W}
+async function loadMap(){await world();if(svg.dataset.built)return;svg.dataset.built='1';svg.textContent='';const g=el('g',{},svg);W.shapes.forEach(s=>{const play=s.c&&G[s.c];const p=el('path',{d:s.d,class:'c '+(play?'on':'off')},g);if(play){p.dataset.c=s.c;paths[s.c]=p;p.addEventListener('click',()=>{if(Date.now()<noClick)return;pick(s.c)})}});gRoute=el('g',{},svg);gLab=el('g',{'pointer-events':'none'},svg);gGoal=el('g',{},svg);gPawn=el('g',{},svg)}
 function ratio(){const r=svg.getBoundingClientRect();return r.width&&r.height?r.width/r.height:1.7}
 function clamp(v){const R=ratio();let w=Math.min(v[2],1000,520*R),h=w/R;return[Math.max(0,Math.min(1000-w,v[0])),Math.max(0,Math.min(520-h,v[1])),w,h]}
 function setView(v){view=v;svg.setAttribute('viewBox',v.join(' '));const px=svg.getBoundingClientRect().width||360,k=v[2]/px;for(let t=gLab.firstChild;t;t=t.nextSibling){t.setAttribute('font-size',13*k);t.setAttribute('stroke-width',3.2*k)}[pawn,goalpin].forEach(g=>{if(g)g.setAttribute('transform','translate('+g.__x+' '+g.__y+') scale('+(k*1.15).toFixed(4)+')')})}
@@ -146,9 +175,14 @@ $('zi').onclick=()=>zoom(1.5);$('zo').onclick=()=>zoom(1/1.5);$('zc').onclick=()
 // ---------- joc ----------
 function pickMission(l){if(l==='classic')return['ROU','ZAF'];const[a,b]=LV[l];let list=[];big.forEach(x=>big.forEach(y=>{const d=D[x][y];if(x!==y&&d>=a&&d<=b&&!used.has(x+y)&&!used.has(y+x))list.push([x,y])}));if(!list.length){used.clear();return pickMission(l)}const m=list[Math.floor(Math.random()*list.length)];used.add(m[0]+m[1]);return m}
 function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
-async function start(l){level=l;$('home').hidden=true;$('end').hidden=true;$('game').hidden=false;$('game').style.display='grid';$('toast').textContent='Se încarcă harta…';try{await loadMap()}catch(e){$('toast').textContent='Harta nu s-a putut încărca. Verifică conexiunea.';return}
+function showScreen(x){screen=x;$('home').hidden=x!=='home';$('game').hidden=x!=='game';$('end').hidden=x!=='end';$('back').textContent=x==='home'?'← Harta Mută':'← Dificultăți';if(x==='home')window.scrollTo(0,0)}
+function goMenu(){if(M){clearInterval(M.timer);M.done=true}cancelAnimationFrame(anim);showScreen('home');recShow()}
+$('back').addEventListener('click',e=>{if(screen==='home')return;e.preventDefault();if(history.state&&history.state.d)history.back();else goMenu()});
+window.addEventListener('popstate',()=>{if(screen!=='home')goMenu()});
+async function start(l){level=l;try{await loadMap()}catch(e){alert('Harta nu s-a putut încărca. Verifică conexiunea.');return}
+if(!(history.state&&history.state.d))history.pushState({d:1},'');showScreen('game');$('toast').textContent='';
 const[a,b]=pickMission(l);M={from:a,to:b,path:[a],moves:0,hints:0,t0:Date.now(),done:false,par:D[a][b],dist:D[b],level:l};
-$('from').textContent=info[a].n;$('to').textContent=info[b].n;$('par').textContent=M.par;$('toast').textContent='Atinge un vecin al țării de start.';$('toast').className='toast';
+$('from').textContent=info[a].n;$('to').textContent=info[b].n;$('par').textContent=M.par;$('toast').textContent='Alege prima țară de pe drum: un vecin al țării de start.';$('toast').className='toast';
 $('cl').textContent='';nodes.map(c=>info[c].n).sort((x,y)=>x.localeCompare(y,'ro')).forEach(n=>{const o=document.createElement('option');o.value=n;$('cl').append(o)});
 gRoute.textContent='';gLab.textContent='';gGoal.textContent='';gPawn.textContent='';
 route=el('polyline',{class:'route',points:''},gRoute);
@@ -156,7 +190,7 @@ goalpin=el('g',{class:'goalpin'},gGoal);el('circle',{r:16,class:'ring'},goalpin)
 pawn=el('g',{class:'pawn'},gPawn);el('circle',{r:16,class:'ring'},pawn);el('circle',{r:9,class:'body'},pawn);el('circle',{r:3,class:'dot'},pawn);el('path',{d:'M0,-15 L4,-8 L-4,-8 Z',class:'n'},pawn);const ca=center(a);pawn.__x=ca[0];pawn.__y=ca[1];
 paint();setView(clamp(fit([a,b],.35)));clearInterval(M.timer);M.timer=setInterval(()=>{$('time').textContent=fmt(Math.floor((Date.now()-M.t0)/1000))},500);$('time').textContent='0:00';$('moves').textContent='0';$('hints').textContent='0';beep(523,.12,.08);setTimeout(()=>beep(784,.18,.08),110)}
 function label(c){const b=center(c),t=el('text',{class:'lab',x:b[0],y:b[1]+3},gLab);t.textContent=info[c].n}
-function paint(hintC){const cur=M.path[M.path.length-1],help=$('help').checked;Object.keys(paths).forEach(c=>{let k='c on';if(c===M.to&&c!==cur)k+=' goal';else if(c===M.from&&c!==cur)k+=' start';else if(c===cur)k+=' cur';else if(M.path.includes(c))k+=' vis';else if(help&&G[cur].includes(c))k+=' nb';if(c===hintC)k+=' hint';paths[c].setAttribute('class',k)});
+function paint(hintC){const cur=M.path[M.path.length-1];Object.keys(paths).forEach(c=>{let k='c on';if(c===M.to&&c!==cur)k+=' goal';else if(c===M.from&&c!==cur)k+=' start';else if(c===cur)k+=' cur';else if(M.path.includes(c))k+=' vis';if(c===hintC)k+=' hint';paths[c].setAttribute('class',k)});
 gLab.textContent='';new Set(M.path.concat([M.to])).forEach(label);setView(view);
 $('path').textContent='';M.path.forEach((c,i)=>{if(i){const s=document.createElement('span');s.className='sep';s.textContent='→';$('path').append(s)}const s=document.createElement('span');s.className='step'+(i===M.path.length-1?' last':'');s.textContent=info[c].n;$('path').append(s)});
 $('moves').textContent=M.moves;$('hints').textContent=M.hints;$('undo').disabled=M.path.length<2;
@@ -170,15 +204,14 @@ function pick(c){if(!M||M.done||M.busy)return;const cur=M.path[M.path.length-1];
  paint();movePawn(c,()=>{M.busy=false;if(c===M.to)win();else fly(fit([c,M.to],.25))})}
 $('undo').onclick=()=>{if(!M||M.done||M.busy||M.path.length<2)return;M.path.pop();const c=M.path[M.path.length-1];say('Ai făcut un pas înapoi. Pașii făcuți rămân numărați.','');beep(330,.1,.06);paint();const b=center(c);pawn.__x=b[0];pawn.__y=b[1];setView(view);fly(fit([c,M.to],.25))};
 $('hint').onclick=()=>{if(!M||M.done||M.busy)return;const cur=M.path[M.path.length-1],nxt=G[cur].filter(n=>M.dist[n]===M.dist[cur]-1&&!M.path.includes(n));if(!nxt.length){say('Ești pe un drum greșit: fă un pas înapoi.','bad');return}M.hints++;const h=nxt[Math.floor(Math.random()*nxt.length)];paint(h);say('💡 Următoarea țară pe un drum scurt e marcată cu roz.','');beep(880,.15,.06)};
-$('help').onchange=()=>M&&paint();
 $('type').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const c=byName[norm($('type').value)];if(!c){say('Nu cunosc țara asta. Alege din listă.','bad');return}$('type').value='';pick(c)});
 $('type').addEventListener('change',e=>{const c=byName[norm($('type').value)];if(c){$('type').value='';pick(c)}});
 function stars(){const over=M.moves-M.par;let s=over<=0?3:over===1?2:over<=3?1:0;return Math.max(0,s-Math.min(M.hints,2)>0?s-Math.min(M.hints,2):(s>0&&M.hints?0:s))}
 function shortest(){const out=[M.from];let c=M.from;while(c!==M.to){c=G[c].find(n=>M.dist[n]===M.dist[c]-1);out.push(c)}return out}
-function win(){M.done=true;clearInterval(M.timer);const secs=Math.floor((Date.now()-M.t0)/1000),st=stars();M.stars=st;M.secs=secs;
+function win(){const cm=M;M.done=true;clearInterval(M.timer);const secs=Math.floor((Date.now()-M.t0)/1000),st=stars();M.stars=st;M.secs=secs;
  const key=M.level;stats.played=(stats.played||0)+1;if(M.moves===M.par&&!M.hints)stats.perfect=(stats.perfect||0)+1;stats.best=stats.best||{};const bk=M.from+M.to;if(!stats.best[key]||secs<stats.best[key])stats.best[key]=secs;store.set('hm-drum',JSON.stringify(stats));
  try{const xp=parseInt(store.get('hm-xp'),10)||0;store.set('hm-xp',String(xp+10+st*10))}catch(e){}
- setTimeout(()=>{$('game').hidden=true;$('end').hidden=false;$('stars').textContent='';for(let i=0;i<3;i++){const s=document.createElement('span');s.textContent='⭐';if(i>=st)s.className='off';$('stars').append(s)}
+ setTimeout(()=>{if(M!==cm||screen!=='game')return;showScreen('end');$('stars').textContent='';for(let i=0;i<3;i++){const s=document.createElement('span');s.textContent='⭐';if(i>=st)s.className='off';$('stars').append(s)}
  $('etitle').textContent=M.moves===M.par?(M.hints?'Drum scurt, cu ajutor!':'Drum perfect!'):'Ai ajuns!';
  $('esub').textContent=M.moves+' pași, cel mai scurt drum are '+M.par+' · '+fmt(secs)+(M.hints?' · '+M.hints+(M.hints===1?' indiciu':' indicii'):'')+' · +'+(10+st*10)+' XP';
  $('eroute').textContent='Un drum scurt: '+shortest().map(c=>info[c].n).join(' → ');
@@ -186,11 +219,19 @@ function win(){M.done=true;clearInterval(M.timer);const secs=Math.floor((Date.no
 function shareText(){const sq=M.moves===M.par?'🟩':'🟨';return 'Drumul 🧭 '+info[M.from].n+' → '+info[M.to].n+'\n'+'⭐'.repeat(M.stars)+'☆'.repeat(3-M.stars)+' · '+M.moves+' pași (optim '+M.par+') · '+fmt(M.secs)+'\nPoți să ajungi mai repede? '+location.href.split('#')[0].replace(/[?#].*$/,'')}
 $('share').onclick=async()=>{const t=shareText();try{if(navigator.share){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);$('share').textContent='Copiat ✓';setTimeout(()=>$('share').textContent='Trimite rezultatul 📤',2200)}catch(e){}};
 $('again').onclick=()=>start(level);
-$('menu').onclick=()=>{$('end').hidden=true;$('home').hidden=false;recShow()};
+$('menu').onclick=()=>{if(history.state&&history.state.d)history.back();else goMenu()};
 document.querySelectorAll('.lvl').forEach(b=>b.onclick=()=>{if(sound){try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}start(b.dataset.l)});
 function recShow(){const p=stats.perfect||0,n=stats.played||0;$('rec').textContent=n?'Misiuni terminate: '+n+' · drumuri perfecte: '+p:'Prima ta misiune te așteaptă.'}
 recShow();
-window.addEventListener('resize',()=>{if(M&&!$('game').hidden)recenter()});
+window.addEventListener('resize',()=>{if(M&&screen==='game')recenter()});
+// previzualizare animată pe prima pagină a jocului
+(async function(){try{await world();const pv=$('prev');if(!pv)return;const g=el('g',{},pv),pp={};W.shapes.forEach(sh=>{const p=el('path',{d:sh.d,class:'c off'},g);if(sh.c&&G[sh.c])pp[sh.c]=p});
+const route=[];let c='ROU';while(c!=='ZAF'){route.push(c);c=G[c].find(n=>D.ZAF[n]===D.ZAF[c]-1)}route.push('ZAF');
+const pts=route.map(k=>{const b=biggestCenter(k,pp[k],pv);return[b[0],b[1]]});route.forEach(k=>{pp[k].setAttribute('class','c vis')});pp.ROU.setAttribute('class','c start');pp.ZAF.setAttribute('class','c goal');
+let x0=Math.min(...pts.map(p=>p[0])),x1=Math.max(...pts.map(p=>p[0])),y0=Math.min(...pts.map(p=>p[1])),y1=Math.max(...pts.map(p=>p[1]));const r=pv.getBoundingClientRect(),R=r.width&&r.height?r.width/r.height:1.2;let w=(x1-x0)*1.5+60,h=(y1-y0)*1.4+60;if(w/h<R)w=h*R;else h=w/R;const cx=(x0+x1)/2,cy=(y0+y1)/2;pv.setAttribute('viewBox',[cx-w/2,cy-h/2,w,h].join(' '));
+const k=w/(r.width||600),d='M'+pts.map(p=>p.join(',')).join(' L');
+el('path',{d,class:'route',style:'stroke-width:3.5px'},pv);const dot=el('g',{},pv);el('circle',{r:16*k,fill:'none',stroke:'#1CB0F6','stroke-width':3*k,opacity:.5},dot);el('circle',{r:9*k,class:'body',fill:'#1CB0F6',stroke:'#fff','stroke-width':3*k},dot);
+if(!REDUCED){const am=el('animateMotion',{path:d,dur:'10s',repeatCount:'indefinite',calcMode:'linear'},dot)}else dot.setAttribute('transform','translate('+pts[0].join(' ')+')')}catch(e){}})();
 </script>
 </body>
 </html>
