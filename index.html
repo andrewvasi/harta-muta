@@ -609,6 +609,52 @@
   @keyframes breakR { 0% { opacity: 1; transform: none; } 25% { opacity: 1; transform: translate(1px, 0) rotate(4deg); } 100% { opacity: 0; transform: translate(9px, 22px) rotate(38deg); } }
   @keyframes heartEmpty { from { opacity: 0; } to { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .heart:not(.lost) .full { animation: none; } .heart.lost .hl, .heart.lost .hr { animation: none; opacity: 0; } .heart.lost .empty { animation: none; opacity: 1; } }
+
+  /* ===== Interfață pentru ecrane late (PC, tabletă în landscape) ===== */
+  .coach { display: none; }
+  @media (min-width: 1000px) {
+    body { background: radial-gradient(900px 480px at 96% -6%, rgba(28, 176, 246, 0.15), transparent 70%), radial-gradient(800px 420px at -4% 4%, rgba(88, 204, 2, 0.13), transparent 70%), var(--sea); background-attachment: fixed; padding-top: 18px; }
+    .wrap { max-width: 1280px; gap: 26px; }
+    .brand h1 { font-size: 2.3rem; } .brand .mascot { width: 56px; height: 56px; }
+    .scene { display: none; }
+    #home #tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .tile { padding: 20px; }
+    .tile:hover:not(:disabled) { transform: translateY(-5px); }
+    /* ecranul de joc: întrebare + hartă în stânga, răspunsuri + Busola în dreapta */
+    #play { max-width: none; width: 100%; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(330px, 1fr); column-gap: 44px; row-gap: 16px; align-items: start; padding-bottom: 150px; }
+    #play > .bar, #play > .tbar, #play > .ticks, #play > .duelbar { grid-column: 1 / -1; }
+    #play > .q { grid-column: 1; grid-row: 5; }
+    #play > .flag { grid-column: 1; grid-row: 6; width: min(100%, 500px); }
+    #play > .mapbox { grid-column: 1; grid-row: 6; }
+    #play > .opts { grid-column: 2; grid-row: 5 / span 3; grid-template-columns: 1fr; gap: 14px; align-self: start; }
+    #play > .opts.six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #play > .coach { grid-column: 2; grid-row: 8; display: flex; align-items: center; gap: 6px; }
+    #play > .fact { grid-column: 1; grid-row: 8; }
+    #play .prompt { font-size: clamp(2.4rem, 3.6vw, 3.7rem); }
+    #play .opt { min-height: 4.4rem; font-size: 1.25rem; padding: 1rem 1.3rem; }
+    #play .mapbox svg { width: 100%; height: clamp(380px, calc(100vh - 400px), 640px); }
+    #play:not(:has(> .mapbox:not([hidden]))):not(:has(> .flag:not([hidden]))) > .q { align-self: stretch; align-content: center; justify-items: start; gap: 14px; min-height: 380px; padding: 44px; border-radius: 30px; border: 2px solid var(--rule); border-bottom-width: 6px; background: linear-gradient(135deg, color-mix(in srgb, var(--blue) 14%, var(--paper)), color-mix(in srgb, var(--btn) 12%, var(--paper))); }
+    #play:not(:has(> .mapbox:not([hidden]))):not(:has(> .flag:not([hidden]))) > .q .prompt { font-size: clamp(3rem, 5vw, 4.8rem); }
+    #play:not(:has(> .mapbox:not([hidden]))):not(:has(> .flag:not([hidden]))) > .q .ask { font-size: 1.2rem; }
+    #play:not(:has(> .mapbox:not([hidden]))):not(:has(> .flag:not([hidden]))) > .opts { grid-row: 5; }
+    #play .mbtn { width: 44px; height: 44px; }
+    .coach .mascot { width: 104px; height: 104px; flex: none; }
+    .coach p { position: relative; background: var(--paper); border: 2px solid var(--rule); border-bottom-width: 4px; border-radius: 18px; padding: 0.8rem 1.1rem; font-weight: 800; font-size: 1.05rem; }
+    .coach p::before { content: ''; position: absolute; left: -10px; top: 50%; width: 16px; height: 16px; background: var(--paper); border-left: 2px solid var(--rule); border-bottom: 2px solid var(--rule); transform: translateY(-50%) rotate(45deg); }
+    .coach.yay { animation: coachjump 0.6s ease; } .coach.yay p { border-color: var(--btn); }
+    .coach.oops { animation: coachshake 0.45s; } .coach.oops p { border-color: var(--red); }
+    @keyframes coachjump { 0%, 100% { transform: none; } 30% { transform: translateY(-14px); } 55% { transform: translateY(0); } 75% { transform: translateY(-5px); } }
+    @keyframes coachshake { 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
+    .feedback { padding-left: max(16px, calc((100vw - 1280px) / 2 + 20px)); padding-right: max(16px, calc((100vw - 1280px) / 2 + 20px)); }
+    .fb-text { font-size: 1.2rem; }
+    /* celelalte ecrane */
+    #boards, #cont, #duel, #col { max-width: 1100px; }
+    #cont .tiles, #cont-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .col-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)) !important; }
+    #end { max-width: 860px; }
+  }
+  @media (min-width: 1400px) { #home #tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } .wrap { max-width: 1360px; } .feedback { padding-left: max(16px, calc((100vw - 1360px) / 2 + 20px)); padding-right: max(16px, calc((100vw - 1360px) / 2 + 20px)); } }
+  @media (prefers-reduced-motion: reduce) { .coach.yay, .coach.oops { animation: none; } }
 </style>
 </head>
 <body>
@@ -695,6 +741,7 @@
       </div>
     </div>
     <div class="opts" id="opts"></div>
+    <div class="coach" id="coach" aria-hidden="true"><span class="mascot-slot" data-size="104"></span><p id="coach-say"></p></div>
     <div class="feedback">
       <p class="fb-text" id="fb"></p>
       <button class="btn" id="next" type="button" hidden>Următoarea</button>
@@ -2631,9 +2678,15 @@
     begin({ id: S.id, mode: 'repeat', board: null, rounds: S.wrong.map(reshuffleRound), label: 'Repetă greșelile' });
   }
 
+  var COACH_TIPS = ['Citește cu atenție, apoi alege.', 'Poți apăsa tastele 1–4 de pe tastatură.', 'Ai încredere în prima impresie!', 'Nu te grăbi, dar nici nu sta prea mult.', 'Gândește-te unde se află pe hartă.'];
+  function coachSay(t, mood) {
+    var c = $('coach'); if (!c) return;
+    $('coach-say').textContent = t; c.classList.remove('yay', 'oops'); void c.offsetWidth; if (mood) c.classList.add(mood);
+  }
   function renderRound() {
     var r = S.rounds[S.i];
     S.answered = false;
+    coachSay(pickOne(COACH_TIPS), '');
     $('st-round').textContent = S.i + 1;
     $('st-score').textContent = S.score;
     $('st-streak').textContent = (S.streak >= 3 ? '🔥 ' : '') + S.streak;
@@ -2693,6 +2746,7 @@
     fb.className = 'fb-text ' + (ok ? 'good' : 'bad');
     fb.textContent = (ok ? '🎉 ' + pickOne(PRAISE) + ' ' : S.timedOut ? '⏱ Timpul a expirat. ' : '😅 ' + pickOne(OOPS) + ' ') + text + extra;
     flash(ok);
+    coachSay(ok ? pickOne(PRAISE) + (S.streak >= 3 ? ' Ai ' + S.streak + ' la rând! 🔥' : '') : S.timedOut ? 'Timpul a expirat. Merge mai departe!' : pickOne(OOPS), ok ? 'yay' : 'oops');
     var pp = $('play'); pp.classList.add('answered'); pp.classList.toggle('ans-ok', ok); pp.classList.toggle('ans-bad', !ok);
     setTimeout(function () {
       var sh = document.querySelector('#play .feedback'), h = sh ? sh.offsetHeight : 0;
