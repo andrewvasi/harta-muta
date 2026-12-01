@@ -506,6 +506,8 @@
   .toast { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 70; background: var(--blue-d); color: #fff; font: 900 1.1rem var(--f-display); padding: 0.75rem 1.4rem; border-radius: 999px; border-bottom: 5px solid #12739F; white-space: nowrap; }
   .toast.show { animation: toastin 2.2s ease both; }
   .play.enter .q, .play.enter .opt, .play.enter .flag { animation: rise 0.35s ease both; }
+  #play.capr > .flag, #play.capr2 > .flag { aspect-ratio: auto; width: auto; max-width: 160px; height: 64px; border-width: 1.5px; border-radius: 8px; box-shadow: 0 3px 0 var(--rule); }
+  #play.capr2 > .flag { height: 100px; max-width: 200px; }
   .play.enter .opt:nth-child(2) { animation-delay: 0.05s; }
   .play.enter .opt:nth-child(3) { animation-delay: 0.1s; }
   .play.enter .opt:nth-child(4) { animation-delay: 0.15s; }
@@ -628,6 +630,8 @@
     #play > .q { grid-column: 1; grid-row: 5; }
     #play > .flag { grid-column: 1; grid-row: 6; width: min(100%, 500px); }
     #play > .mapbox { grid-column: 1; grid-row: 6; }
+    #play.capr > .flag { grid-row: 6; align-self: start; width: auto; }
+    #play.capr > .mapbox { grid-row: 7; }
     #play > .opts { grid-column: 2; grid-row: 5 / span 3; grid-template-columns: 1fr; gap: 14px; align-self: start; }
     #play > .opts.six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     #play > .coach { grid-column: 2; grid-row: 8; display: flex; align-items: center; gap: 6px; }
@@ -1428,6 +1432,7 @@
       var far = shuffle(pool.filter(function (y) { return y !== x && y.k !== x.k; }));
       var opts = shuffle([x].concat(near.concat(far).slice(0, 3)));
       var fact = FACTS_C[x.n];
+      var okMap = !x.amb && (x.k === 'O' ? ['AUS', 'NZL', 'PNG', 'FJI', 'SLB', 'VUT', 'FSM', 'PLW'].indexOf(x.cca) !== -1 : x.a >= 10000);
       return rev ? {
         kicker: 'Capitala', prompt: x.c, ask: 'Din ce țară este capitala?',
         options: opts.map(function (o) { return { label: o.n }; }), correct: opts.indexOf(x),
@@ -1435,7 +1440,9 @@
       } : {
         kicker: 'Țara', prompt: x.n, ask: 'Care este capitala?',
         options: opts.map(function (o) { return { label: o.c }; }), correct: opts.indexOf(x),
-        reveal: 'Capitala: ' + x.c + '.', short: x.n + ' → ' + x.c, fact: fact, cc: x.cca
+        reveal: 'Capitala: ' + x.c + '.', short: x.n + ' → ' + x.c, fact: fact, cc: x.cca,
+        img: 'steaguri/' + x.cca.toLowerCase() + '.svg',
+        map: okMap ? { src: 'lume', cont: x.k, target: x.cca, mode: 'pick' } : undefined
       };
     });
   }
@@ -2857,6 +2864,7 @@
     $('ask').hidden = !r.ask;
     $('mapbox').hidden = !r.map;
     var fl = $('flag'); fl.hidden = !r.img; if (r.img) fl.src = r.img;
+    pl.classList.toggle('capr', !!(r.img && r.map && r.kicker === 'Țara')); pl.classList.toggle('capr2', !!(r.img && !r.map && r.kicker === 'Țara'));
     var host = $('opts');
     host.textContent = '';
     host.hidden = !r.options;
