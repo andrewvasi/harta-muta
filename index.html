@@ -421,6 +421,7 @@
   /* Ecran de joc */
   .play, .end { background: transparent; border: 0; box-shadow: none; padding: 6px 0 180px; border-radius: 0; gap: 18px; }
   .end { padding-bottom: 40px; justify-items: center; text-align: center; }
+  .play[id="acct"] { padding-bottom: 40px; }
   .play[id="boards"], .play[id="cont"], .play[id="duel"], .play[id="col"] { padding-bottom: 40px; }
   .stats { font: 800 0.85rem var(--f-body); color: var(--ink-soft); }
   .stats b { color: var(--ink); font-weight: 900; }
@@ -655,6 +656,21 @@
   }
   @media (min-width: 1400px) { #home #tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } .wrap { max-width: 1360px; } .feedback { padding-left: max(16px, calc((100vw - 1360px) / 2 + 20px)); padding-right: max(16px, calc((100vw - 1360px) / 2 + 20px)); } }
   @media (prefers-reduced-motion: reduce) { .coach.yay, .coach.oops { animation: none; } }
+  .acc { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:12px 14px; border:1px solid var(--line,#d9e2dc); border-radius:14px; background:var(--card,#fff); }
+  .acc p { margin:0; flex:1 1 220px; font-size:.95rem; }
+  .acc .btn, .acct-body .btn { appearance:none; border:0; border-radius:999px; padding:10px 18px; font:inherit; font-weight:700; cursor:pointer; background:var(--accent,#21846d); color:#fff; text-decoration:none; }
+  .acc .btn.ghost, .acct-body .btn.ghost { background:transparent; color:inherit; border:1px solid var(--line,#c5d0ca); }
+  .acct-body { display:grid; gap:12px; max-width:440px; width:100%; margin:0 auto; text-align:left; }
+  .acct-body label { display:grid; gap:4px; font-weight:600; font-size:.92rem; }
+  .acct-body input[type=text], .acct-body input[type=email], .acct-body input[type=password] { font:inherit; padding:11px 12px; border-radius:10px; border:1px solid var(--line,#c5d0ca); background:var(--card,#fff); color:inherit; }
+  .acct-body .tabs { display:flex; gap:8px; }
+  .acct-body .tabs button { flex:1; }
+  .acct-body .tabs button[aria-pressed=true] { background:var(--accent,#21846d); color:#fff; }
+  .acct-body .note { font-size:.88rem; opacity:.8; margin:0; }
+  .acct-body .err { color:#c0392b; font-weight:600; margin:0; }
+  .acct-body .ok { color:#1e8449; font-weight:600; margin:0; }
+  .acct-body .chk { display:flex; gap:8px; align-items:center; font-weight:500; }
+  @media (min-width:1000px) { .acct-body { max-width:520px; } }
 </style>
 </head>
 <body>
@@ -691,6 +707,7 @@
     <div class="atlas-paths" aria-label="Alege traseul tău"><a href="#atlas-games"><span class="atlas-icon" aria-hidden="true">🧭</span><strong>Joacă</strong><small>Hărți, dueluri și provocări</small><span class="atlas-arrow" aria-hidden="true">↗</span></a><a href="educatie.html#topic"><span class="atlas-icon" aria-hidden="true">📚</span><strong>Învață</strong><small>Explicații și recapitulare</small><span class="atlas-arrow" aria-hidden="true">↗</span></a><a href="educatie.html"><span class="atlas-icon" aria-hidden="true">🏫</span><strong>La clasă</strong><small>Tablă interactivă și fișe</small><span class="atlas-arrow" aria-hidden="true">↗</span></a></div>
     <div class="atlas-heading"><h2>Jurnalul exploratorului</h2><p>Progresul și realizările tale</p></div>
     <div class="strip" id="strip" aria-label="Seria și insignele tale"></div>
+    <div class="acc" id="acc"></div>
 
     <div class="atlas-heading" id="atlas-games"><h2>Alege următoarea aventură</h2><p>Explorează în ritmul tău.</p></div>
     <div class="zone">
@@ -802,6 +819,12 @@
   </section>
 
   <!-- ECRAN: clasamente -->
+  <section id="acct" class="play" hidden>
+    <div class="bar"><button class="link" id="acct-back" type="button">← Înapoi</button></div>
+    <h2 class="prompt" style="font-size: clamp(1.8rem, 5vw, 2.6rem)" id="acct-title">Contul tău</h2>
+    <div id="acct-body" class="acct-body"></div>
+  </section>
+
   <section id="boards" class="play" hidden>
     <div class="bar"><button class="link" id="boards-back" type="button">← Toate jocurile</button></div>
     <h2 class="prompt" style="font-size: clamp(1.8rem, 5vw, 2.6rem)">Clasamente</h2>
@@ -855,6 +878,8 @@
   </footer>
 </div>
 
+<script src="catalog.js"></script>
+<script src="cont.js"></script>
 <script>
 (function () {
   'use strict';
@@ -2093,7 +2118,7 @@
   var zone = store.get('hm-zone') === 'W' ? 'W' : 'E';
 
   // ---------- puncte (XP) și niveluri ----------
-  var LEVELS = [[0, 'Turist'], [100, 'Explorator'], [250, 'Navigator'], [500, 'Cartograf'], [900, 'Geograf'], [1500, 'Profesor'], [2500, 'Maestru'], [4000, 'Legendă']];
+  var LEVELS = window.HM_CATALOG.levels;
   function getXp() { var v = parseInt(store.get('hm-xp'), 10); return isNaN(v) || v < 0 ? 0 : v; }
   function levelOf(xp) { var i = 0; for (var k = 0; k < LEVELS.length; k++) if (xp >= LEVELS[k][0]) i = k; return i; }
   function addXp(n) {
@@ -2300,27 +2325,7 @@
   function bestKey(id) { return 'hm-best-' + id + (id === 'capitale' ? '-' + zone : id === 'harta' ? '-' + mapCont : ''); }
   function getBest(id) { var v = parseInt(store.get(bestKey(id)), 10); return isNaN(v) ? null : v; }
 
-  var BADGES = [
-    { id: 'first', name: 'Prima rundă', desc: 'Termină o rundă' },
-    { id: 's3', name: '3 zile la rând', desc: 'Joacă 3 zile la rând' },
-    { id: 's5', name: '5 zile la rând', desc: 'Joacă 5 zile la rând' },
-    { id: 's7', name: '7 zile la rând', desc: 'Joacă 7 zile la rând' },
-    { id: 'daily', name: 'Provocarea zilei', desc: 'Termină provocarea zilei' },
-    { id: 'fix', name: 'Greșeli corectate', desc: 'Repetă greșelile fără nicio eroare' },
-    { id: 'p-capitale', name: '10 din 10 la Capitale', desc: 'Scor perfect la Capitale' },
-    { id: 'p-judete', name: '10 din 10 la Județe', desc: 'Scor perfect la Reședințe de județ' },
-    { id: 'p-compara', name: '10 din 10 la Mai mare', desc: 'Scor perfect la Mai mare, mai mic' },
-    { id: 'p-continente', name: '10 din 10 la Continente', desc: 'Scor perfect la Continente' },
-    { id: 'p-steaguri', name: '10 din 10 la Steaguri', desc: 'Scor perfect la Steaguri' },
-    { id: 'col50', name: 'Colecționar', desc: 'Ai descoperit 50 de țări în colecție' },
-    { id: 'col194', name: 'Toată lumea', desc: 'Ai descoperit toate cele 194 de țări' },
-    { id: 'p-viata', name: '15 la 3 vieți', desc: 'Nimerește 15 întrebări la modul 3 vieți' },
-    { id: 'p-vecini', name: '10 din 10 la Vecinii', desc: 'Scor perfect la Vecinii' },
-    { id: 'p-romania', name: '10 din 10 la România', desc: 'Scor perfect la Cunoaște România' },
-    { id: 'p-harta', name: '10 din 10 pe hartă', desc: 'Scor perfect la Găsește pe hartă' },
-    { id: 'p-harta-judete', name: '10 din 10 la Județe pe hartă', desc: 'Scor perfect la Județele pe hartă' },
-    { id: 'p-munti', name: '10 din 10 la Munți', desc: 'Scor perfect la Munții României' }
-  ];
+  var BADGES = window.HM_CATALOG.badges;
   function earnedBadges() { return getJSON('hm-badges', []); }
   function award(id, bag) {
     var have = earnedBadges();
@@ -2564,9 +2569,114 @@
     show('cont');
   }
 
+  // ---- cont de jucător ----
+  function accUI() {
+    var C = window.HM_CONT, host = $('acc');
+    if (!host) return;
+    host.textContent = '';
+    var st = C ? C.state() : {};
+    var p = document.createElement('p');
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn';
+    if (st.user) {
+      var nm = (st.profile && st.profile.username) || store.get('hm-name') || 'Explorator';
+      p.textContent = '👤 ' + nm + ' · progresul tău se salvează în cont' + (st.syncing ? ' (se sincronizează…)' : '') + (st.error ? ' — nu s-a putut salva acum' : '');
+      b.textContent = 'Contul meu';
+    } else {
+      p.textContent = 'Creează un cont gratuit ca să-ți păstrezi insignele, XP-ul și recordurile pe orice telefon sau calculator.';
+      b.textContent = 'Intră sau creează cont';
+    }
+    b.addEventListener('click', openAcct);
+    host.appendChild(p); host.appendChild(b);
+  }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
+  function field(label, type, ac) {
+    var l = el('label', '', label), i = document.createElement('input'); i.type = type; if (ac) i.autocomplete = ac; l.appendChild(i); return { l: l, i: i };
+  }
+  function openAcct() {
+    var C = window.HM_CONT;
+    show('acct');
+    var body = $('acct-body'); body.textContent = '';
+    if (!C) { body.appendChild(el('p', 'err', 'Contul nu s-a putut încărca. Reîncarcă pagina.')); return; }
+    C.load().catch(function () {});
+    drawAcct('in');
+  }
+  function drawAcct(mode) {
+    var C = window.HM_CONT, body = $('acct-body'), st = C.state();
+    body.textContent = '';
+    var msg = el('p', 'note');
+    function say(t, c) { msg.className = c || 'note'; msg.textContent = t; }
+    function busy(btn, on) { btn.disabled = on; }
+    if (st.recovery) {
+      $('acct-title').textContent = 'Parolă nouă';
+      var np = field('Parola nouă (minim 8 caractere)', 'password', 'new-password'), sv = el('button', 'btn', 'Salvează parola'); sv.type = 'button';
+      sv.addEventListener('click', function () { busy(sv, true); C.setPassword(np.i.value).then(function () { drawAcct('acct'); }, function (e) { say(C.ro(e), 'err'); busy(sv, false); }); });
+      body.appendChild(np.l); body.appendChild(sv); body.appendChild(msg); return;
+    }
+    if (st.user) {
+      $('acct-title').textContent = 'Contul tău';
+      var prof = st.profile || {};
+      body.appendChild(el('p', '', 'Intrat ca ' + (prof.username || '…') + ' (' + st.user.email + ')'));
+      body.appendChild(el('p', 'note', st.syncing ? 'Se sincronizează…' : st.error ? 'Ultima salvare a eșuat. Progresul rămâne pe acest dispozitiv și se va retrimite.' : 'Insignele, XP-ul, recordurile și seriile sunt salvate în cont.'));
+      var lab = el('label', 'chk'), cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = prof.public !== false;
+      lab.appendChild(cb); lab.appendChild(document.createTextNode('Profil public (oricine cu linkul îl poate vedea)'));
+      cb.addEventListener('change', function () { C.setPublic(cb.checked).catch(function (e) { say(C.ro(e), 'err'); }); });
+      body.appendChild(lab);
+      if (prof.username) { var a = el('a', 'btn ghost', 'Vezi profilul public'); a.href = 'profil.html?u=' + encodeURIComponent(prof.username); a.style.textAlign = 'center'; body.appendChild(a); }
+      var so = el('button', 'btn ghost', 'Ieși din cont'); so.type = 'button';
+      so.addEventListener('click', function () { C.signOut().then(function () { drawAcct('in'); accUI(); }); });
+      body.appendChild(so); body.appendChild(msg); return;
+    }
+    $('acct-title').textContent = mode === 'up' ? 'Cont nou' : mode === 'forgot' ? 'Ai uitat parola?' : 'Intră în cont';
+    var tabs = el('div', 'tabs');
+    [['in', 'Intră'], ['up', 'Cont nou']].forEach(function (t) {
+      var x = el('button', 'btn ghost', t[1]); x.type = 'button'; x.setAttribute('aria-pressed', String(mode === t[0]));
+      x.addEventListener('click', function () { drawAcct(t[0]); }); tabs.appendChild(x);
+    });
+    body.appendChild(tabs);
+    var em = field('Email', 'email', 'email'), pw = field('Parolă' + (mode === 'up' ? ' (minim 8 caractere)' : ''), 'password', mode === 'up' ? 'new-password' : 'current-password');
+    var nm = field('Nume de jucător (2–20 caractere, public)', 'text', 'nickname'); nm.i.maxLength = 20;
+    var go = el('button', 'btn', mode === 'up' ? 'Creează cont' : mode === 'forgot' ? 'Trimite linkul' : 'Intră'); go.type = 'button';
+    if (mode === 'up') body.appendChild(nm.l);
+    body.appendChild(em.l); if (mode !== 'forgot') body.appendChild(pw.l);
+    body.appendChild(go);
+    if (mode === 'in') { var fg = el('button', 'btn ghost', 'Am uitat parola'); fg.type = 'button'; fg.addEventListener('click', function () { drawAcct('forgot'); }); body.appendChild(fg); }
+    if (mode === 'up') body.appendChild(el('p', 'note', 'Folosim emailul doar pentru cont. Numele de jucător apare în clasamente și pe profilul public.'));
+    body.appendChild(msg);
+    function run() {
+      var e = em.i.value.trim(); if (!e) { say('Scrie adresa de email.', 'err'); return; }
+      busy(go, true); say('Un moment…');
+      var pr;
+      if (mode === 'forgot') pr = C.reset(e).then(function () { say('Dacă există un cont cu acest email, ți-am trimis un link de resetare.', 'ok'); });
+      else if (mode === 'in') pr = C.signIn(e, pw.i.value).then(function () { accUI(); drawAcct('acct'); });
+      else {
+        var u = nm.i.value.trim();
+        if (u.length < 2) { say('Numele trebuie să aibă cel puțin 2 caractere.', 'err'); busy(go, false); return; }
+        if (pw.i.value.length < 8) { say('Parola trebuie să aibă cel puțin 8 caractere.', 'err'); busy(go, false); return; }
+        pr = C.usernameFree(u).then(function (free) {
+          if (!free) throw new Error('Numele e deja folosit sau nepermis. Alege altul.');
+          return C.signUp(e, pw.i.value, u);
+        }).then(function (r) {
+          if (r.needsConfirm) say('Cont creat! Ți-am trimis un email de confirmare: apasă linkul, apoi intră în cont.', 'ok');
+          else { accUI(); drawAcct('acct'); }
+        });
+      }
+      pr.catch(function (er) { var m = String(er && er.message || ''); say(/Numele/.test(m) ? m : C.ro(er), 'err'); }).then(function () { busy(go, false); });
+    }
+    go.addEventListener('click', run);
+    [em.i, pw.i, nm.i].forEach(function (i) { i.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') run(); }); });
+  }
+  if (window.HM_CONT) {
+    window.HM_CONT.onChange(function () {
+      accUI(); try { renderStrip(); } catch (e) {}
+      if (!$('acct').hidden) drawAcct('acct');
+      else if (window.HM_CONT.state().recovery) openAcct();
+    });
+  }
+  $('acct-back').addEventListener('click', function () { show('home'); });
+
   function show(which) {
     if (which !== 'play') stopTimer();
-    ['home', 'play', 'end', 'boards', 'cont', 'duel', 'col'].forEach(function (id) { $(id).hidden = id !== which; });
+    ['home', 'play', 'end', 'boards', 'cont', 'duel', 'col', 'acct'].forEach(function (id) { $(id).hidden = id !== which; });
   }
 
   function renderHome() {
@@ -2635,7 +2745,7 @@
       b.addEventListener('click', function () { if (id === 'harta') openCont(); else startGame(id); });
       host.appendChild(b);
     });
-    renderStrip();
+    renderStrip(); accUI();
     $('show-boards').hidden = !ENABLED;
     show('home');
     showAd('home');
@@ -2915,7 +3025,7 @@
     if (window.__HM_NET) return Promise.resolve(window.__HM_NET(code, onmsg)); // doar pentru teste
     return loadScript(SUPA_JS).then(function () {
       return new Promise(function (resolve, reject) {
-        var client = window.supabase.createClient(CONFIG.url, CONFIG.key);
+        var client = window.supabase.createClient(CONFIG.url, CONFIG.key, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
         var ch = client.channel('duel-' + code, { config: { broadcast: { self: false } } });
         ['hello', 'start', 'prog', 'rematch', 'leave'].forEach(function (ev) {
           ch.on('broadcast', { event: ev }, function (m) { onmsg(ev, m && m.payload); });

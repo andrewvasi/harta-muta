@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Profil jucător · Harta Mută</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="pagini.css">
+<style>
+ .bd{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+ .bd span{padding:6px 12px;border-radius:999px;border:1px solid #c5d0ca;font-size:.9rem}
+ .bd .no{opacity:.45}
+ .stat{display:flex;gap:24px;flex-wrap:wrap}.stat div{min-width:100px}.stat b{display:block;font-size:1.6rem}
+ .bar{height:10px;border-radius:9px;background:#d9e2dc;overflow:hidden;max-width:360px}.bar i{display:block;height:100%;background:#21846d}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Harta Mută</a>
+  <h1 id="t">Profil jucător</h1>
+  <div class="doc" id="box"><p>Se încarcă…</p></div>
+</div>
+<script src="catalog.js"></script>
+<script src="cont.js"></script>
+<script>
+(function(){
+  var box=document.getElementById('box'),t=document.getElementById('t');
+  function put(tag,txt,cls){var e=document.createElement(tag);if(cls)e.className=cls;e.textContent=txt;box.appendChild(e);return e;}
+  var u=new URLSearchParams(location.search).get('u');
+  if(!u){put('p','Lipsește numele jucătorului.');return;}
+  window.HM_CONT.fetchPublic(u).then(function(p){
+    box.textContent='';
+    if(!p){put('p','Nu există un profil public cu acest nume.');return;}
+    t.textContent=p.username;
+    var L=window.HM_CATALOG.levels,li=0;for(var i=0;i<L.length;i++)if(p.xp>=L[i][0])li=i;
+    var nx=L[li+1],st=document.createElement('div');st.className='stat';
+    [['Nivel',(li+1)+' · '+L[li][1]],['XP',String(p.xp)],['Serie',((p.streak&&p.streak.n)||0)+' zile']].forEach(function(x){var d=document.createElement('div');var s=document.createElement('small');s.textContent=x[0];var b=document.createElement('b');b.textContent=x[1];d.appendChild(s);d.appendChild(b);st.appendChild(d);});
+    box.appendChild(st);
+    var bar=document.createElement('div');bar.className='bar';var f=document.createElement('i');f.style.width=(nx?Math.round(100*(p.xp-L[li][0])/(nx[0]-L[li][0])):100)+'%';bar.appendChild(f);box.appendChild(bar);
+    put('h2','Insigne');
+    var have=Array.isArray(p.badges)?p.badges:[],bd=document.createElement('div');bd.className='bd';
+    window.HM_CATALOG.badges.forEach(function(b){var s=document.createElement('span'),ok=have.indexOf(b.id)!==-1;s.className=ok?'':'no';s.textContent=(ok?'🏅 ':'🔒 ')+b.name;s.title=b.desc;bd.appendChild(s);});
+    box.appendChild(bd);
+    var n=0;for(var k in (p.bests||{}))n++;
+    put('p',n+' recorduri salvate. Cont creat pe '+new Date(p.created_at).toLocaleDateString('ro-RO')+'.');
+  }).catch(function(){box.textContent='';put('p','Nu am putut încărca profilul. Încearcă din nou mai târziu.');});
+})();
+</script>
+</body>
+</html>
