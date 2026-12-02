@@ -686,10 +686,14 @@
   .brand h1.wm { display: inline-flex; align-items: center; gap: 0; font: 900 clamp(2.3rem, 7.5vw, 3.6rem)/1 'Nunito', var(--f-display); letter-spacing: -0.01em; }
   .wm-a { color: #1899D6; text-shadow: 0 4px 0 rgba(24,153,214,.25); }
   .wm-b { color: #58CC02; text-shadow: 0 4px 0 rgba(88,204,2,.28); }
-  .wm-globe { width: 0.7em; height: 0.7em; margin: 0.12em -0.02em 0; flex: none; filter: drop-shadow(0 4px 0 rgba(24,153,214,.3)); animation: wmspin 9s linear infinite; transform-origin: 50% 50%; }
-  @keyframes wmspin { 0%, 88% { transform: rotate(0); } 100% { transform: rotate(360deg); } }
+  .wm-globe { width: 0.7em; height: 0.7em; margin: 0.12em -0.02em 0; flex: none; filter: drop-shadow(0 4px 0 rgba(24,153,214,.3)); transform-origin: 50% 50%; will-change: transform; }
   a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--accent); }
-  @media (prefers-reduced-motion: reduce) { .wm-globe { animation: none; } }
+  .topbar { position: sticky; top: 0; z-index: 50; padding: 8px 4px; margin: 0 -4px; background: color-mix(in srgb, var(--paper) 88%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: box-shadow .2s ease, padding .2s ease; }
+  .topbar.stuck { box-shadow: 0 6px 18px rgba(0,0,0,.12); padding: 4px; }
+  .topbar .brand h1.wm { transition: font-size .2s ease; }
+  .topbar.stuck .brand h1.wm { font-size: 1.9rem; }
+  .topbar.stuck .mascot-slot { display: none; }
+  @media (max-width: 640px) { .topbar.stuck { flex-wrap: nowrap; } .topbar.stuck .tools > :not(.avwrap) { display: none; } }
 </style>
 </head>
 <body>
@@ -3317,6 +3321,21 @@
     var n = parseInt(e.key, 10);
     if (n >= 1 && n <= 6) choose(n - 1);
   });
+
+  // globul din logo se rotește odată cu derularea; bara de sus se micșorează
+  (function () {
+    var g = document.querySelector('.wm-globe'), tb = document.querySelector('.topbar'), tick = false;
+    if (!g || !tb) return;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function upd() {
+      tick = false;
+      var y = window.pageYOffset || 0;
+      tb.classList.toggle('stuck', y > 40);
+      if (!reduce) g.style.transform = 'rotate(' + (y * 0.45).toFixed(1) + 'deg)';
+    }
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+  })();
 
   $('duel-back').addEventListener('click', renderHome);
   $('duel-create').addEventListener('click', function () { duelJoin(newCode(), true); });
