@@ -250,7 +250,7 @@ a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--ink); }
 /* ===== linia de zbor + întoarcerea paginii ===== */
 #home { position: relative; isolation: isolate; }
 .flightline { position: absolute; left: 0; top: 0; width: 100%; z-index: 3; pointer-events: none; overflow: visible; }
-.flightline #fl-dots { stroke: var(--accent); stroke-width: 4; stroke-dasharray: 1 12; stroke-linecap: round; opacity: .85; }
+.flightline #fl-dots { stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 1 10; stroke-linecap: round; opacity: .6; }
 .flightline #fl-plane path { fill: var(--ink); stroke: var(--paper); stroke-width: 1.5; stroke-linejoin: round; paint-order: stroke; }
 .flightline #fl-plane { transform-box: fill-box; filter: drop-shadow(2px 2px 0 color-mix(in srgb, var(--ink) 25%, transparent)); }
 @media (max-width: 600px) { .flightline { opacity: .5; } }

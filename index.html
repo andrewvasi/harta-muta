@@ -1400,6 +1400,7 @@
     if (muted) return;
     if (kind === 'ok') {
       var i = Math.min(Math.max((streak || 1) - 1, 0), 5), f = PENTA[i];
+      sfx('stamp');
       tone(380, 0, 0.09, 'sine', 0.12, 900);                       // „pop” de bulă
       tone(f, 0.05, 0.28, 'triangle', 0.16);
       tone(f * 1.25, 0.12, 0.28, 'triangle', 0.13);
@@ -1429,6 +1430,11 @@
       tone(880, 0, 0.35, 'triangle', 0.16); tone(1318.5, 0, 0.35, 'sine', 0.07);
     } else if (kind === 'tap') {
       tone(720, 0, 0.05, 'sine', 0.06, 520);
+      noise(0, 0.05, 0.025, 4500);                                  // foșnet de hârtie
+    } else if (kind === 'page') {
+      noise(0, 0.28, 0.05, 1800); noise(0.08, 0.22, 0.035, 3500);   // pagină întoarsă
+    } else if (kind === 'stamp') {
+      tone(140, 0, 0.14, 'sine', 0.22, 55); noise(0, 0.06, 0.07, 1200); // ștampilă pe hârtie
     }
   }
   function renderSound() {
@@ -2802,7 +2808,7 @@
     try {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       el.classList.remove('pgturn'); void el.offsetWidth;
-      el.classList.add('pgturn');
+      el.classList.add('pgturn'); sfx('page');
       setTimeout(function () { el.classList.remove('pgturn'); }, 700);
     } catch (e) {}
   }
@@ -3408,7 +3414,7 @@
     var NS = 'http://www.w3.org/2000/svg', reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'flightline'); svg.setAttribute('aria-hidden', 'true');
     svg.innerHTML = '<defs><mask id="fl-mask" maskUnits="userSpaceOnUse"><path id="fl-reveal" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/></mask></defs>' +
-      '<path id="fl-dots" fill="none" mask="url(#fl-mask)"/><g id="fl-plane" transform="scale(1.5)"><path d="M-11 -2 L12 0 L-11 2 L-8 0Z M-3 0 L-9 -8 L-6 -8 L2 0 L-6 8 L-9 8Z" /></g>';
+      '<path id="fl-dots" fill="none" mask="url(#fl-mask)"/><g id="fl-plane"><path d="M-11 -2 L12 0 L-11 2 L-8 0Z M-3 0 L-9 -8 L-6 -8 L2 0 L-6 8 L-9 8Z" /></g>';
     home.insertBefore(svg, home.firstChild);
     var dots = svg.querySelector('#fl-dots'), rev = svg.querySelector('#fl-reveal'), plane = svg.querySelector('#fl-plane');
     var len = 0, W = 0, H = 0, tick = false;
@@ -3424,15 +3430,27 @@
       dots.setAttribute('d', d); rev.setAttribute('d', d);
       len = rev.getTotalLength(); rev.style.strokeDasharray = len + ' ' + len; upd();
     }
+    var cur = 0, tgt = 0, ang = 0, raf = 0;
+    function draw() {
+      rev.style.strokeDashoffset = len * (1 - cur);
+      var L = len * cur, a = rev.getPointAtLength(L), b = rev.getPointAtLength(Math.min(len, L + 14)), c0 = rev.getPointAtLength(Math.max(0, L - 14));
+      var want = Math.atan2(b.y - c0.y, b.x - c0.x) * 180 / Math.PI, d = ((want - ang + 540) % 360) - 180;
+      ang += d * 0.12;
+      plane.setAttribute('transform', 'translate(' + a.x.toFixed(1) + ',' + a.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ') scale(1.3)');
+    }
+    function loop() {
+      raf = 0; var diff = tgt - cur;
+      cur += diff * 0.09; if (Math.abs(diff) < 0.0003) cur = tgt;
+      draw();
+      if (cur !== tgt) raf = requestAnimationFrame(loop);
+    }
     function upd() {
       tick = false; if (!len) return;
       var r = home.getBoundingClientRect(), vh = window.innerHeight;
-      var p = Math.max(0, Math.min(1, (vh * 0.55 - r.top) / Math.max(1, r.height)));
-      if (reduce) p = 1;
-      rev.style.strokeDashoffset = len * (1 - p);
-      var a = rev.getPointAtLength(len * p), b = rev.getPointAtLength(Math.min(len, len * p + 2));
-      plane.setAttribute('transform', 'translate(' + a.x + ',' + a.y + ') rotate(' + (Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI) + ') scale(1.5)');
+      tgt = Math.max(0, Math.min(1, (vh * 0.55 - r.top) / Math.max(1, r.height)));
       plane.style.opacity = reduce ? 0 : 1;
+      if (reduce) { cur = tgt = 1; draw(); return; }
+      if (!raf) raf = requestAnimationFrame(loop);
     }
     window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
     if (window.ResizeObserver) new ResizeObserver(build).observe(home); else window.addEventListener('resize', build);
