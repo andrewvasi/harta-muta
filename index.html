@@ -1445,7 +1445,7 @@
     var pool = COUNTRIES.filter(function (x) { return x.c && (z === 'W' || x.k === z); });
     return shuffle(pool).slice(0, ROUNDS).map(function (x) {
       var okMap = x.cca !== 'TUV';
-      var canClick = okMap && x.a >= 10000 && (x.k !== 'O' || ['AUS', 'NZL', 'PNG', 'FJI', 'SLB', 'VUT', 'FSM', 'PLW'].indexOf(x.cca) !== -1);
+      var canClick = okMap && (x.a >= 10000 || DOTS.indexOf(x.cca) !== -1) && (x.k !== 'O' || ['AUS', 'NZL', 'PNG', 'FJI', 'SLB', 'VUT', 'FSM', 'PLW'].indexOf(x.cca) !== -1 || DOTS.indexOf(x.cca) !== -1);
       var rev = canClick && rng() < 0.4;
       var near = shuffle(pool.filter(function (y) { return y !== x && y.k === x.k; }));
       var far = shuffle(pool.filter(function (y) { return y !== x && y.k !== x.k; }));
@@ -1479,6 +1479,7 @@
       };
     });
   }
+  var DOTS = ['VAT','VUT','FSM','MHL','TTO','TON','SGP','SYC','STP','SMR','WSM','VCT','LCA','KNA','PLW','NRU','MCO','MLT','MDV','LUX','LIE','KIR','GRD','DMA','COM','CPV','BRB','BHR','BHS','ATG','AND','MUS'];
   function inZ(x) { return zone === 'W' || x.k === zone; }
   function buildCompara() {
     var rounds = [], used = {}, guard = 0;
@@ -1735,7 +1736,7 @@
     var K = mapCont;
     var all = COUNTRIES.filter(function (x) { return x.k === K && !x.amb; });
     var OCEANIA_OK = ['AUS', 'NZL', 'PNG', 'FJI', 'SLB', 'VUT', 'FSM', 'PLW'];
-    var pool = all.filter(function (x) { return K === 'O' ? OCEANIA_OK.indexOf(x.cca) !== -1 : x.a >= 10000; });
+    var pool = all.filter(function (x) { return DOTS.indexOf(x.cca) !== -1 || (K === 'O' ? OCEANIA_OK.indexOf(x.cca) !== -1 : x.a >= 10000); });
     return planMap(pool, function (x) { return x.cca; }).map(function (it) {
       var x = it.x, map = { src: 'lume', cont: K, target: x.cca, mode: it.mode };
       if (it.mode === 'click') {
@@ -1888,6 +1889,17 @@
     return reliefCache;
   }
 
+  function partsBox(d) {
+    var best = { size: 0, cx: 0, cy: 0 };
+    d.split(/(?=M)/).forEach(function (part) {
+      var n = part.match(/-?\d+\.?\d*/g); if (!n || n.length < 2) return;
+      var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      for (var i = 0; i + 1 < n.length; i += 2) { var x = +n[i], y = +n[i + 1]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      var sz = Math.max(x1 - x0, y1 - y0);
+      if (sz >= best.size) best = { size: sz, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+    });
+    return best;
+  }
   function buildMap(src) {
     var data = MAPDATA[src], svg = $('map');
     svg.textContent = '';
@@ -1908,14 +1920,29 @@
     M = { src: src, data: data, bounds: [0, 0, data.w, data.h], paths: [], by: {}, bb: {}, vb: [0, 0, data.w, data.h], base: [0, 0, data.w, data.h], noClick: 0, anim: 0 };
     var g = document.createElementNS(NS, 'g');
     svg.appendChild(g); M.g = g;
+    // state foarte mici (Monaco, Malta...) au poligoane de sub un pixel: le desenăm ca puncte vizibile
+    var meas = {};
     data.shapes.forEach(function (s) {
-      var p = document.createElementNS(NS, 'path');
-      p.setAttribute('d', s.d);
-      var key = s.c || s.j || null;
-      p.__key = key;
-      g.appendChild(p); M.paths.push(p);
-      if (key) { M.by[key] = p; p.addEventListener('click', function () { onShape(key); }); }
+      var k = s.c || s.j; if (!k) return;
+      var m = partsBox(s.d), cur = meas[k];
+      if (!cur || m.size > cur.size) meas[k] = m;
     });
+    var dots = document.createDocumentFragment();
+    data.shapes.forEach(function (s) {
+      var key = s.c || s.j || null, p;
+      var m = key ? meas[key] : null, mine = m ? partsBox(s.d) : null;
+      var main = !!m && mine.size >= m.size;
+      if (src === 'lume' && key && m.size < 3 && main) {
+        p = document.createElementNS(NS, 'circle');
+        p.setAttribute('cx', m.cx); p.setAttribute('cy', m.cy); p.setAttribute('r', 1.9);
+        p.__dot = true;
+      } else if (src === 'lume' && key && m.size < 3) { return; }
+      else { p = document.createElementNS(NS, 'path'); p.setAttribute('d', s.d); }
+      p.__key = key;
+      (p.__dot ? dots : g).appendChild(p); M.paths.push(p);
+      if (key && main) { M.by[key] = p; p.addEventListener('click', function () { onShape(key); }); }
+    });
+    g.appendChild(dots);
     var lg = document.createElementNS(NS, 'g');
     lg.setAttribute('pointer-events', 'none');
     svg.appendChild(lg); M.lg = lg;
@@ -1999,7 +2026,9 @@
   // Pentru țări cu insule îndepărtate (Franța, SUA, Norvegia...) folosim cea mai mare bucată.
   function mainBBox(key) {
     if (M.bb[key]) return M.bb[key];
-    var p = M.by[key], parts = p.getAttribute('d').split(/(?=M)/), best = null;
+    var p = M.by[key];
+    if (p.__dot) { var rr = +p.getAttribute('r'); return (M.bb[key] = { x: +p.getAttribute('cx') - rr, y: +p.getAttribute('cy') - rr, width: 2 * rr, height: 2 * rr }); }
+    var parts = p.getAttribute('d').split(/(?=M)/), best = null;
     if (parts.length === 1) best = p.getBBox();
     else {
       var tmp = document.createElementNS(NS, 'path');
@@ -2016,7 +2045,7 @@
   }
   function focusView(key) {
     var bb = mainBBox(key), b = M.base;
-    var w = Math.min(b[2], Math.max(bb.width * 3.2, b[2] / 6)), h = w * b[3] / b[2];
+    var w = Math.min(b[2], Math.max(bb.width * 3.2, b[2] / 6, M.by[key].__dot ? 60 : 0)), h = w * b[3] / b[2];
     if (bb.height * 1.6 > h) { h = bb.height * 1.6; w = Math.min(b[2], h * b[2] / b[3]); h = w * b[3] / b[2]; }
     return clampView([bb.x + bb.width / 2 - w / 2, bb.y + bb.height / 2 - h / 2, w, h]);
   }
