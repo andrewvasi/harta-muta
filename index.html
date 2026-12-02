@@ -683,6 +683,13 @@
   .acct-body .ok { color:var(--good); font-weight:600; margin:0; }
   .acct-body .chk { display:flex; gap:8px; align-items:center; font-weight:500; }
   @media (min-width:1000px) { .acct-body { max-width:520px; } }
+  .brand h1.wm { display: inline-flex; align-items: center; gap: 0; font: 900 clamp(2.3rem, 7.5vw, 3.6rem)/1 'Nunito', var(--f-display); letter-spacing: -0.01em; }
+  .wm-a { color: #1899D6; text-shadow: 0 4px 0 rgba(24,153,214,.25); }
+  .wm-b { color: #58CC02; text-shadow: 0 4px 0 rgba(88,204,2,.28); }
+  .wm-globe { width: 0.7em; height: 0.7em; margin: 0.12em -0.02em 0; flex: none; filter: drop-shadow(0 4px 0 rgba(24,153,214,.3)); animation: wmspin 9s linear infinite; transform-origin: 50% 50%; }
+  @keyframes wmspin { 0%, 88% { transform: rotate(0); } 100% { transform: rotate(360deg); } }
+  a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .wm-globe { animation: none; } }
 </style>
 </head>
 <body>
@@ -690,7 +697,7 @@
   <div class="topbar">
     <a class="brand" id="brand" href="./" aria-label="Hartopia, înapoi la meniu">
       <span class="mascot-slot" data-size="46"></span>
-      <h1>hartopia</h1>
+      <h1 class="wm" aria-label="Hartopia"><span class="wm-a" aria-hidden="true">hart</span><svg class="wm-globe" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#1CB0F6" stroke="#1899D6" stroke-width="3"/><path d="M11 13c3-3 7-3 9-1s1 5-2 6-3 4-6 3-4-5-1-8zM24 22c3-1 6 0 7 3s-1 6-4 6-5-3-4-6z" fill="#58CC02"/><path d="M12 9c3 2 5 2 8 1" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span class="wm-b" aria-hidden="true">pia</span></h1>
     </a>
     <div class="tools">
       <div class="avwrap"><button class="av" id="av" type="button" aria-label="Contul meu" aria-haspopup="true" aria-expanded="false"></button><div class="avmenu" id="avmenu" hidden></div></div>
