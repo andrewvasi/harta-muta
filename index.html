@@ -2792,7 +2792,19 @@
 
   function show(which) {
     if (which !== 'play') stopTimer();
+    var prev = null;
+    ['home', 'play', 'end', 'boards', 'cont', 'duel', 'col', 'acct'].forEach(function (id) { if (!$(id).hidden) prev = id; });
     ['home', 'play', 'end', 'boards', 'cont', 'duel', 'col', 'acct'].forEach(function (id) { $(id).hidden = id !== which; });
+    if (prev && prev !== which) pageTurn($(which));
+  }
+  // întoarcerea paginii de atlas la schimbarea ecranului
+  function pageTurn(el) {
+    try {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      el.classList.remove('pgturn'); void el.offsetWidth;
+      el.classList.add('pgturn');
+      setTimeout(function () { el.classList.remove('pgturn'); }, 700);
+    } catch (e) {}
   }
 
   function renderHome() {
@@ -3388,6 +3400,43 @@
     }
     window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
     upd();
+  })();
+
+  // linia de zbor: un traseu punctat care se desenează la derulare, cu avionul în vârf
+  (function () {
+    var home = document.getElementById('home'); if (!home) return;
+    var NS = 'http://www.w3.org/2000/svg', reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'flightline'); svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = '<defs><mask id="fl-mask" maskUnits="userSpaceOnUse"><path id="fl-reveal" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/></mask></defs>' +
+      '<path id="fl-dots" fill="none" mask="url(#fl-mask)"/><g id="fl-plane" transform="scale(1.5)"><path d="M-11 -2 L12 0 L-11 2 L-8 0Z M-3 0 L-9 -8 L-6 -8 L2 0 L-6 8 L-9 8Z" /></g>';
+    home.insertBefore(svg, home.firstChild);
+    var dots = svg.querySelector('#fl-dots'), rev = svg.querySelector('#fl-reveal'), plane = svg.querySelector('#fl-plane');
+    var len = 0, W = 0, H = 0, tick = false;
+    function build() {
+      W = home.clientWidth; H = home.clientHeight; if (!W || !H) return;
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', W); svg.setAttribute('height', H);
+      var xs = [W * 0.04, W * 0.96], d = 'M' + (W * 0.5) + ' 40', i = 0, y = 40, step = Math.max(380, H / 7);
+      while (y < H - 60) {
+        var ny = Math.min(H - 30, y + step), x = xs[i % 2];
+        d += ' C' + (W * (i % 2 ? 0.2 : 0.8)) + ' ' + (y + step * 0.1) + ' ' + x + ' ' + (y + step * 0.3) + ' ' + x + ' ' + (y + step * 0.55);
+        y += step * 0.55; i++;
+      }
+      dots.setAttribute('d', d); rev.setAttribute('d', d);
+      len = rev.getTotalLength(); rev.style.strokeDasharray = len + ' ' + len; upd();
+    }
+    function upd() {
+      tick = false; if (!len) return;
+      var r = home.getBoundingClientRect(), vh = window.innerHeight;
+      var p = Math.max(0, Math.min(1, (vh * 0.55 - r.top) / Math.max(1, r.height)));
+      if (reduce) p = 1;
+      rev.style.strokeDashoffset = len * (1 - p);
+      var a = rev.getPointAtLength(len * p), b = rev.getPointAtLength(Math.min(len, len * p + 2));
+      plane.setAttribute('transform', 'translate(' + a.x + ',' + a.y + ') rotate(' + (Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI) + ') scale(1.5)');
+      plane.style.opacity = reduce ? 0 : 1;
+    }
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(build).observe(home); else window.addEventListener('resize', build);
+    build();
   })();
 
   $('duel-back').addEventListener('click', renderHome);
