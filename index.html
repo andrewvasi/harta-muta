@@ -19,9 +19,6 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <meta name="description" content="Jocuri de geografie în română: capitale, vecini, hărți interactive, județele României, continente și provocarea zilei.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
 <style>
   html { color-scheme: light; }
   body { margin: 0; }
@@ -709,6 +706,8 @@
   .topbar.stuck .mascot-slot { display: none; }
   @media (max-width: 640px) { .topbar.stuck { flex-wrap: nowrap; } .topbar.stuck .tools > :not(.avwrap) { display: none; } }
 </style>
+<link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="colaj.css">
 </head>
 <body>
 <div class="wrap">
@@ -742,7 +741,7 @@
     <div class="hello" id="hello-box" title="Atinge ca să schimbi mesajul"><span class="mascot-slot" data-size="92"></span><p id="hello"></p></div>
 
     <div class="atlas-intro"><div><p class="atlas-eyebrow">ATLAS INTERACTIV • GRATUIT</p><h2>O lume întreagă<br>de descoperit.</h2><p>Alege o destinație: exersează geografia, învață ceva nou sau pregătește o activitate pentru clasă.</p><a class="atlas-cta" href="#atlas-games">Explorează jocurile ↓</a></div><svg class="atlas-globe" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="95" fill="#d5efdf" stroke="#90cbb8" stroke-width="2"/><g fill="none" stroke="#79aa9c" stroke-width="1.5"><ellipse cx="110" cy="110" rx="45" ry="95"/><ellipse cx="110" cy="110" rx="76" ry="95"/><path d="M15 110h190M30 60h160M30 160h160"/></g><g fill="#21846d"><path d="M44 50l27-14 32 9 9 16-18 17-11 24-19-3-7-21-19-9zM83 106l24 7 11 22-18 35-12 15-6-27-12-24zM124 44l31-5 36 27-8 19-25-3-9 19-24-9-11-25zM124 101l28 3 12 20-17 36-16-9-11-28zM166 152l23-6 13 14-8 16-26-3z"/></g><path d="M48 143Q106 24 179 110" fill="none" stroke="#e4a449" stroke-width="3" stroke-dasharray="5 6"/><circle cx="48" cy="143" r="5" fill="#f3b84e"/><circle cx="179" cy="110" r="5" fill="#f3b84e"/></svg></div>
-    <div class="atlas-paths" id="atlas-paths" aria-label="Alege traseul tău"><a href="#atlas-games"><span class="atlas-icon" aria-hidden="true">🧭</span><strong>Joacă</strong><small>Hărți, dueluri și provocări</small><span class="atlas-arrow" aria-hidden="true">↗</span></a><a href="educatie.html#topic"><span class="atlas-icon" aria-hidden="true">📚</span><strong>Învață</strong><small>Explicații și recapitulare</small><span class="atlas-arrow" aria-hidden="true">↗</span></a><a href="educatie.html"><span class="atlas-icon" aria-hidden="true">🏫</span><strong>La clasă</strong><small>Tablă interactivă și fișe</small><span class="atlas-arrow" aria-hidden="true">↗</span></a></div>
+    <div class="atlas-paths" id="atlas-paths" aria-label="Alege traseul tău"><a href="#atlas-games"><span class="atlas-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="#2F8F83" fill-opacity=".8"/><path d="M20.5 11.5l-3 7-6 2 3-7z" fill="#FFF7E8"/><circle cx="16" cy="16" r="1.4" fill="currentColor" stroke="none"/></svg></span><strong>Joacă</strong><small>Hărți, dueluri și provocări</small><span class="atlas-arrow" aria-hidden="true">↗</span></a><a href="educatie.html#topic"><span class="atlas-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h9a3 3 0 0 1 2 1 3 3 0 0 1 2-1h9v19h-9a3 3 0 0 0-2 1 3 3 0 0 0-2-1H5z" fill="#E6B13A" fill-opacity=".85"/><path d="M16 7v19"/></svg></span><strong>Învață</strong><small>Explicații și recapitulare</small><span class="atlas-arrow" aria-hidden="true">↗</span></a><a href="educatie.html"><span class="atlas-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="24" height="16" rx="1" fill="#2F6F94" fill-opacity=".8"/><path d="M8 12h9M8 16h6M9 26l2-4M23 26l-2-4M4 22h24"/></svg></span><strong>La clasă</strong><small>Tablă interactivă și fișe</small><span class="atlas-arrow" aria-hidden="true">↗</span></a></div>
 
     <div class="atlas-heading" id="atlas-games"><h2>Alege următoarea aventură</h2><p>Explorează în ritmul tău.</p></div>
     <div class="tiles" id="tiles"></div>
@@ -2322,15 +2321,26 @@
   }
   function renderHello() { $('hello').textContent = pickOne(helloLines()); }
   var ICONS = {
-    zilnic: ['📅', '#1CB0F6', '#1899D6'], duel: ['⚔️', '#FF4B4B', '#EA2B2B'], colectie: ['🏆', '#FFC800', '#B38F00'],
-    capitale: ['🏛️', '#FF9600', '#B96E00'], judete: ['🏘️', '#58CC02', '#3F8F00'], compara: ['⚖️', '#1CB0F6', '#1485BA'], continente: ['🌍', '#2BD1A5', '#16886C'],
-    viata: ['❤️', '#FF4B4B', '#D63838'], steaguri: ['🚩', '#FF9600', '#B96E00'], vecini: ['🤝', '#CE82FF', '#9B52CC'], romania: ['🏔️', '#58CC02', '#3F8F00'],
-    harta: ['📍', '#FF5FA2', '#C93A78'], 'harta-judete': ['🗺️', '#1CB0F6', '#1485BA'], munti: ['⛰️', '#8B6CFF', '#5F43CC'], drum: ['🧭', '#2BD1A5', '#16886C']
+    zilnic: ['<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="22" height="20" rx="2" fill="var(--tc)" fill-opacity=".85"/><path d="M5 13h22M11 4v6M21 4v6"/><path d="M16 16l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="currentColor" stroke="none"/></svg>', '#2F6F94', '#1E4C69'],
+    duel: ['<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l14 14M26 6L12 20"/><path d="M4 8l4-4M28 8l-4-4M9 23l-4 4M23 23l4 4M17 19l5 5M15 19l-5 5"/></svg>', '#C4432B', '#8E2E1C'],
+    colectie: ['<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h14v8a7 7 0 0 1-14 0z" fill="var(--tc)" fill-opacity=".85"/><path d="M9 8H4c0 5 2 7 5 7M23 8h5c0 5-2 7-5 7M16 20v5M10 27h12"/></svg>', '#E6B13A', '#A67A18'],
+    capitale: ['<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13L16 5l12 8z" fill="var(--tc)" fill-opacity=".85"/><path d="M7 15v9M13 15v9M19 15v9M25 15v9M4 27h24"/></svg>', '#D9822B', '#9A5B16'],
+    judete: ['<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10l7-4 8 3 7-3v17l-7 3-8-3-7 4z" fill="var(--tc)" fill-opacity=".85"/><path d="M12 6v17M20 9v17"/></svg>', '#7C8F3A', '#546321'],
+    compara: ['<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5v21M9 26h14M6 9h20"/><path d="M6 9l-3 8a4 4 0 0 0 8 0zM26 9l-3 8a4 4 0 0 0 8 0z" fill="var(--tc)" fill-opacity=".85"/></svg>', '#2F6F94', '#1E4C69'],
+    continente: ['<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="var(--tc)" fill-opacity=".85"/><ellipse cx="16" cy="16" rx="4.5" ry="11"/><path d="M5 16h22M7 10h18M7 22h18"/></svg>', '#2F8F83', '#1F6259'],
+    viata: ['<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 27C6 20 4 14 4 10.5A6.5 6.5 0 0 1 16 8a6.5 6.5 0 0 1 12 2.5C28 14 26 20 16 27z" fill="var(--tc)" fill-opacity=".85"/></svg>', '#C4432B', '#8E2E1C'],
+    steaguri: ['<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v24"/><path d="M7 6c5-3 8 3 14 0v11c-6 3-9-3-14 0z" fill="var(--tc)" fill-opacity=".85"/></svg>', '#D9822B', '#9A5B16'],
+    vecini: ['<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-9 6 2 3-4 5 3 6 1-3 10-8 4z" fill="var(--tc)" fill-opacity=".85"/><path d="M15 13l-2 7M21 12l-2 9"/></svg>', '#8A4F7D', '#5E3254'],
+    romania: ['<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l5-7 5 3 4-6 5 5 4-2 3 7z" fill="var(--tc)" fill-opacity=".85"/><path d="M3 27h26"/><circle cx="23" cy="7" r="2.5" fill="currentColor" stroke="none"/></svg>', '#7C8F3A', '#546321'],
+    harta: ['<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 28S6 18 6 12a10 10 0 0 1 20 0c0 6-10 16-10 16z" fill="var(--tc)" fill-opacity=".85"/><circle cx="16" cy="12" r="3.5" fill="var(--paper)"/></svg>', '#C4432B', '#8E2E1C'],
+    'harta-judete': ['<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l8-3 10 3 8-3v19l-8 3-10-3-8 3z" fill="var(--tc)" fill-opacity=".85"/><path d="M11 5v19M21 8v19M7 14h4M14 18h5"/></svg>', '#2F6F94', '#1E4C69'],
+    munti: ['<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 26L12 8l6 10 3-5 9 13z" fill="var(--tc)" fill-opacity=".85"/><path d="M9.3 12.5l2.7 3 2-2M20 15l1.8 2.6 2-1"/></svg>', '#8A4F7D', '#5E3254'],
+    drum: ['<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 25c0-8 7-3 10-9s-2-8 5-9" stroke-dasharray="3 3"/><circle cx="6" cy="25" r="2.5" fill="var(--tc)" fill-opacity=".85"/><path d="M22 4l5 3-5 3z" fill="currentColor"/><path d="M22 4v9"/></svg>', '#2F8F83', '#1F6259']
   };
   function decorate(b, key) {
     var ic = ICONS[key]; if (!ic) return;
     b.style.setProperty('--tc', ic[1]); b.style.setProperty('--td', ic[2]);
-    var sp = document.createElement('span'); sp.className = 'ico'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = ic[0];
+    var sp = document.createElement('span'); sp.className = 'ico'; sp.setAttribute('aria-hidden', 'true'); sp.innerHTML = ic[0];
     b.insertBefore(sp, b.firstChild);
   }
 
