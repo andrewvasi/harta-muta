@@ -1452,11 +1452,12 @@
       };
     });
   }
+  function inZ(x) { return zone === 'W' || x.k === zone; }
   function buildCompara() {
     var rounds = [], used = {}, guard = 0;
     while (rounds.length < ROUNDS && guard++ < 1500) {
       var f = rng() < 0.5 ? 'a' : 'p';
-      var pool = COUNTRIES.filter(function (z) { return f === 'a' ? z.a >= 300 : (z.p != null && z.p >= 0.05); });
+      var pool = COUNTRIES.filter(function (z) { return inZ(z) && (f === 'a' ? z.a >= 300 : (z.p != null && z.p >= 0.05)); });
       var x = pool[Math.floor(rng() * pool.length)];
       var same = pool.filter(function (z) { return z !== x && z.k === x.k; });
       var y = (rng() < 0.7 && same.length) ? same[Math.floor(rng() * same.length)] : pool[Math.floor(rng() * pool.length)];
@@ -1496,14 +1497,15 @@
   }
   // Provocarea zilei: aceleași 10 întrebări pentru toți, într-o zi (data în ora României).
   function buildDaily(date) {
-    var prev = rng;
+    var prev = rng, pz = zone;
+    zone = 'W';
     rng = mulberry32(hashStr('harta-muta-' + date));
     try {
       var parts = [].concat(
         buildCapitale('E').slice(0, 3), buildJudete().slice(0, 2),
         buildCompara().slice(0, 2), buildContinente().slice(0, 3));
       return shuffle(parts);
-    } finally { rng = prev; }
+    } finally { rng = prev; zone = pz; }
   }
   function reshuffleRound(r) {
     if (r.layout === 'six' || !r.options) return r;
@@ -1520,7 +1522,7 @@
   COUNTRIES.forEach(function (x) { BYC[x.cca] = x; });
   function nameList(codes) { return codes.map(function (c) { return BYC[c].n; }); }
   function buildVecini() {
-    var pool = COUNTRIES.filter(function (x) { var n = (BORDERS[x.cca] || []).length; return n >= 2 && n <= 10; });
+    var pool = COUNTRIES.filter(function (x) { var n = (BORDERS[x.cca] || []).length; return inZ(x) && n >= 2 && n <= 10; });
     return shuffle(pool).slice(0, ROUNDS).map(function (x) {
       var nb = BORDERS[x.cca];
       var non = COUNTRIES.filter(function (y) { return y !== x && nb.indexOf(y.cca) === -1; });
@@ -1603,9 +1605,10 @@
     var snm = noMemory; noMemory = true;
     try {
       for (var tries = 0; tries < 5; tries++) {
-        var makers = [function () { return buildCapitale('W'); }, buildSteaguri, buildVecini, buildContinente, buildCompara, buildRomania, buildJudete];
+        var makers = zone === 'W' ? [function () { return buildCapitale('W'); }, buildSteaguri, buildVecini, buildContinente, buildCompara, buildRomania, buildJudete]
+          : [function () { return buildCapitale(zone); }, buildSteaguri, buildCompara].concat(zone === 'O' ? [] : [buildVecini]);
         var pool = [];
-        shuffle(makers).slice(0, 4).forEach(function (f) { pool = pool.concat(f()); });
+        shuffle(makers).slice(0, zone === 'W' ? 4 : 3).forEach(function (f) { pool = pool.concat(f()); });
         var out = shuffle(pool).filter(function (r) {
           if (viataSeen[r.short]) return false;
           viataSeen[r.short] = 1; return true;
@@ -1654,18 +1657,19 @@
   // Steagurile văzute se rețin în browser: nu se repetă până nu le-ai văzut pe toate.
   var noMemory = false;
   function buildSteaguri() {
-    var seen = noMemory ? [] : getJSON('hm-flags-seen', []);
-    var fresh = shuffle(COUNTRIES.filter(function (x) { return seen.indexOf(x.cca) === -1; }));
+    var skey = 'hm-flags-seen' + (zone === 'W' ? '' : '-' + zone);
+    var seen = noMemory ? [] : getJSON(skey, []);
+    var fresh = shuffle(COUNTRIES.filter(function (x) { return inZ(x) && seen.indexOf(x.cca) === -1; }));
     var picked = fresh.slice(0, ROUNDS);
     if (picked.length < ROUNDS) {
       var ids = picked.map(function (x) { return x.cca; });
-      var rest = shuffle(COUNTRIES.filter(function (x) { return ids.indexOf(x.cca) === -1; }));
+      var rest = shuffle(COUNTRIES.filter(function (x) { return inZ(x) && ids.indexOf(x.cca) === -1; }));
       picked = picked.concat(rest.slice(0, ROUNDS - picked.length));
       seen = picked.map(function (x) { return x.cca; }); // începe un nou ciclu
     } else {
       seen = seen.concat(picked.map(function (x) { return x.cca; }));
     }
-    if (!noMemory) setJSON('hm-flags-seen', seen);
+    if (!noMemory) setJSON(skey, seen);
     return picked.map(function (x) {
       var bad = lookalikeOf(x.cca);
       var ok = function (y) { return y !== x && bad.indexOf(y.cca) === -1 && lookalikeOf(y.cca).indexOf(x.cca) === -1; };
@@ -2106,15 +2110,16 @@
     }
   }
 
+  function zsub() { return zone === 'W' ? '' : CONT[zone]; }
   var GAMES = {
     capitale: { name: 'Capitale', sub: function () { return zone === 'W' ? 'Toată lumea' : CONT[zone]; }, blurb: 'Țara și capitala ei, în ambele sensuri.', sample: 'Polonia → ?', build: function () { return buildCapitale(zone); } },
     judete: { name: 'Reședințe de județ', blurb: 'Cele 40 de județe ale României și orașele lor de reședință.', sample: 'Cluj → ?', build: buildJudete },
-    compara: { name: 'Mai mare, mai mic', blurb: 'Două țări. Care are suprafața sau populația mai mare?', sample: 'Suedia · Germania', build: buildCompara },
+    compara: { name: 'Mai mare, mai mic', sub: zsub, blurb: 'Două țări. Care are suprafața sau populația mai mare?', sample: 'Suedia · Germania', build: buildCompara },
     continente: { name: 'Continente', blurb: 'Pune fiecare țară pe continentul ei.', sample: 'Peru → ?', build: buildContinente },
-    steaguri: { name: 'Steaguri', blurb: 'Al cui este steagul? Fiecare steag apare o singură dată, până le vezi pe toate.', sample: '🏳 → ?', build: buildSteaguri },
-    vecini: { name: 'Vecinii', blurb: 'Cine are frontieră terestră cu cine? Găsește vecinul sau intrusul.', sample: 'Elveția · Polonia?', build: buildVecini },
+    steaguri: { name: 'Steaguri', sub: zsub, blurb: 'Al cui este steagul? Fiecare steag apare o singură dată, până le vezi pe toate.', sample: '🏳 → ?', build: buildSteaguri },
+    vecini: { name: 'Vecinii', sub: zsub, blurb: 'Cine are frontieră terestră cu cine? Găsește vecinul sau intrusul.', sample: 'Elveția · Polonia?', build: buildVecini },
     romania: { name: 'Cunoaște România', blurb: 'Munți, râuri, orașe și locuri celebre din România.', sample: 'Moldoveanu → ?', build: buildRomania },
-    viata: { name: '3 vieți', endless: true, blurb: 'Fără sfârșit: răspunzi până faci 3 greșeli. Câte poți nimeri la rând?', sample: '♥ ♥ ♥', build: buildViata },
+    viata: { name: '3 vieți', endless: true, sub: zsub, blurb: 'Fără sfârșit: răspunzi până faci 3 greșeli. Câte poți nimeri la rând?', sample: '♥ ♥ ♥', build: buildViata },
     harta: { name: 'Găsește pe hartă', sub: function () { return CONT[mapCont]; }, blurb: 'Atinge țara pe hartă sau recunoaște-o după formă. Alegi continentul când intri.', sample: 'Unde este Peru?', build: buildHarta },
     munti: { name: 'Munții României', blurb: 'Harta cu relief: recunoaște masivele după locul lor în Carpați.', sample: 'Unde e Retezat?', build: buildMunti },
     'harta-judete': { name: 'Județele pe hartă', blurb: 'Cele 40 de județe, direct pe harta României.', sample: 'Unde este Dolj?', build: buildHartaJudete }
@@ -2327,7 +2332,9 @@
   }
 
   // ---------- recorduri, serie, insigne ----------
-  function bestKey(id) { return 'hm-best-' + id + (id === 'capitale' ? '-' + zone : id === 'harta' ? '-' + mapCont : ''); }
+  var ZONED = { capitale: 1, steaguri: 1, vecini: 1, compara: 1, viata: 1 };
+  function bestKey(id) { return 'hm-best-' + id + (id === 'capitale' ? '-' + zone : id === 'harta' ? '-' + mapCont : ZONED[id] && zone !== 'W' ? '-' + zone : ''); }
+  function bestAny(id) { var sz = zone, m = null; ['W'].concat(CONT_ORDER).forEach(function (k) { zone = k; var v = getBest(id); if (v !== null && (m === null || v > m)) m = v; }); zone = sz; return m; }
   function getBest(id) { var v = parseInt(store.get(bestKey(id)), 10); return isNaN(v) ? null : v; }
 
   var BADGES = window.HM_CATALOG.badges;
@@ -2384,7 +2391,7 @@
   }
 
   // ---------- clasamente (Supabase) ----------
-  function boardId(id) { return id === 'capitale' ? (zone === 'W' ? 'capitale-lume' : zone === 'E' ? 'capitale-europa' : null) : id === 'harta' ? 'harta-' + CONT_SLUG[mapCont] : id; }
+  function boardId(id) { return id === 'capitale' ? (zone === 'W' ? 'capitale-lume' : zone === 'E' ? 'capitale-europa' : null) : ZONED[id] && zone !== 'W' ? null : id === 'harta' ? 'harta-' + CONT_SLUG[mapCont] : id; }
   function boardList() {
     return [
       ['zilnic-' + todayStr(), 'Provocarea zilei'],
@@ -2556,23 +2563,25 @@
   }
 
   function openCont(game) {
-    game = game === 'capitale' ? 'capitale' : 'harta';
+    game = game === 'harta' ? 'harta' : game;
     var host = $('cont-tiles');
     host.textContent = '';
-    $('cont-title').textContent = game === 'capitale' ? 'Capitale' : 'Găsește pe hartă';
-    $('cont-ask').textContent = game === 'capitale' ? 'Alege zona pe care vrei să joci.' : 'Alege continentul pe care vrei să joci.';
-    (game === 'capitale' ? ['W'].concat(CONT_ORDER) : CONT_ORDER).forEach(function (k) {
+    var zoned = game !== 'harta';
+    $('cont-title').textContent = GAMES[game].name;
+    $('cont-ask').textContent = zoned ? 'Alege zona pe care vrei să joci.' : 'Alege continentul pe care vrei să joci.';
+    var list = zoned ? ['W'].concat(CONT_ORDER.filter(function (k) { return !(game === 'vecini' && k === 'O'); })) : CONT_ORDER;
+    list.forEach(function (k) {
       var best;
-      if (game === 'capitale') { var sz = zone; zone = k; best = getBest('capitale'); zone = sz; }
+      if (zoned) { var sz = zone; zone = k; best = getBest(game); zone = sz; }
       else { var save = mapCont; mapCont = k; best = getBest('harta'); mapCont = save; }
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'tile';
       var h = document.createElement('h2'); h.textContent = k === 'W' ? 'Toată lumea' : CONT[k];
       var r = document.createElement('p'); r.className = 'record';
-      r.textContent = best === null ? 'Încă nejucat' : 'Record: ' + best + '/10';
+      r.textContent = best === null ? 'Încă nejucat' : 'Record: ' + best + (game === 'viata' ? '' : '/10');
       b.appendChild(h); b.appendChild(r);
       b.addEventListener('click', function () {
-        if (game === 'capitale') { zone = k; store.set('hm-zone', k); startGame('capitale'); }
+        if (zoned) { zone = k; store.set('hm-zone', k); startGame(game); }
         else { mapCont = k; store.set('hm-mapcont', k); startGame('harta'); }
       });
       host.appendChild(b);
@@ -2777,7 +2786,7 @@
       var g = GAMES[id];
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'tile';
-      var best = getBest(id);
+      var best = ZONED[id] ? bestAny(id) : getBest(id);
       var h = document.createElement('h2'); h.textContent = g.name;
       var p = document.createElement('p'); p.textContent = g.blurb;
       var s = document.createElement('p'); s.className = 'sample'; s.textContent = g.sample;
@@ -2785,7 +2794,7 @@
       r.textContent = best === null ? 'Încă nejucat' : 'Record: ' + best + (id === 'viata' ? '' : '/10');
       b.appendChild(h); b.appendChild(p); b.appendChild(s); b.appendChild(r);
       decorate(b, id);
-      b.addEventListener('click', function () { if (id === 'harta' || id === 'capitale') openCont(id); else startGame(id); });
+      b.addEventListener('click', function () { if (id === 'harta' || ZONED[id]) openCont(id); else startGame(id); });
       host.appendChild(b);
     });
     renderStrip(); accUI();
@@ -2823,7 +2832,7 @@
     });
   }
   function startGame(id) {
-    begin({ id: id, mode: 'normal', board: boardId(id), rounds: GAMES[id].build(), endless: !!GAMES[id].endless, label: GAMES[id].name + (GAMES[id].sub ? ' · ' + GAMES[id].sub() : '') });
+    begin({ id: id, mode: 'normal', board: boardId(id), rounds: GAMES[id].build(), endless: !!GAMES[id].endless, label: GAMES[id].name + (GAMES[id].sub && GAMES[id].sub() ? ' · ' + GAMES[id].sub() : '') });
   }
   function startDaily() { location.href = 'geoexpeditia.html'; }
   function startRepeat() {
@@ -3189,7 +3198,7 @@
   function duelRounds(entry, seed) {
     var sz = zone, sm = mapCont, sr = rng, snm = noMemory;
     try {
-      if (entry.zone) zone = entry.zone;
+      zone = entry.zone || 'W';
       if (entry.cont) mapCont = entry.cont;
       noMemory = true; rng = mulberry32(seed);
       return GAMES[entry.id].build();
