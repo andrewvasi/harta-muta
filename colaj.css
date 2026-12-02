@@ -29,7 +29,8 @@
 :root {
   --f-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
   --f-body: 'Karla', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --f-mono: 'Special Elite', 'Courier New', monospace;
+  --f-type: 'Special Elite', 'Courier New', monospace;
+  --f-mono: var(--f-body);
   --f-hand: 'Caveat', 'Segoe Print', cursive;
   --sea: #EADFC6; --paper: #FBF4E3; --ink: #2B2118; --ink-soft: #6D5C49;
   --rule: #C4AD85; --rule-strong: #8B7550;
@@ -84,7 +85,7 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 800; letter-spacing: -0
 .wm-globe path:nth-of-type(1) { fill: #E6B13A; }
 .wm-globe { filter: drop-shadow(3px 3px 0 color-mix(in srgb, var(--ink) 22%, transparent)); }
 a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--ink); }
-.chip, .av { border: 2px solid var(--ink); border-radius: 4px; background: var(--paper); color: var(--ink); box-shadow: 2px 2px 0 var(--ink); font-family: var(--f-mono); font-weight: 400; letter-spacing: 0.02em; text-transform: none; }
+.chip, .av { border: 2px solid var(--ink); border-radius: 4px; background: var(--paper); color: var(--ink); box-shadow: 2px 2px 0 var(--ink); font-family: var(--f-type); font-weight: 400; letter-spacing: 0.02em; text-transform: none; }
 .chip:hover, .av:hover { background: color-mix(in srgb, var(--sun) 30%, var(--paper)); border-color: var(--ink); }
 .chip[aria-pressed="true"] { background: color-mix(in srgb, var(--sun) 45%, var(--paper)); border-color: var(--ink); color: var(--ink); }
 .chip[aria-pressed="false"] { color: var(--ink-soft); border-style: solid; }
@@ -100,7 +101,7 @@ a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--ink); }
 .btn:active:not(:disabled), .avmenu .btn:active, .acct-body .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); border-bottom-width: 2px; }
 .btn.ghost, .avmenu .btn.ghost, .acct-body .btn.ghost { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-bottom-width: 2px; box-shadow: 4px 4px 0 var(--ink); }
 .btn:disabled { box-shadow: 2px 2px 0 var(--ink); }
-.link { font-family: var(--f-mono); font-weight: 400; color: var(--ink); text-decoration: underline; text-decoration-style: wavy; text-decoration-thickness: 1px; text-underline-offset: 5px; border-radius: 0; }
+.link { font-family: var(--f-type); font-weight: 400; color: var(--ink); text-decoration: underline; text-decoration-style: wavy; text-decoration-thickness: 1px; text-underline-offset: 5px; border-radius: 0; }
 .link:hover { background: color-mix(in srgb, var(--sun) 35%, transparent); }
 
 /* ---------- ecranul de start ---------- */
@@ -119,7 +120,7 @@ a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--ink); }
 #home .atlas-intro::before { content: ''; position: absolute; top: -13px; left: 28px; width: 92px; height: 26px; background: color-mix(in srgb, var(--tape) 78%, transparent); transform: rotate(-3deg); clip-path: polygon(0 12%, 4% 0, 8% 14%, 12% 0, 100% 0, 96% 50%, 100% 100%, 8% 100%, 4% 86%, 0 100%, 3% 50%); }
 #home .atlas-intro h2 { color: var(--ink); font-family: var(--f-display); font-weight: 900; letter-spacing: -0.03em; }
 #home .atlas-intro p { color: var(--ink-soft); }
-#home .atlas-intro .atlas-eyebrow { font-family: var(--f-mono); font-weight: 400; letter-spacing: 0.16em; color: var(--accent); }
+#home .atlas-intro .atlas-eyebrow { font-family: var(--f-type); font-weight: 400; letter-spacing: 0.16em; color: var(--accent); }
 .atlas-cta { background: var(--accent); color: var(--accent-ink); border: 2px solid var(--ink); border-radius: 4px; box-shadow: 4px 4px 0 var(--ink); font-family: var(--f-body); letter-spacing: 0.05em; text-transform: uppercase; transform: rotate(-1deg); }
 .atlas-cta:hover { transform: rotate(0) translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
 .atlas-globe { filter: drop-shadow(5px 5px 0 color-mix(in srgb, var(--ink) 25%, transparent)); transform: rotate(6deg); }
@@ -148,7 +149,7 @@ a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--ink); }
 .tile:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); border-bottom-width: 2px; }
 .tile h2 { font-family: var(--f-display); font-weight: 800; font-size: 1.28rem; color: var(--ink); }
 .tile p { font-weight: 600; }
-.tile .record { font-family: var(--f-mono); font-weight: 400; letter-spacing: 0.04em; color: var(--accent); }
+.tile .record { font-family: var(--f-type); font-weight: 400; letter-spacing: 0.04em; color: var(--accent); }
 .tile .ico { width: 3.6rem; height: 3.6rem; border-radius: 3px; background: color-mix(in srgb, var(--tc, var(--sun)) 38%, var(--paper)); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transform: rotate(-4deg); color: var(--ink); }
 .tile .ico svg, .atlas-icon svg { width: 2.2rem; height: 2.2rem; overflow: visible; }
 .tile:hover .ico { animation: none; transform: rotate(3deg) scale(1.05); }
@@ -216,7 +217,7 @@ a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--ink); }
 .badge strong { font-family: var(--f-display); text-transform: none; letter-spacing: 0; }
 
 /* ---------- subsol ---------- */
-.foot { font-family: var(--f-mono); font-weight: 400; border-top: 2px dashed var(--rule-strong); padding-top: 16px; }
+.foot { font-family: var(--f-type); font-weight: 400; border-top: 2px dashed var(--rule-strong); padding-top: 16px; }
 .foot a { color: var(--ink); text-decoration-style: wavy; text-decoration-thickness: 1px; }
 .note { font-family: var(--f-body); }
 
@@ -257,3 +258,11 @@ a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--ink); }
 @keyframes pgturn { 0% { transform: perspective(1600px) rotateY(-62deg); opacity: 0; filter: brightness(.82); } 55% { opacity: 1; } 100% { transform: none; filter: none; } }
 .pgturn { transform-origin: 0 50%; animation: pgturn .55s cubic-bezier(.2,.7,.2,1) both; }
 @media (prefers-reduced-motion: reduce) { .pgturn { animation: none; } }
+
+/* ===== lizibilitate: textul din jocuri e în Karla, nu în mașina de scris ===== */
+.ask { font-family: var(--f-body); font-weight: 800; font-size: 1.2rem; color: var(--ink); letter-spacing: 0; line-height: 1.25; }
+.stats, .kicker, .mbtn, .submit label, .board-msg, .badge, .opt kbd, .step, .kick, .end .newbadge, .back, .note, .coords, .zone-label, .streak { font-family: var(--f-body); font-weight: 700; }
+.kicker, .kick, .badge, .zone-label { font-size: max(0.82rem, 1em); letter-spacing: 0.06em; }
+.note { font-size: 0.92rem; color: var(--ink); opacity: .85; }
+.stats { font-size: 0.95rem; }
+.link, .back { font-family: var(--f-body); font-weight: 800; }
