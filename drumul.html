@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Drumul — Harta Mută</title>
+<title>Drumul — Hartopia</title>
 <meta name="description" content="Treci de la o țară la alta doar prin vecini, pe cel mai scurt drum. Un joc de geografie în română.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,7 +88,7 @@ h1,h2,p{margin:0}h1{font:900 clamp(1.7rem,6vw,2.4rem)/1.1 Nunito,sans-serif}
 </head>
 <body>
 <main class="wrap">
-  <div class="top"><a class="back" id="back" href="./">← Harta Mută</a><div class="logo">Drumul 🧭</div><button class="chip" id="snd" aria-pressed="true">Sunet: pornit</button></div>
+  <div class="top"><a class="back" id="back" href="./">← Hartopia</a><div class="logo">Drumul 🧭</div><button class="chip" id="snd" aria-pressed="true">Sunet: pornit</button></div>
 
   <section id="home" class="home">
     <div class="hcopy">
@@ -176,7 +176,7 @@ $('zi').onclick=()=>zoom(1.5);$('zo').onclick=()=>zoom(1/1.5);$('zc').onclick=()
 // ---------- joc ----------
 function pickMission(l){if(l==='classic')return['ROU','ZAF'];const[a,b]=LV[l];let list=[];big.forEach(x=>big.forEach(y=>{const d=D[x][y];if(x!==y&&d>=a&&d<=b&&!used.has(x+y)&&!used.has(y+x))list.push([x,y])}));if(!list.length){used.clear();return pickMission(l)}const m=list[Math.floor(Math.random()*list.length)];used.add(m[0]+m[1]);return m}
 function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
-function showScreen(x){screen=x;$('home').hidden=x!=='home';$('game').hidden=x!=='game';$('end').hidden=x!=='end';$('back').textContent=x==='home'?'← Harta Mută':'← Dificultăți';if(x==='home')window.scrollTo(0,0)}
+function showScreen(x){screen=x;$('home').hidden=x!=='home';$('game').hidden=x!=='game';$('end').hidden=x!=='end';$('back').textContent=x==='home'?'← Hartopia':'← Dificultăți';if(x==='home')window.scrollTo(0,0)}
 function goMenu(){if(M){clearInterval(M.timer);M.done=true}cancelAnimationFrame(anim);showScreen('home');recShow()}
 $('back').addEventListener('click',e=>{if(screen==='home')return;e.preventDefault();if(history.state&&history.state.d)history.back();else goMenu()});
 window.addEventListener('popstate',()=>{if(screen!=='home')goMenu()});

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Harta Mută</title>
+<title>Hartopia</title>
 <meta name="description" content="Jocuri de geografie în română: capitale, vecini, hărți interactive, județele României, continente și provocarea zilei.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -688,9 +688,9 @@
 <body>
 <div class="wrap">
   <div class="topbar">
-    <a class="brand" id="brand" href="./" aria-label="Harta Mută, înapoi la meniu">
+    <a class="brand" id="brand" href="./" aria-label="Hartopia, înapoi la meniu">
       <span class="mascot-slot" data-size="46"></span>
-      <h1>harta mută</h1>
+      <h1>hartopia</h1>
     </a>
     <div class="tools">
       <div class="avwrap"><button class="av" id="av" type="button" aria-label="Contul meu" aria-haspopup="true" aria-expanded="false"></button><div class="avmenu" id="avmenu" hidden></div></div>
@@ -3329,7 +3329,7 @@
     try { if (navigator.clipboard) navigator.clipboard.writeText(el.value).then(done, function () {}); else document.execCommand('copy'), done(); } catch (e) {}
   });
   $('duel-share').addEventListener('click', function () {
-    try { navigator.share({ title: 'Harta Mută', text: 'Hai la un duel de geografie!', url: $('duel-link').value }); } catch (e) {}
+    try { navigator.share({ title: 'Hartopia', text: 'Hai la un duel de geografie!', url: $('duel-link').value }); } catch (e) {}
   });
   $('duel-rematch').addEventListener('click', function () {
     if (!D || !D.opp || D.opp.left) return;
