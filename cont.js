@@ -177,7 +177,7 @@
         .then(function () { try { localStorage.removeItem('hm-role'); localStorage.removeItem('hm-admin'); } catch (e) {} st.user = null; st.profile = null; emit(); });
     },
     reset: function (email) {
-      return load().then(function (sb) { return sb.auth.resetPasswordForEmail(email, { redirectTo: here() }); })
+      return load().then(function (sb) { return sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/cont.html' }); })
         .then(function (r) { if (r.error) throw r.error; });
     },
     setPassword: function (pw) {
