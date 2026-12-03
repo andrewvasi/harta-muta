@@ -250,7 +250,7 @@ a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--ink); }
 
 /* ===== linia de zbor + întoarcerea paginii ===== */
 #home { position: relative; isolation: isolate; }
-@media (max-width: 600px) { @keyframes pgturn { 0% { transform: perspective(1600px) rotateY(-62deg); opacity: 0; filter: brightness(.82); } 55% { opacity: 1; } 100% { transform: none; filter: none; } }
+@keyframes pgturn { 0% { transform: perspective(1600px) rotateY(-62deg); opacity: 0; filter: brightness(.82); } 55% { opacity: 1; } 100% { transform: none; filter: none; } }
 .pgturn { transform-origin: 0 50%; animation: pgturn .55s cubic-bezier(.2,.7,.2,1) both; }
 @media (prefers-reduced-motion: reduce) { .pgturn { animation: none; } }
 
@@ -261,3 +261,22 @@ a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--ink); }
 .note { font-size: 0.92rem; color: var(--ink); opacity: .85; }
 .stats { font-size: 0.95rem; }
 .link, .back { font-family: var(--f-body); font-weight: 800; }
+
+/* ===== hărți: aspect de atlas vechi, lizibil în ambele teme ===== */
+.mapbox { background-color: var(--water);
+  background-image: linear-gradient(color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px; }
+.mapbox::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 60px color-mix(in srgb, var(--ink) 22%, transparent); }
+.mp { stroke: #8B7550; stroke-width: 0.8px; }
+.mp.off { fill: var(--land-dim); stroke: color-mix(in srgb, var(--ink) 30%, transparent); }
+.mp.mark { fill: var(--sun); stroke: var(--ink); stroke-width: 1.6px; }
+.mp.right { fill: #8FAE5C; stroke: var(--ink); stroke-width: 1.6px; }
+.mp.wrong { fill: #C9573D; stroke: var(--ink); stroke-width: 1.6px; }
+.mlab { font-family: var(--f-head, 'Fraunces', serif); font-weight: 800; fill: var(--ink); stroke: var(--paper); stroke-width: .2em; paint-order: stroke; stroke-linejoin: round; letter-spacing: .01em; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --land: #6B5B3F; --land-dim: #3A2F20; --water: #1C373B; }
+  :root:not([data-theme="light"]) .mp { stroke: #B9A687; }
+  :root:not([data-theme="light"]) .mp.on:hover { fill: color-mix(in srgb, var(--sun) 55%, var(--land)); }
+}
+:root[data-theme="dark"] { --land: #6B5B3F; --land-dim: #3A2F20; --water: #1C373B; }
+:root[data-theme="dark"] .mp { stroke: #B9A687; }
