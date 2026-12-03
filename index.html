@@ -708,7 +708,7 @@
   @media (max-width: 640px) { .topbar.stuck { flex-wrap: nowrap; } .topbar.stuck .tools > :not(.avwrap) { display: none; } }
 </style>
 <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="colaj.css">
+<link rel="stylesheet" href="colaj.css?v=1796292620">
 </head>
 <body>
 <div class="wrap">
@@ -907,8 +907,8 @@
   </footer>
 </div>
 
-<script src="catalog.js"></script>
-<script src="cont.js"></script>
+<script src="catalog.js?v=1796292620"></script>
+<script src="cont.js?v=1796292620"></script>
 <script>
 (function () {
   'use strict';
@@ -2111,7 +2111,7 @@
     if (sameAsPrompt(text)) return;
     var bb = mainBBox(key);
     var t = document.createElementNS(NS, 'text');
-    t.setAttribute('class', 'mlab'); t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('class', 'mlab'); t.setAttribute('text-anchor', 'middle'); t.style.strokeWidth = '.2em'; t.style.paintOrder = 'stroke';
     t.setAttribute('x', bb.x + bb.width / 2); t.setAttribute('y', bb.y + bb.height / 2);
     t.textContent = text;
     M.lg.appendChild(t);
