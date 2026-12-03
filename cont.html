@@ -35,7 +35,10 @@ button,.button{border:1px solid #31566a;background:#17394d;color:var(--ink);bord
 <p id="auth-message" class="message" role="status" aria-live="polite"></p>
 <p class="foot">Nu trimitem și nu afișăm niciodată parola. Confirmarea emailului și recuperarea sunt gestionate de Supabase Auth.</p>
 </div>
-<div id="recovery" class="hidden">\n<h1>Setează o parolă nouă</h1><p class="muted">Alege o parolă nouă pentru contul Hartopia.</p><label for="recovery-password">Parolă nouă (minimum 10 caractere)</label><input id="recovery-password" type="password" minlength="10" autocomplete="new-password"><div class="row"><button id="save-recovery" class="primary">Salvează parola</button></div><p id="recovery-message" class="message" role="status"></p>\n</div>\n<div id="account" class="hidden">
+<div id="recovery" class="hidden">
+<h1>Setează o parolă nouă</h1><p class="muted">Alege o parolă nouă pentru contul Hartopia.</p><label for="recovery-password">Parolă nouă (minimum 10 caractere)</label><input id="recovery-password" type="password" minlength="10" autocomplete="new-password"><div class="row"><button id="save-recovery" class="primary">Salvează parola</button></div><p id="recovery-message" class="message" role="status"></p>
+</div>
+<div id="account" class="hidden">
 <h1>Setările contului</h1><p id="identity" class="muted"></p>
 <div class="card"><strong id="account-name">Jucător</strong><p id="account-meta" class="muted small"></p><p id="sync-state" class="small"></p></div>
 <h2>Securitate</h2>
@@ -78,7 +81,8 @@ $('global-signout').onclick=function(){if(!confirm('Deconectezi toate sesiunile 
 $('signout').onclick=function(){C.signOut().then(function(){location.href='./';});};
 $('refresh').onclick=activity;
 C.onChange(function(){if(C.state().user)drawAccount();else if(!$('auth').classList.contains('hidden'))return;else drawAuth('in');});
-$('save-recovery').onclick=function(){var b=this;b.disabled=true;C.setPassword($('recovery-password').value).then(function(){message('recovery-message','Parola a fost schimbată. Te poți întoarce la Hartopia.','ok');setTimeout(function(){location.href='./';},1200);},function(e){message('recovery-message',err(e),'err');}).then(function(){b.disabled=false;});};\nC.load().then(function(){var s=C.state();if(s.recovery){show('recovery');}else if(s.user){C.sync().then(drawAccount);}else drawAuth(location.search.indexOf('mode=up')>=0?'up':'in');}).catch(function(){drawAuth('in');message('auth-message','Nu am putut inițializa autentificarea. Reîncarcă pagina.','err');});
+$('save-recovery').onclick=function(){var b=this;b.disabled=true;C.setPassword($('recovery-password').value).then(function(){message('recovery-message','Parola a fost schimbată. Te poți întoarce la Hartopia.','ok');setTimeout(function(){location.href='./';},1200);},function(e){message('recovery-message',err(e),'err');}).then(function(){b.disabled=false;});};
+C.load().then(function(){var s=C.state();if(s.recovery){show('recovery');}else if(s.user){C.sync().then(drawAccount);}else drawAuth(location.search.indexOf('mode=up')>=0?'up':'in');}).catch(function(){drawAuth('in');message('auth-message','Nu am putut inițializa autentificarea. Reîncarcă pagina.','err');});
 })();
 </script>
 </body></html>
