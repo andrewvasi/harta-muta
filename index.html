@@ -2788,12 +2788,7 @@
     var l = el('label', '', label), i = document.createElement('input'); i.type = type; if (ac) i.autocomplete = ac; l.appendChild(i); return { l: l, i: i };
   }
   function openAcct(mode) {
-    var C = window.HM_CONT;
-    show('acct'); renderStrip(); window.scrollTo(0, 0);
-    var body = $('acct-body'); body.textContent = '';
-    if (!C) { body.appendChild(el('p', 'err', 'Contul nu s-a putut încărca. Reîncarcă pagina.')); return; }
-    C.load().catch(function () {});
-    drawAcct(mode === 'up' ? 'up' : window.HM_CONT.state().user ? 'acct' : 'in');
+    location.href = 'cont.html' + (mode === 'up' ? '?mode=up' : '');
   }
   function drawAcct(mode) {
     var C = window.HM_CONT, body = $('acct-body'), st = C.state();
