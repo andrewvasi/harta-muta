@@ -900,6 +900,17 @@
     <div class="ad-slot" id="ad-end" hidden></div>
   </section>
 
+  <nav class="foot" aria-label="Jocuri">
+    <a href="jocuri/duel-1-la-1/">Duel 1 la 1</a>
+    <a href="jocuri/drumul/">Drumul</a>
+    <a href="jocuri/capitale/">Capitale</a>
+    <a href="jocuri/mai-mare-mai-mic/">Mai mare, mai mic</a>
+    <a href="jocuri/continente/">Continente</a>
+    <a href="jocuri/3-vieti/">3 vieți</a>
+    <a href="jocuri/steaguri/">Steaguri</a>
+    <a href="jocuri/vecinii/">Vecinii</a>
+    <a href="jocuri/gaseste-pe-harta/">Găsește pe hartă</a>
+  </nav>
   <footer class="foot">
     <a href="confidentialitate.html">Confidențialitate</a>
     <a href="despre.html">Despre</a>
@@ -3531,6 +3542,13 @@
   (function () {
     var q = /[?&]duel=([A-Za-z0-9]{4,6})/.exec(location.search);
     if (q) { try { history.replaceState(null, '', location.pathname); } catch (e) {} duelOpen(q[1].toUpperCase()); }
+    // legături directe din paginile /jocuri/…: /?joc=capitale deschide același ecran ca apăsarea cardului
+    var j = /[?&]joc=([a-z-]+)/.exec(location.search);
+    if (j && !q) {
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+      if (j[1] === 'duel') duelOpen('');
+      else if (GAMES[j[1]]) { if (j[1] === 'harta' || ZONED[j[1]]) openCont(j[1]); else startGame(j[1]); }
+    }
   })();
 })();
 </script>
