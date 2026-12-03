@@ -707,6 +707,11 @@
   .topbar .brand h1.wm { transition: font-size .2s ease; }
   .topbar.stuck .brand h1.wm { font-size: 1.9rem; }
   @media (max-width: 640px) { .topbar.stuck { flex-wrap: nowrap; } .topbar.stuck .tools > :not(.avwrap) { display: none; } }
+
+  /* Informare discretă despre livrarea e-mailurilor automate */
+  .mail-hint { display: flex; gap: 0.65rem; align-items: flex-start; margin: 0.25rem 0; padding: 0.75rem 0.9rem; border: 1.5px solid var(--rule-strong); border-radius: 12px; background: color-mix(in srgb, var(--blue) 7%, var(--paper)); color: var(--ink-soft); font-size: 0.9rem; line-height: 1.45; }
+  .mail-hint strong { color: var(--ink); }
+  .mail-hint .mail-hint-icon { flex: none; font-size: 1.05rem; line-height: 1.3; }
 </style>
 <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="colaj.css?v=1796292620">
@@ -2805,7 +2810,7 @@
       $('acct-title').textContent = 'Parolă nouă';
       var np = field('Parola nouă (minim 8 caractere)', 'password', 'new-password'), sv = el('button', 'btn', 'Salvează parola'); sv.type = 'button';
       sv.addEventListener('click', function () { busy(sv, true); C.setPassword(np.i.value).then(function () { drawAcct('acct'); }, function (e) { say(C.ro(e), 'err'); busy(sv, false); }); });
-      body.appendChild(np.l); body.appendChild(sv); body.appendChild(msg); return;
+      body.appendChild(np.l); body.appendChild(sv); body.appendChild(el('p', 'mail-hint', '✉️  Nu găsești e-mailul? Verifică și folderele Spam sau Junk. Dacă găsești mesajul Hartopia acolo, marchează-l ca „Nu este spam”.')); body.appendChild(msg); return;
     }
     if (st.user) {
       $('acct-title').textContent = 'Contul tău';
@@ -2859,6 +2864,7 @@
     }
     body.appendChild(em.l); if (mode !== 'forgot') body.appendChild(pw.l);
     body.appendChild(go);
+    body.appendChild(el('p', 'mail-hint', '✉️  Nu găsești e-mailul Hartopia? Verifică și folderele Spam, Junk sau Promoții. Dacă găsești mesajul acolo, marchează-l ca „Nu este spam” pentru a facilita primirea mesajelor viitoare.'));
     if (mode === 'in') { var fg = el('button', 'btn ghost', 'Am uitat parola'); fg.type = 'button'; fg.addEventListener('click', function () { drawAcct('forgot'); }); body.appendChild(fg); }
     if (mode === 'up') body.appendChild(el('p', 'note', 'Răspunsul elev/profesor rămâne privat și nu apare în profilul public. Folosim emailul doar pentru cont. Numele de jucător apare în clasamente și pe profilul public.'));
     body.appendChild(msg);
