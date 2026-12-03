@@ -1442,8 +1442,21 @@
   var musicOn = store.get('hm-music') === '1', musTimer = 0, musStep = 0;
   var CHORDS = [[261.63, 329.63, 392, 493.88], [220, 261.63, 329.63, 392], [174.61, 220, 261.63, 329.63], [196, 246.94, 293.66, 392]];
   var MSCALE = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+  var musBus = null;
+  function musOut() {
+    var c = actx(), out = bus(); if (!c || !out) return null;
+    if (!musBus || musBus.__c !== c) { musBus = c.createGain(); musBus.gain.value = 1; musBus.connect(out); musBus.__c = c; }
+    return musBus;
+  }
+  function musKill() {   // oprire imediată: tăiem tot ce era deja programat
+    if (!musBus) return;
+    var g = musBus, c = g.__c;
+    try { g.gain.cancelScheduledValues(c.currentTime); g.gain.setValueAtTime(g.gain.value, c.currentTime); g.gain.linearRampToValueAtTime(0.0001, c.currentTime + 0.12); } catch (e) {}
+    setTimeout(function () { try { g.disconnect(); } catch (e) {} }, 250);
+    musBus = null;
+  }
   function soft(freq, start, dur, vol, type) {
-    var c = actx(), out = bus(); if (!c || !out) return;
+    var c = actx(), out = musOut(); if (!c || !out) return;
     try {
       var o = c.createOscillator(), g = c.createGain(), t = c.currentTime + start;
       o.type = type || 'sine'; o.frequency.value = freq;
@@ -1465,12 +1478,12 @@
   }
   function musSync() {
     if (musTimer) { clearTimeout(musTimer); musTimer = 0; }
-    if (musicOn && !muted) musBar();
+    if (musicOn && !muted) musBar(); else musKill();
     var b = $('mus'); if (!b) return;
     b.setAttribute('aria-pressed', String(musicOn)); b.textContent = musicOn ? 'Muzică: pornită' : 'Muzică: oprită';
   }
   document.addEventListener('visibilitychange', function () {
-    if (document.hidden) { if (musTimer) { clearTimeout(musTimer); musTimer = 0; } } else musSync();
+    if (document.hidden) { if (musTimer) { clearTimeout(musTimer); musTimer = 0; } musKill(); } else musSync();
   });
   function renderSound() {
     var b = $('snd');
