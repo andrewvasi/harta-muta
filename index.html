@@ -3461,50 +3461,6 @@
     upd();
   })();
 
-  // linia de zbor: un traseu punctat care se desenează la derulare, cu avionul în vârf
-  (function () {
-    var home = document.getElementById('home'); if (!home) return;
-    var NS = 'http://www.w3.org/2000/svg', reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'flightline'); svg.setAttribute('aria-hidden', 'true');
-    svg.innerHTML = '<defs><mask id="fl-mask" maskUnits="userSpaceOnUse"><path id="fl-reveal" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/></mask></defs>' +
-      '<path id="fl-dots" fill="none" mask="url(#fl-mask)"/>';
-    home.insertBefore(svg, home.firstChild);
-    var dots = svg.querySelector('#fl-dots'), rev = svg.querySelector('#fl-reveal');
-    var len = 0, W = 0, H = 0, tick = false;
-    function build() {
-      W = home.clientWidth; H = home.clientHeight; if (!W || !H) return;
-      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', W); svg.setAttribute('height', H);
-      var xs = [W * 0.04, W * 0.96], d = 'M' + (W * 0.5) + ' 40', i = 0, y = 40, step = Math.max(380, H / 7);
-      while (y < H - 60) {
-        var ny = Math.min(H - 30, y + step), x = xs[i % 2];
-        d += ' C' + (W * (i % 2 ? 0.2 : 0.8)) + ' ' + (y + step * 0.1) + ' ' + x + ' ' + (y + step * 0.3) + ' ' + x + ' ' + (y + step * 0.55);
-        y += step * 0.55; i++;
-      }
-      dots.setAttribute('d', d); rev.setAttribute('d', d);
-      len = rev.getTotalLength(); rev.style.strokeDasharray = len + ' ' + len; upd();
-    }
-    var cur = 0, tgt = 0, raf = 0;
-    function draw() {
-      rev.style.strokeDashoffset = len * (1 - cur);
-    }
-    function loop() {
-      raf = 0; var diff = tgt - cur;
-      cur += diff * 0.09; if (Math.abs(diff) < 0.0003) cur = tgt;
-      draw();
-      if (cur !== tgt) raf = requestAnimationFrame(loop);
-    }
-    function upd() {
-      tick = false; if (!len) return;
-      var r = home.getBoundingClientRect(), vh = window.innerHeight;
-      tgt = Math.max(0, Math.min(1, (vh * 0.55 - r.top) / Math.max(1, r.height)));
-      if (reduce) { cur = tgt = 1; draw(); return; }
-      if (!raf) raf = requestAnimationFrame(loop);
-    }
-    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
-    if (window.ResizeObserver) new ResizeObserver(build).observe(home); else window.addEventListener('resize', build);
-    build();
-  })();
-
   $('duel-back').addEventListener('click', renderHome);
   $('duel-create').addEventListener('click', function () { duelJoin(newCode(), true); });
   $('duel-join').addEventListener('click', function () {
