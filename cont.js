@@ -111,6 +111,7 @@
     return pull().then(function (p) {
       if (!p) throw new Error('profil lipsă');
       st.profile = p;
+      try { if (p && p.is_admin) lsSet('hm-admin', '1'); else localStorage.removeItem('hm-admin'); } catch (e) {}
       var m = merge(collect(), { xp: p.xp, badges: p.badges, bests: p.bests, streak: p.streak, extras: p.extras });
       apply(m);
       if (p.username) lsSet('hm-name', p.username);
@@ -163,12 +164,12 @@
       return load().then(function (sb) { return sb.auth.signInWithPassword({ email: email, password: pw }); })
         .then(function (r) { if (r.error) throw r.error; });
     },
-    signOut: function () { return load().then(function (sb) { return sb.auth.signOut(); }).then(function () { try { localStorage.removeItem('hm-role'); } catch (e) {} st.user = null; st.profile = null; emit(); }); },
+    signOut: function () { return load().then(function (sb) { return sb.auth.signOut(); }).then(function () { try { localStorage.removeItem('hm-role'); localStorage.removeItem('hm-admin'); } catch (e) {} st.user = null; st.profile = null; emit(); }); },
     deleteAccount: function () {
       return load().then(function (sb) { return sb.rpc('delete_my_account'); })
         .then(function (r) { if (r.error) throw r.error; return load(); })
         .then(function (sb) { return sb.auth.signOut({ scope: 'local' }); })
-        .then(function () { try { localStorage.removeItem('hm-role'); } catch (e) {} st.user = null; st.profile = null; emit(); });
+        .then(function () { try { localStorage.removeItem('hm-role'); localStorage.removeItem('hm-admin'); } catch (e) {} st.user = null; st.profile = null; emit(); });
     },
     reset: function (email) {
       return load().then(function (sb) { return sb.auth.resetPasswordForEmail(email, { redirectTo: here() }); })
@@ -183,7 +184,7 @@
         .then(function (r) { if (r.error) throw r.error; if (st.profile) st.profile.public = !!v; emit(); });
     },
     fetchPublic: function (name) {
-      return fetch(URL_ + '/rest/v1/profiles?select=username,xp,badges,bests,streak,extras,created_at&username=eq.' + encodeURIComponent(name) + '&limit=1',
+      return fetch(URL_ + '/rest/v1/profiles?select=username,is_admin,xp,badges,bests,streak,extras,created_at&username=eq.' + encodeURIComponent(name) + '&limit=1',
         { headers: { apikey: KEY_, Authorization: 'Bearer ' + KEY_ } }).then(function (r) { return r.json(); }).then(function (a) { return Array.isArray(a) && a[0] ? a[0] : null; });
     }
   };

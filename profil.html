@@ -47,7 +47,7 @@
   window.HM_CONT.fetchPublic(u).then(function(p){
     box.textContent='';
     if(!p){put('p','Nu există un profil public cu acest nume.');return;}
-    t.textContent=p.username;
+    t.textContent=p.username;if(p.is_admin){var fb=document.createElement('span');fb.className='fond';fb.textContent='Fondator';fb.style.cssText='display:inline-block;margin-left:10px;padding:2px 10px;border:2px solid var(--ink);border-radius:3px;background:var(--sun);color:#2B2118;font:800 .8rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;transform:rotate(-3deg)';t.appendChild(fb);}
     var L=window.HM_CATALOG.levels,li=0;for(var i=0;i<L.length;i++)if(p.xp>=L[i][0])li=i;
     var nx=L[li+1],st=document.createElement('div');st.className='stat';
     [['Nivel',(li+1)+' · '+L[li][1]],['XP',String(p.xp)],['Serie',((p.streak&&p.streak.n)||0)+' zile']].forEach(function(x){var d=document.createElement('div');var s=document.createElement('small');s.textContent=x[0];var b=document.createElement('b');b.textContent=x[1];d.appendChild(s);d.appendChild(b);st.appendChild(d);});

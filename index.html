@@ -687,6 +687,8 @@
   .acct-body label { display:grid; gap:4px; font-weight:600; font-size:.92rem; }
   .acct-body input[type=text], .acct-body input[type=email], .acct-body input[type=password] { font:inherit; padding:11px 12px; border-radius:10px; border:2px solid var(--rule-strong); background:var(--paper); color:var(--ink); }
   .acct-body .tabs { display:flex; gap:8px; }
+  .mod-del { margin-left:10px; font:800 .7rem/1 var(--f-body); letter-spacing:0; text-transform:none; padding:4px 8px; width:auto; height:auto; vertical-align:middle; border:2px solid var(--bad); color:var(--bad); background:transparent; border-radius:3px; cursor:pointer; }
+  .avmenu small.fond { align-self:flex-start; padding:1px 8px; border:2px solid var(--ink); border-radius:3px; background:var(--sun,#E6B13A); color:#2B2118; font-weight:800; letter-spacing:.08em; text-transform:uppercase; font-size:.7rem; transform:rotate(-2deg); }
   .acct-body .tabs button { flex:1; }
   .acct-body .tabs button[aria-pressed=true] { background:var(--btn); color:var(--btn-ink); border-color:var(--btn-d); }
   .acct-body .note { font-size:.88rem; opacity:.8; margin:0; }
@@ -2527,8 +2529,9 @@
     return h;
   }
   function apiBase() { return CONFIG.url.replace(/\/$/, ''); }
+  function isAdmin() { var c = window.HM_CONT; return !!(c && c.state().profile && c.state().profile.is_admin); }
   function fetchBoard(board) {
-    var q = '/rest/v1/scoruri?joc=eq.' + encodeURIComponent(board) + '&select=nume,scor&order=scor.desc,creat_la.asc&limit=10';
+    var q = '/rest/v1/scoruri?joc=eq.' + encodeURIComponent(board) + '&select=id,nume,scor&order=scor.desc,creat_la.asc&limit=10';
     return fetch(apiBase() + q, { headers: apiHeaders() }).then(function (r) {
       if (!r.ok) throw new Error('http ' + r.status);
       return r.json();
@@ -2544,6 +2547,16 @@
       var sc2 = document.createElement('span'); sc2.className = 'sc'; sc2.textContent = row.scor + (suffix === undefined ? '/10' : suffix);
       if (me && !marked && row.nume === me.nume && row.scor === me.scor) { li.className = 'me'; marked = true; }
       li.appendChild(rk); li.appendChild(nm); li.appendChild(sc2);
+      if (isAdmin() && row.id) {
+        var dx = document.createElement('button'); dx.type = 'button'; dx.className = 'mod-del'; dx.textContent = 'Șterge'; dx.title = 'Moderare: șterge acest scor';
+        dx.addEventListener('click', function () {
+          if (!confirm('Ștergi scorul lui ' + row.nume + ' (' + row.scor + ')?')) return;
+          dx.disabled = true;
+          window.HM_CONT.load().then(function (sb) { return sb.from('scoruri').delete().eq('id', row.id); })
+            .then(function (r) { if (r.error) throw r.error; li.remove(); }, function () { dx.disabled = false; alert('Nu am putut șterge. Rulează supabase-v7.sql în Supabase.'); });
+        });
+        nm.appendChild(dx);
+      }
       list.appendChild(li);
     });
     list.hidden = rows.length === 0;
@@ -2714,7 +2727,7 @@
     var C = window.HM_CONT, av = $('av'), m = $('avmenu');
     if (!av) return;
     var st = C ? C.state() : {};
-    var ap = $('atlas-paths'); if (ap) ap.hidden = !!(st.user && store.get('hm-role') === 'elev');
+    var ap = $('atlas-paths'); if (ap) ap.hidden = !!(st.user && store.get('hm-role') === 'elev' && !isAdmin());
     var nm = st.user ? ((st.profile && st.profile.username) || store.get('hm-name') || 'Explorator') : '';
     av.textContent = '';
     if (st.user) { av.classList.add('on'); av.textContent = nm.charAt(0).toUpperCase(); av.title = nm; }
@@ -2726,7 +2739,8 @@
       m.appendChild(el('strong', '', nm));
       m.appendChild(el('small', '', 'Nivel ' + (li + 1) + ' · ' + LEVELS[li][1] + ' · ' + xp + ' XP'));
       m.appendChild(el('small', '', st.syncing ? 'Se sincronizează…' : st.error ? 'Salvarea a eșuat, reîncercăm' : 'Progres salvat în cont'));
-      if (store.get('hm-role') === 'profesor') btn('Meniu profesor', '', function () { location.href = 'educatie.html'; });
+      if (isAdmin()) m.appendChild(el('small', 'fond', 'Fondator'));
+      if (store.get('hm-role') === 'profesor' || isAdmin()) btn('Meniu profesor', '', function () { location.href = 'educatie.html'; });
       btn('Contul și jurnalul meu', '', function () { openAcct('acct'); });
       if (st.profile && st.profile.username) btn('Profilul meu', 'ghost', function () { location.href = 'profil.html?u=' + encodeURIComponent(st.profile.username); });
       btn('Ieși', 'ghost', function () { C.signOut().then(accUI); });
@@ -2775,7 +2789,7 @@
     if (st.user) {
       $('acct-title').textContent = 'Contul tău';
       var prof = st.profile || {};
-      body.appendChild(el('p', '', 'Intrat ca ' + (prof.username || '…') + ' (' + st.user.email + ')' + (store.get('hm-role') ? ' · ' + (store.get('hm-role') === 'profesor' ? 'Profesor' : 'Elev') : '')));
+      body.appendChild(el('p', '', 'Intrat ca ' + (prof.username || '…') + ' (' + st.user.email + ')' + (isAdmin() ? ' · Fondator' : store.get('hm-role') ? ' · ' + (store.get('hm-role') === 'profesor' ? 'Profesor' : 'Elev') : '')));
       body.appendChild(el('p', 'note', st.syncing ? 'Se sincronizează…' : st.error ? 'Ultima salvare a eșuat. Progresul rămâne pe acest dispozitiv și se va retrimite.' : 'Insignele, XP-ul, recordurile și seriile sunt salvate în cont.'));
       var lab = el('label', 'chk'), cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = prof.public !== false;
       lab.appendChild(cb); lab.appendChild(document.createTextNode('Profil public (oricine cu linkul îl poate vedea)'));
