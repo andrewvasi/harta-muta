@@ -52,7 +52,7 @@
       return client().then(function (sb) {
         return sb.auth.updateUser({ password: newPassword }).then(function (r) {
           if (r.error) throw r.error;
-          return record(sb, 'passwordChanged', {});
+          return record(sb, 'passwordChanged', {}).catch(function () {});
         });
       });
     },
@@ -64,7 +64,7 @@
       return client().then(function (sb) {
         return sb.auth.updateUser({ email: email }).then(function (r) {
           if (r.error) throw r.error;
-          return record(sb, 'emailChange', {});
+          return record(sb, 'emailChange', {}).catch(function () {});
         });
       });
     },
@@ -73,7 +73,7 @@
         return Promise.reject(new Error('Setări invalide.'));
       }
       return client().then(function (sb) {
-        return sb.from('profiles').update({ settings: settings }).select('settings').single();
+        var user = w.HM_CONT.state().user;\n        if (!user) throw new Error('Trebuie să fii autentificat.');\n        return sb.from('account_settings').upsert({ user_id: user.id, settings: settings }, { onConflict: 'user_id' }).select('settings').single();
       }).then(function (r) {
         if (r.error) throw r.error;
         return r.data.settings;
