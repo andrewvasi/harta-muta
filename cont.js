@@ -164,6 +164,12 @@
         .then(function (r) { if (r.error) throw r.error; });
     },
     signOut: function () { return load().then(function (sb) { return sb.auth.signOut(); }).then(function () { try { localStorage.removeItem('hm-role'); } catch (e) {} st.user = null; st.profile = null; emit(); }); },
+    deleteAccount: function () {
+      return load().then(function (sb) { return sb.rpc('delete_my_account'); })
+        .then(function (r) { if (r.error) throw r.error; return load(); })
+        .then(function (sb) { return sb.auth.signOut({ scope: 'local' }); })
+        .then(function () { try { localStorage.removeItem('hm-role'); } catch (e) {} st.user = null; st.profile = null; emit(); });
+    },
     reset: function (email) {
       return load().then(function (sb) { return sb.auth.resetPasswordForEmail(email, { redirectTo: here() }); })
         .then(function (r) { if (r.error) throw r.error; });

@@ -717,6 +717,7 @@
     <div class="tools">
       <div class="avwrap"><button class="av" id="av" type="button" aria-label="Contul meu" aria-haspopup="true" aria-expanded="false"></button><div class="avmenu" id="avmenu" hidden></div></div>
       <button class="chip" id="tmr" type="button" aria-pressed="false" title="Cronometru de 10 secunde pe întrebare, cu puncte de viteză">Cronometru: oprit</button>
+      <button class="chip" id="mus" type="button" aria-pressed="false">Muzică: oprită</button>
       <button class="chip" id="snd" type="button" aria-pressed="true">Sunet: pornit</button>
     </div>
   </div>
@@ -1437,6 +1438,40 @@
       tone(140, 0, 0.14, 'sine', 0.22, 55); noise(0, 0.06, 0.07, 1200); // ștampilă pe hârtie
     }
   }
+  // ---------- muzică ambientală generată (fără fișiere) ----------
+  var musicOn = store.get('hm-music') === '1', musTimer = 0, musStep = 0;
+  var CHORDS = [[261.63, 329.63, 392, 493.88], [220, 261.63, 329.63, 392], [174.61, 220, 261.63, 329.63], [196, 246.94, 293.66, 392]];
+  var MSCALE = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+  function soft(freq, start, dur, vol, type) {
+    var c = actx(), out = bus(); if (!c || !out) return;
+    try {
+      var o = c.createOscillator(), g = c.createGain(), t = c.currentTime + start;
+      o.type = type || 'sine'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + dur * 0.35);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.05);
+    } catch (e) {}
+  }
+  function musBar() {
+    musTimer = 0; if (!musicOn || muted) return;
+    var ch = CHORDS[musStep % CHORDS.length];
+    ch.forEach(function (f, i) { soft(f / 2, i * 0.08, 5.2, 0.022, 'sine'); });
+    soft(ch[0] / 4, 0, 5.2, 0.03, 'sine');
+    var n = 2 + Math.floor(Math.random() * 3);
+    for (var k = 0; k < n; k++) soft(MSCALE[Math.floor(Math.random() * MSCALE.length)], 0.6 + k * 1.1 + Math.random() * 0.4, 1.8, 0.018, 'triangle');
+    musStep++;
+    musTimer = setTimeout(musBar, 4800);
+  }
+  function musSync() {
+    if (musTimer) { clearTimeout(musTimer); musTimer = 0; }
+    if (musicOn && !muted) musBar();
+    var b = $('mus'); if (!b) return;
+    b.setAttribute('aria-pressed', String(musicOn)); b.textContent = musicOn ? 'Muzică: pornită' : 'Muzică: oprită';
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { if (musTimer) { clearTimeout(musTimer); musTimer = 0; } } else musSync();
+  });
   function renderSound() {
     var b = $('snd');
     b.setAttribute('aria-pressed', String(!muted));
@@ -2736,7 +2771,22 @@
       if (prof.username) { var a = el('a', 'btn ghost', 'Vezi profilul public'); a.href = 'profil.html?u=' + encodeURIComponent(prof.username); a.style.textAlign = 'center'; body.appendChild(a); }
       var so = el('button', 'btn ghost', 'Ieși din cont'); so.type = 'button';
       so.addEventListener('click', function () { C.signOut().then(function () { drawAcct('in'); accUI(); }); });
-      body.appendChild(so); body.appendChild(msg); return;
+      body.appendChild(so);
+      var del = el('button', 'btn ghost', 'Șterge contul'); del.type = 'button'; del.style.color = 'var(--bad)';
+      del.addEventListener('click', function () {
+        del.hidden = true;
+        var box = el('div', 'acct-body'); box.style.padding = '0';
+        box.appendChild(el('p', 'note', 'Contul, profilul public, insignele, XP-ul și recordurile salvate în cont se șterg definitiv. Progresul rămâne doar pe acest dispozitiv. Scrie ȘTERGE ca să confirmi.'));
+        var inp = document.createElement('input'); inp.type = 'text'; inp.autocomplete = 'off'; inp.setAttribute('aria-label', 'Scrie ȘTERGE');
+        var go = el('button', 'btn', 'Șterge definitiv'); go.type = 'button'; go.disabled = true;
+        inp.addEventListener('input', function () { go.disabled = inp.value.trim().toUpperCase().replace('Ș', 'S') !== 'STERGE'; });
+        go.addEventListener('click', function () {
+          busy(go, true);
+          C.deleteAccount().then(function () { drawAcct('in'); accUI(); say('Contul a fost șters.', 'ok'); }, function (e) { say(C.ro(e) || 'Nu am putut șterge contul. Încearcă din nou.', 'err'); busy(go, false); });
+        });
+        box.appendChild(inp); box.appendChild(go); body.insertBefore(box, msg);
+      });
+      body.appendChild(del); body.appendChild(msg); return;
     }
     $('acct-title').textContent = mode === 'up' ? 'Cont nou' : mode === 'forgot' ? 'Ai uitat parola?' : 'Intră în cont';
     var tabs = el('div', 'tabs');
@@ -3384,8 +3434,11 @@
   $('send-score').addEventListener('click', sendScore);
   $('player-name').addEventListener('keydown', function (e) { if (e.key === 'Enter') sendScore(); });
   $('snd').addEventListener('click', function () {
-    muted = !muted; store.set('hm-muted', muted ? '1' : '0'); renderSound();
+    muted = !muted; store.set('hm-muted', muted ? '1' : '0'); renderSound(); musSync();
     if (!muted) sfx('ok');
+  });
+  $('mus').addEventListener('click', function () {
+    musicOn = !musicOn; store.set('hm-music', musicOn ? '1' : '0'); musSync();
   });
   document.addEventListener('keydown', function (e) {
     if ($('play').hidden || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -3481,7 +3534,7 @@
     var o = document.createElement('option'); o.value = g.k; o.textContent = g.label; $('duel-game').appendChild(o);
   });
   setupMapInput();
-  renderSound();
+  renderSound(); musSync();
   renderHome();
   (function () {
     var q = /[?&]duel=([A-Za-z0-9]{4,6})/.exec(location.search);
