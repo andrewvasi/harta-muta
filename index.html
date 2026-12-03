@@ -2876,8 +2876,11 @@
           if (!free) throw new Error('Numele e deja folosit sau nepermis. Alege altul.');
           return C.signUp(e, pw.i.value, u, role);
         }).then(function (r) {
-          if (r.needsConfirm) say('Cont creat! Ți-am trimis un email de confirmare: apasă linkul, apoi intră în cont.', 'ok');
-          else { accUI(); drawAcct('acct'); }
+          if (r.alreadyExists) {
+            say('Există deja un cont asociat acestei adrese. Încearcă să intri cu parola folosită la prima înregistrare sau folosește „Am uitat parola” dacă nu o mai știi.', 'err');
+          } else if (r.needsConfirm) {
+            say('Contul a fost înregistrat. Verifică emailul și apasă linkul de confirmare, apoi intră cu parola aleasă la înregistrare.', 'ok');
+          } else { accUI(); drawAcct('acct'); }
         });
       }
       pr.catch(function (er) { var m = String(er && er.message || ''); say(/Numele/.test(m) ? m : C.ro(er), 'err'); }).then(function () { busy(go, false); });
