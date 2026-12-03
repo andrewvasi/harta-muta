@@ -5,9 +5,7 @@
 begin;
 
 alter table public.profiles
-  add column if not exists account_type text not null default 'elev',
-  add column if not exists settings jsonb not null default '{}'::jsonb,
-  add column if not exists last_seen_at timestamptz;
+  add column if not exists account_type text not null default 'elev';
 
 -- "profesor" is a user-selected product role, NOT an administrative privilege.
 update public.profiles p
@@ -25,11 +23,6 @@ alter table public.profiles
   add constraint profiles_account_type_check
   check (account_type in ('elev', 'profesor'));
 
-alter table public.profiles
-  drop constraint if exists profiles_settings_object_check;
-alter table public.profiles
-  add constraint profiles_settings_object_check
-  check (jsonb_typeof(settings) = 'object' and pg_column_size(settings) <= 10000);
 
 -- Activity log is informational only. It must never be used to authorize access.
 create table if not exists public.account_activity (
@@ -44,6 +37,21 @@ create table if not exists public.account_activity (
 create index if not exists account_activity_user_created_idx
   on public.account_activity(user_id, created_at desc);
 
+-- Private settings are deliberately kept outside public profiles, because public
+-- profile rows are readable by other visitors under the existing RLS policy.
+create table if not exists public.account_settings (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  settings jsonb not null default '{}'::jsonb
+    check (jsonb_typeof(settings) = 'object' and pg_column_size(settings) <= 10000),
+  updated_at timestamptz not null default now()
+);
+alter table public.account_settings enable row level security;
+drop policy if exists account_settings_owner_all on public.account_settings;
+create policy account_settings_owner_all on public.account_settings
+  for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+revoke all on public.account_settings from anon, authenticated;
+grant select, insert, update on public.account_settings to authenticated;
+
 alter table public.account_activity enable row level security;
 drop policy if exists "account_activity_read_own" on public.account_activity;
 create policy "account_activity_read_own" on public.account_activity
@@ -55,8 +63,8 @@ revoke all on public.account_activity from anon, authenticated;
 grant select, insert on public.account_activity to authenticated;
 grant usage, select on sequence public.account_activity_id_seq to authenticated;
 
--- Profile settings can be edited only by the owner. Never grant is_admin updates.
-grant update (account_type, settings, last_seen_at) on public.profiles to authenticated;
+-- Account type is a non-privileged product preference. Never grant is_admin updates.
+grant update (account_type) on public.profiles to authenticated;
 
 -- A safe RPC for account activity; callers cannot select another user ID.
 create or replace function public.log_account_activity(p_event text, p_details jsonb default '{}'::jsonb)
