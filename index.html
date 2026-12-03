@@ -2748,7 +2748,7 @@
     var C = window.HM_CONT, av = $('av'), m = $('avmenu');
     if (!av) return;
     var st = C ? C.state() : {};
-    var ap = $('atlas-paths'); if (ap) ap.hidden = !!(st.user && store.get('hm-role') === 'elev' && !isAdmin());
+    var ap = $('atlas-paths'); if (ap) ap.hidden = !!(st.user && st.profile && st.profile.account_type === 'elev' && !isAdmin());
     var nm = st.user ? ((st.profile && st.profile.username) || store.get('hm-name') || 'Explorator') : '';
     av.textContent = '';
     if (st.user) { av.classList.add('on'); av.textContent = nm.charAt(0).toUpperCase(); av.title = nm; }
@@ -2761,7 +2761,7 @@
       m.appendChild(el('small', '', 'Nivel ' + (li + 1) + ' · ' + LEVELS[li][1] + ' · ' + xp + ' XP'));
       m.appendChild(el('small', '', st.syncing ? 'Se sincronizează…' : st.error ? 'Salvarea a eșuat, reîncercăm' : 'Progres salvat în cont'));
       if (isAdmin()) m.appendChild(el('small', 'fond', 'Fondator'));
-      if (store.get('hm-role') === 'profesor' || isAdmin()) btn('Meniu profesor', '', function () { location.href = 'educatie.html'; });
+      if (st.profile && st.profile.account_type === 'profesor' || isAdmin()) btn('Meniu profesor', '', function () { location.href = 'educatie.html'; });
       btn('Contul și jurnalul meu', '', function () { openAcct('acct'); });
       if (st.profile && st.profile.username) btn('Profilul meu', 'ghost', function () { location.href = 'profil.html?u=' + encodeURIComponent(st.profile.username); });
       btn('Ieși', 'ghost', function () { C.signOut().then(accUI); });
@@ -2805,7 +2805,7 @@
     if (st.user) {
       $('acct-title').textContent = 'Contul tău';
       var prof = st.profile || {};
-      body.appendChild(el('p', '', 'Intrat ca ' + (prof.username || '…') + ' (' + st.user.email + ')' + (isAdmin() ? ' · Fondator' : store.get('hm-role') ? ' · ' + (store.get('hm-role') === 'profesor' ? 'Profesor' : 'Elev') : '')));
+      body.appendChild(el('p', '', 'Intrat ca ' + (prof.username || '…') + ' (' + st.user.email + ')' + (isAdmin() ? ' · Fondator' : prof.account_type ? ' · ' + (prof.account_type === 'profesor' ? 'Profesor' : 'Elev') : '')));
       body.appendChild(el('p', 'note', st.syncing ? 'Se sincronizează…' : st.error ? 'Ultima salvare a eșuat. Progresul rămâne pe acest dispozitiv și se va retrimite.' : 'Insignele, XP-ul, recordurile și seriile sunt salvate în cont.'));
       var lab = el('label', 'chk'), cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = prof.public !== false;
       lab.appendChild(cb); lab.appendChild(document.createTextNode('Profil public (oricine cu linkul îl poate vedea)'));
