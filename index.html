@@ -2102,7 +2102,13 @@
     if (bb.height * 1.6 > h) { h = bb.height * 1.6; w = Math.min(b[2], h * b[2] / b[3]); h = w * b[3] / b[2]; }
     return clampView([bb.x + bb.width / 2 - w / 2, bb.y + bb.height / 2 - h / 2, w, h]);
   }
+  function sameAsPrompt(text) {   // nu repetăm pe hartă un nume deja scris în întrebare
+    var p = $('prompt'); if (!p) return false;
+    var a = String(p.textContent).trim().toLowerCase(), b = String(text).trim().toLowerCase();
+    return !!b && (a === b || a.indexOf(b) !== -1);
+  }
   function addLabel(key, text) {
+    if (sameAsPrompt(text)) return;
     var bb = mainBBox(key);
     var t = document.createElementNS(NS, 'text');
     t.setAttribute('class', 'mlab'); t.setAttribute('text-anchor', 'middle');
@@ -2116,10 +2122,12 @@
     var m = r.map;
     if (m.mode === 'pin') {
       $('mapbox').classList.add('done');
-      var tx = document.createElementNS(NS, 'text');
-      tx.setAttribute('class', 'mlab'); tx.setAttribute('text-anchor', 'middle'); tx.setAttribute('dy', '-1.5em');
-      tx.setAttribute('x', M.pin.__x); tx.setAttribute('y', M.pin.__y);
-      tx.textContent = m.name; M.lg.appendChild(tx); setView(M.vb);
+      if (!sameAsPrompt(m.name)) {
+        var tx = document.createElementNS(NS, 'text');
+        tx.setAttribute('class', 'mlab'); tx.setAttribute('text-anchor', 'middle'); tx.setAttribute('dy', '-1.5em');
+        tx.setAttribute('x', M.pin.__x); tx.setAttribute('y', M.pin.__y);
+        tx.textContent = m.name; M.lg.appendChild(tx); setView(M.vb);
+      }
       M.pin.setAttribute('class', ok ? 'pin ok' : 'pin');
       var w = 360, h = w * M.base[3] / M.base[2];
       flyTo([M.pin.__x - w / 2, M.pin.__y - h / 2, w, h]);
