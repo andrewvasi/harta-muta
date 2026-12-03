@@ -35,7 +35,7 @@ button,.button{border:1px solid #31566a;background:#17394d;color:var(--ink);bord
 <p id="auth-message" class="message" role="status" aria-live="polite"></p>
 <p class="foot">Nu trimitem și nu afișăm niciodată parola. Confirmarea emailului și recuperarea sunt gestionate de Supabase Auth.</p>
 </div>
-<div id="account" class="hidden">
+<div id="recovery" class="hidden">\n<h1>Setează o parolă nouă</h1><p class="muted">Alege o parolă nouă pentru contul Hartopia.</p><label for="recovery-password">Parolă nouă (minimum 10 caractere)</label><input id="recovery-password" type="password" minlength="10" autocomplete="new-password"><div class="row"><button id="save-recovery" class="primary">Salvează parola</button></div><p id="recovery-message" class="message" role="status"></p>\n</div>\n<div id="account" class="hidden">
 <h1>Setările contului</h1><p id="identity" class="muted"></p>
 <div class="card"><strong id="account-name">Jucător</strong><p id="account-meta" class="muted small"></p><p id="sync-state" class="small"></p></div>
 <h2>Securitate</h2>
@@ -60,11 +60,11 @@ button,.button{border:1px solid #31566a;background:#17394d;color:var(--ink);bord
 var $=function(id){return document.getElementById(id)}, mode='in';
 var C=window.HM_CONT, V=window.HM_ACCOUNT_V2;
 function message(id,text,kind){var e=$(id);e.textContent=text||'';e.className='message'+(kind?' '+kind:'');}
-function show(which){$('loading').classList.toggle('hidden',which!=='loading');$('auth').classList.toggle('hidden',which!=='auth');$('account').classList.toggle('hidden',which!=='account');}
+function show(which){$('loading').classList.toggle('hidden',which!=='loading');$('auth').classList.toggle('hidden',which!=='auth');$('account').classList.toggle('hidden',which!=='account');$('recovery').classList.toggle('hidden',which!=='recovery');}
 function drawAuth(next){mode=next||'in';show('auth');$('heading').textContent=mode==='up'?'Creează un cont':'Intră în Hartopia';$('tab-in').classList.toggle('primary',mode==='in');$('tab-up').classList.toggle('primary',mode==='up');$('username-wrap').classList.toggle('hidden',mode!=='up');$('password-wrap').classList.toggle('hidden',mode==='forgot');$('forgot').classList.toggle('hidden',mode!=='in');$('submit').textContent=mode==='up'?'Creează cont':mode==='forgot'?'Trimite linkul':'Intră în cont';message('auth-message','');}
 function date(s){try{return new Date(s).toLocaleString('ro-RO')}catch(e){return s}}
 function activity(){V.activity(25).then(function(rows){var box=$('activity');box.textContent='';if(!rows.length){box.textContent='Nu există activitate înregistrată încă.';return;}var labels={signed_in:'Autentificare',signed_out:'Deconectare',password_changed:'Parolă schimbată',email_change_requested:'Schimbare email solicitată',profile_updated:'Profil actualizat'};rows.forEach(function(r){var d=document.createElement('div');d.className='activity';var a=document.createElement('span');a.textContent=labels[r.event_type]||'Activitate';var b=document.createElement('span');b.className='tag';b.textContent=date(r.created_at);d.append(a,b);box.appendChild(d);});}).catch(function(){$('activity').textContent='Jurnalul nu este disponibil. Verifică dacă migrarea SQL v8 a fost aplicată.';});}
-function drawAccount(){var s=C.state(),u=s.user,p=s.profile||{};if(!u){drawAuth('in');return;}show('account');$('identity').textContent=u.email||'Email indisponibil';$('account-name').textContent=p.username||u.user_metadata&&u.user_metadata.username||'Jucător';$('account-meta').textContent=(p.account_type==='profesor'?'Profesor':'Elev')+(p.is_admin?' · Administrator Hartopia':'');$('sync-state').textContent=s.syncing?'Progresul se sincronizează…':s.error?'Sincronizarea are o problemă: '+s.error:'Progresul și contul sunt conectate.';activity();}
+function drawAccount(){var s=C.state(),u=s.user,p=s.profile||{};if(s.recovery){show('recovery');return;}if(!u){drawAuth('in');return;}show('account');$('identity').textContent=u.email||'Email indisponibil';$('account-name').textContent=p.username||u.user_metadata&&u.user_metadata.username||'Jucător';$('account-meta').textContent=(p.account_type==='profesor'?'Profesor':'Elev')+(p.is_admin?' · Administrator Hartopia':'');$('sync-state').textContent=s.syncing?'Progresul se sincronizează…':s.error?'Sincronizarea are o problemă: '+s.error:'Progresul și contul sunt conectate.';activity();}
 function err(e){return C.ro(e)||e.message||'A apărut o eroare.'}
 $('tab-in').onclick=function(){drawAuth('in')};$('tab-up').onclick=function(){drawAuth('up')};$('forgot').onclick=function(){drawAuth('forgot')};
 $('auth-form').addEventListener('submit',function(e){e.preventDefault();var btn=$('submit'),email=$('email').value.trim().toLowerCase(),pw=$('password').value;btn.disabled=true;message('auth-message','Se procesează…');
@@ -78,7 +78,7 @@ $('global-signout').onclick=function(){if(!confirm('Deconectezi toate sesiunile 
 $('signout').onclick=function(){C.signOut().then(function(){location.href='./';});};
 $('refresh').onclick=activity;
 C.onChange(function(){if(C.state().user)drawAccount();else if(!$('auth').classList.contains('hidden'))return;else drawAuth('in');});
-C.load().then(function(){var s=C.state();if(s.user){C.sync().then(drawAccount);}else drawAuth(location.hash.indexOf('type=recovery')>=0?'in':'in');}).catch(function(){drawAuth('in');message('auth-message','Nu am putut inițializa autentificarea. Reîncarcă pagina.','err');});
+$('save-recovery').onclick=function(){var b=this;b.disabled=true;C.setPassword($('recovery-password').value).then(function(){message('recovery-message','Parola a fost schimbată. Te poți întoarce la Hartopia.','ok');setTimeout(function(){location.href='./';},1200);},function(e){message('recovery-message',err(e),'err');}).then(function(){b.disabled=false;});};\nC.load().then(function(){var s=C.state();if(s.recovery){show('recovery');}else if(s.user){C.sync().then(drawAccount);}else drawAuth(location.search.indexOf('mode=up')>=0?'up':'in');}).catch(function(){drawAuth('in');message('auth-message','Nu am putut inițializa autentificarea. Reîncarcă pagina.','err');});
 })();
 </script>
 </body></html>
