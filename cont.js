@@ -158,7 +158,12 @@
     usernameFree: function (u) { return load().then(function (sb) { return sb.rpc('username_free', { u: u }); }).then(function (r) { if (r.error) throw r.error; return !!r.data; }); },
     signUp: function (email, pw, username, role) {
       return load().then(function (sb) { return sb.auth.signUp({ email: email, password: pw, options: { data: { username: username, role: role === 'profesor' ? 'profesor' : 'elev' }, emailRedirectTo: here() } }); })
-        .then(function (r) { if (r.error) throw r.error; return { needsConfirm: !r.data.session }; });
+        .then(function (r) {
+          if (r.error) throw r.error;
+          var user = r.data && r.data.user;
+          var alreadyExists = !!(user && Array.isArray(user.identities) && user.identities.length === 0);
+          return { needsConfirm: !r.data.session, alreadyExists: alreadyExists };
+        });
     },
     signIn: function (email, pw) {
       return load().then(function (sb) { return sb.auth.signInWithPassword({ email: email, password: pw }); })
