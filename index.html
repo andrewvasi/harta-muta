@@ -939,7 +939,7 @@
   var UMAMI_ID = '30ee3f56-7ea2-4f81-aedb-c54de5eb17a9';
   // Reclame (Google AdSense). Lasă gol până ai cont aprobat și mesajul de consimțământ activat
   // (AdSense -> Privacy & messaging). Completează client (ca-pub-...) și id-ul fiecărei unități de reclamă.
-  var ADSENSE = { client: '', slots: { home: '', end: '' } };
+  var ADSENSE = { client: 'ca-pub-3270533371549072', slots: { home: '', end: '' } };   // completează id-urile unităților de reclamă din AdSense (slots) ca să apară
   var ROUNDS = 10;
 
   var CONT = { E: 'Europa', A: 'Asia', F: 'Africa', N: 'America de Nord și Centrală', S: 'America de Sud', O: 'Australia și Oceania' };
@@ -1345,6 +1345,7 @@
   function loadAds() {
     if (adsReady || !ADSENSE.client) return;
     adsReady = true;
+    if (document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) return;   // scriptul e deja în <head>
     var sc2 = document.createElement('script');
     sc2.async = true; sc2.crossOrigin = 'anonymous';
     sc2.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(ADSENSE.client);

@@ -16,6 +16,21 @@
   function lsSet(k, v) { try { st.applying = true; localStorage.setItem(k, v); } catch (e) {} finally { st.applying = false; } }
   function json(k, def) { try { var v = JSON.parse(lsGet(k)); return v === null || v === undefined ? def : v; } catch (e) { return def; } }
   function num(k) { var v = parseInt(lsGet(k), 10); return isNaN(v) || v < 0 ? 0 : v; }
+  // Progresul local aparține unui singur cont (hm-owner). Pe un calculator folosit de mai mulți elevi,
+  // progresul unui cont nu trebuie să ajungă în contul altuia.
+  var WIPE_EXTRA = ['hm-owner', 'hm-role', 'hm-admin', 'hm-name'];
+  function wipeLocal(keepProgress) {
+    try {
+      var del = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!keepProgress && SYNC.test(k)) del.push(k);
+      }
+      WIPE_EXTRA.forEach(function (k) { if (!keepProgress || k === 'hm-owner' || k === 'hm-role' || k === 'hm-admin') del.push(k); });
+      st.applying = true;
+      del.forEach(function (k) { localStorage.removeItem(k); });
+    } catch (e) {} finally { st.applying = false; }
+  }
   function emit() { st.subs.forEach(function (f) { try { f(api.state()); } catch (e) {} }); }
 
   // ---- snapshot local, unire, aplicare ----
@@ -69,6 +84,7 @@
     try { var rl = st.user && st.user.user_metadata && st.user.user_metadata.role; if (rl) lsSet('hm-role', rl); } catch (e) {}
     if (ev === 'PASSWORD_RECOVERY') st.recovery = true;
     if (!session) { st.profile = null; }
+    if (ev === 'SIGNED_OUT') { wipeLocal(st.keepLocal); st.keepLocal = false; }
     emit();
     if (session && (ev === 'INITIAL_SESSION' || ev === 'SIGNED_IN')) setTimeout(sync, 0);
   }
@@ -112,9 +128,12 @@
       if (!p) throw new Error('profil lipsă');
       st.profile = p;
       try { if (p && p.is_admin) lsSet('hm-admin', '1'); else localStorage.removeItem('hm-admin'); } catch (e) {}
+      var owner = lsGet('hm-owner');
+      if (owner && owner !== st.user.id) wipeLocal(false);   // progres rămas de la alt cont: nu se amestecă
       var m = merge(collect(), { xp: p.xp, badges: p.badges, bests: p.bests, streak: p.streak, extras: p.extras });
       apply(m);
       if (p.username) lsSet('hm-name', p.username);
+      lsSet('hm-owner', st.user.id);
       return push(m);
     }).catch(function (e) { st.error = (e && e.message) || 'eroare'; }).then(function () { st.syncing = false; emit(); });
   }
@@ -169,12 +188,18 @@
       return load().then(function (sb) { return sb.auth.signInWithPassword({ email: email, password: pw }); })
         .then(function (r) { if (r.error) throw r.error; });
     },
-    signOut: function () { return load().then(function (sb) { return sb.auth.signOut(); }).then(function () { try { localStorage.removeItem('hm-role'); localStorage.removeItem('hm-admin'); } catch (e) {} st.user = null; st.profile = null; emit(); }); },
+    signOut: function () {
+      // întâi salvăm în cloud ultimul progres, apoi ieșim (handler-ul curăță progresul local)
+      return load().then(function (sb) {
+        var flush = (st.user && !st.syncing) ? push(collect()).catch(function () {}) : Promise.resolve();
+        return flush.then(function () { return sb.auth.signOut(); });
+      }).then(function () { st.user = null; st.profile = null; emit(); });
+    },
     deleteAccount: function () {
       return load().then(function (sb) { return sb.rpc('delete_my_account'); })
         .then(function (r) { if (r.error) throw r.error; return load(); })
-        .then(function (sb) { return sb.auth.signOut({ scope: 'local' }); })
-        .then(function () { try { localStorage.removeItem('hm-role'); localStorage.removeItem('hm-admin'); } catch (e) {} st.user = null; st.profile = null; emit(); });
+        .then(function (sb) { st.keepLocal = true; return sb.auth.signOut({ scope: 'local' }); })
+        .then(function () { st.user = null; st.profile = null; emit(); });
     },
     reset: function (email) {
       return load().then(function (sb) { return sb.auth.resetPasswordForEmail(email, { redirectTo: here() }); })
