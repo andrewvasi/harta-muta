@@ -2,87 +2,205 @@
 <html lang="ro">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b2333">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EADFC6">
 <meta name="robots" content="noindex">
 <title>Contul meu · Hartopia</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="pagini.css">
+<link rel="stylesheet" href="colaj.css?v=1796292620">
 <style>
-:root{color-scheme:dark;--bg:#081a27;--panel:#102b3c;--line:#24485b;--ink:#edf7fa;--muted:#9bb5c2;--accent:#f05a9b;--ok:#70d6a5;--bad:#ff8b8b}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#173b50 0,transparent 42%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding:24px}
-main{width:min(760px,100%);margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.top a{color:var(--muted);text-decoration:none}.brand{font-weight:850;letter-spacing:.04em;color:var(--ink)!important;font-size:1.2rem}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,5vw,36px);box-shadow:0 20px 70px #0004}
-h1{font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.1;margin:0 0 8px}h2{font-size:1.15rem;margin:26px 0 10px}.muted{color:var(--muted)}.tabs{display:flex;gap:8px;margin:22px 0}.tabs button{flex:1}
-label{display:block;font-weight:650;margin:14px 0 6px}input{width:100%;background:#081d2a;color:var(--ink);border:1px solid #31566a;border-radius:10px;padding:13px;font:inherit}input:focus{outline:2px solid var(--accent);outline-offset:2px}
-button,.button{border:1px solid #31566a;background:#17394d;color:var(--ink);border-radius:10px;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:8px}button.primary{background:var(--accent);border-color:var(--accent);color:#24101b}button:disabled{opacity:.55;cursor:wait}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.row>*{flex:1}.message{margin-top:16px;min-height:24px;color:var(--muted)}.message.ok{color:var(--ok)}.message.err{color:var(--bad)}.hidden{display:none!important}
-.card{border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px}.activity{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.activity:last-child{border:0}.tag{color:var(--muted);font-size:.85rem}.danger{border-color:#874b58;color:#ffb4bc;background:#3a202a}.small{font-size:.88rem}.foot{margin:18px 4px;color:var(--muted);font-size:.85rem}
+.hidden{display:none!important}
+.doc h1{margin:0 0 4px}
+.tabs{display:flex;gap:8px;margin:6px 0 4px}.tabs .btn{flex:1;text-align:center}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input[type=text],input[type=email],input[type=password]{width:100%;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:12px;font:inherit}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{cursor:pointer;font:inherit;font-weight:800}
+.btn.danger,.btn.danger:hover{background:var(--paper);border-color:var(--accent);color:var(--accent);box-shadow:3px 3px 0 var(--accent)}
+.btn:disabled{opacity:.55;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.card{border:2px solid var(--ink);border-radius:6px;padding:14px;margin-top:12px;background:color-mix(in srgb,var(--paper) 88%,var(--sea))}
+.activity{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--rule)}
+.activity:last-child{border:0}
+.small{font-size:.9rem}.muted{color:var(--ink-soft)}
+.message{min-height:1.4em;font-weight:700}.message.ok{color:#2f6b3b}.message.err{color:var(--accent)}
+.radios{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}.radios label{display:flex;align-items:center;gap:8px;margin:0;font-weight:700}
+.opts{display:grid;gap:10px;margin-top:10px}
 </style>
 </head>
 <body>
-<main>
-<header class="top"><a class="brand" href="./">HARTOPIA</a><a href="./">← Înapoi la jocuri</a></header>
-<section class="panel">
-<div id="loading"><h1>Contul tău</h1><p class="muted">Se verifică sesiunea…</p></div>
-<div id="auth" class="hidden">
-<h1 id="heading">Intră în Hartopia</h1><p class="muted">Progresul tău, pe toate dispozitivele.</p>
-<div class="tabs"><button id="tab-in" class="primary">Intră în cont</button><button id="tab-up">Cont nou</button></div>
-<form id="auth-form">
-<div id="username-wrap" class="hidden"><label for="username">Nume de jucător</label><input id="username" minlength="2" maxlength="20" autocomplete="nickname"></div>
-<label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
-<div id="password-wrap"><label for="password">Parolă</label><input id="password" type="password" autocomplete="current-password" minlength="8"></div>
-<button id="submit" class="primary" type="submit" style="width:100%;margin-top:18px">Intră în cont</button>
-</form>
-<div class="row"><button id="forgot">Am uitat parola</button></div>
-<p id="auth-message" class="message" role="status" aria-live="polite"></p>
-<p class="foot">Nu trimitem și nu afișăm niciodată parola. Confirmarea emailului și recuperarea sunt gestionate de Supabase Auth.</p>
-</div>
-<div id="recovery" class="hidden">
-<h1>Setează o parolă nouă</h1><p class="muted">Alege o parolă nouă pentru contul Hartopia.</p><label for="recovery-password">Parolă nouă (minimum 10 caractere)</label><input id="recovery-password" type="password" minlength="10" autocomplete="new-password"><div class="row"><button id="save-recovery" class="primary">Salvează parola</button></div><p id="recovery-message" class="message" role="status"></p>
-</div>
-<div id="account" class="hidden">
-<h1>Setările contului</h1><p id="identity" class="muted"></p>
-<div class="card"><strong id="account-name">Jucător</strong><p id="account-meta" class="muted small"></p><p id="sync-state" class="small"></p></div>
-<h2>Securitate</h2>
-<label for="new-password">Schimbă parola</label><input id="new-password" type="password" minlength="10" autocomplete="new-password" placeholder="Cel puțin 10 caractere">
-<div class="row"><button id="change-password" class="primary">Actualizează parola</button><button id="global-signout" class="danger">Deconectează toate dispozitivele</button></div>
-<h2>Adresă de email</h2>
-<label for="new-email">Email nou</label><input id="new-email" type="email" autocomplete="email" placeholder="adresa@exemplu.ro">
-<div class="row"><button id="change-email">Solicită schimbarea emailului</button></div>
-<p class="muted small">Supabase poate cere confirmarea atât pentru adresa veche, cât și pentru cea nouă, în funcție de setările proiectului.</p>
-<h2>Activitate recentă</h2><div id="activity" class="card"><span class="muted">Se încarcă…</span></div>
-<div class="row"><button id="refresh">Reîncarcă activitatea</button><button id="signout">Ieși doar de pe acest dispozitiv</button></div>
-<p id="account-message" class="message" role="status" aria-live="polite"></p>
-</div>
-</section>
-<p class="foot">Hartopia · Centrul de cont. Nu partaja linkurile de confirmare sau de recuperare cu alte persoane.</p>
+<main class="wrap">
+  <a class="back" href="./">← Hartopia</a>
+  <div class="doc">
+    <div id="loading"><h1>Contul tău</h1><p class="muted">Se verifică sesiunea…</p></div>
+
+    <div id="auth" class="hidden">
+      <h1 id="heading">Intră în Hartopia</h1>
+      <p class="muted">Progresul tău, pe toate dispozitivele.</p>
+      <div class="tabs"><button class="btn" id="tab-in" type="button">Intră în cont</button><button class="btn ghost" id="tab-up" type="button">Cont nou</button></div>
+      <form id="auth-form" novalidate>
+        <div id="username-wrap" class="hidden">
+          <label for="username">Nume de jucător</label>
+          <input id="username" type="text" minlength="2" maxlength="20" autocomplete="nickname">
+          <label>Ești</label>
+          <div class="radios"><label><input type="radio" name="role" value="elev" checked> Elev</label><label><input type="radio" name="role" value="profesor"> Profesor</label></div>
+        </div>
+        <label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+        <div id="password-wrap"><label for="password">Parolă (minim 8 caractere)</label><input id="password" type="password" autocomplete="current-password" minlength="8"></div>
+        <button id="submit" class="btn" type="submit" style="width:100%;margin-top:18px">Intră în cont</button>
+      </form>
+      <div class="row"><button class="btn ghost" id="forgot" type="button">Am uitat parola</button></div>
+      <p id="auth-message" class="message" role="status" aria-live="polite"></p>
+      <p class="small muted">Nu trimitem și nu afișăm niciodată parola. Confirmarea emailului și recuperarea parolei sunt gestionate de Supabase Auth. Dacă nu găsești emailul, verifică și folderul Spam.</p>
+    </div>
+
+    <div id="recovery" class="hidden">
+      <h1>Setează o parolă nouă</h1>
+      <label for="recovery-password">Parolă nouă (minim 8 caractere)</label>
+      <input id="recovery-password" type="password" autocomplete="new-password" minlength="8">
+      <div class="row"><button class="btn" id="save-recovery" type="button">Salvează parola</button></div>
+      <p id="recovery-message" class="message" role="status" aria-live="polite"></p>
+    </div>
+
+    <div id="account" class="hidden">
+      <h1>Setările contului</h1>
+      <p id="identity" class="muted"></p>
+      <div class="card"><strong id="account-name">Jucător</strong><p id="account-meta" class="muted small"></p><p id="sync-state" class="small"></p>
+        <div class="row"><a class="btn ghost" href="./" id="to-journal">Jurnal și progres</a></div></div>
+
+      <h2>Tipul contului</h2>
+      <p class="small muted">Elevii văd jocurile. Profesorii au în plus meniul „La clasă". E o alegere de folosire, nu o permisiune specială.</p>
+      <div class="radios"><label><input type="radio" name="type" value="elev"> Elev</label><label><input type="radio" name="type" value="profesor"> Profesor</label></div>
+
+      <h2>Securitate</h2>
+      <label for="new-password">Schimbă parola</label>
+      <input id="new-password" type="password" minlength="8" autocomplete="new-password" placeholder="Cel puțin 8 caractere">
+      <div class="row"><button class="btn" id="change-password" type="button">Actualizează parola</button><button class="btn danger" id="global-signout" type="button">Deconectează toate dispozitivele</button></div>
+
+      <h2>Adresă de email</h2>
+      <label for="new-email">Email nou</label>
+      <input id="new-email" type="email" autocomplete="email" placeholder="adresa@exemplu.ro">
+      <div class="row"><button class="btn" id="change-email" type="button">Solicită schimbarea emailului</button></div>
+      <p class="small muted">Poți primi un email de confirmare atât pe adresa veche, cât și pe cea nouă.</p>
+
+      <h2>Activitate recentă</h2>
+      <div id="activity" class="card"><span class="muted">Se încarcă…</span></div>
+      <div class="row"><button class="btn ghost" id="refresh" type="button">Reîncarcă activitatea</button><button class="btn ghost" id="signout" type="button">Ieși din cont</button></div>
+
+      <h2>Ștergerea contului</h2>
+      <p class="small muted">Contul, profilul public, insignele, XP-ul și recordurile salvate în cont se șterg definitiv. Progresul rămâne doar pe acest dispozitiv.</p>
+      <div class="row"><button class="btn danger" id="delete-start" type="button">Șterge contul</button></div>
+      <div id="delete-box" class="hidden card"><label for="delete-confirm">Scrie ȘTERGE ca să confirmi</label><input id="delete-confirm" type="text" autocomplete="off"><div class="row"><button class="btn danger" id="delete-go" type="button" disabled>Șterge definitiv</button><button class="btn ghost" id="delete-cancel" type="button">Renunț</button></div></div>
+      <p id="account-message" class="message" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <p class="status"><a href="despre.html">Despre</a> · <a href="contact.html">Contact</a> · <a href="termeni.html">Termeni</a> · <a href="confidentialitate.html">Confidențialitate</a></p>
 </main>
-<script src="cont.js?v=20261203v2"></script>
-<script src="cont-v2.js?v=1"></script>
+<script src="cont.js?v=20261204a"></script>
+<script src="cont-v2.js?v=2"></script>
 <script>
-(function(){
+(function () {
 'use strict';
-var $=function(id){return document.getElementById(id)}, mode='in';
-var C=window.HM_CONT, V=window.HM_ACCOUNT_V2;
-function message(id,text,kind){var e=$(id);e.textContent=text||'';e.className='message'+(kind?' '+kind:'');}
-function show(which){$('loading').classList.toggle('hidden',which!=='loading');$('auth').classList.toggle('hidden',which!=='auth');$('account').classList.toggle('hidden',which!=='account');$('recovery').classList.toggle('hidden',which!=='recovery');}
-function drawAuth(next){mode=next||'in';show('auth');$('heading').textContent=mode==='up'?'Creează un cont':'Intră în Hartopia';$('tab-in').classList.toggle('primary',mode==='in');$('tab-up').classList.toggle('primary',mode==='up');$('username-wrap').classList.toggle('hidden',mode!=='up');$('password-wrap').classList.toggle('hidden',mode==='forgot');$('forgot').classList.toggle('hidden',mode!=='in');$('submit').textContent=mode==='up'?'Creează cont':mode==='forgot'?'Trimite linkul':'Intră în cont';message('auth-message','');}
-function date(s){try{return new Date(s).toLocaleString('ro-RO')}catch(e){return s}}
-function activity(){V.activity(25).then(function(rows){var box=$('activity');box.textContent='';if(!rows.length){box.textContent='Nu există activitate înregistrată încă.';return;}var labels={signed_in:'Autentificare',signed_out:'Deconectare',password_changed:'Parolă schimbată',email_change_requested:'Schimbare email solicitată',profile_updated:'Profil actualizat'};rows.forEach(function(r){var d=document.createElement('div');d.className='activity';var a=document.createElement('span');a.textContent=labels[r.event_type]||'Activitate';var b=document.createElement('span');b.className='tag';b.textContent=date(r.created_at);d.append(a,b);box.appendChild(d);});}).catch(function(){$('activity').textContent='Jurnalul nu este disponibil. Verifică dacă migrarea SQL v8 a fost aplicată.';});}
-function drawAccount(){var s=C.state(),u=s.user,p=s.profile||{};if(s.recovery){show('recovery');return;}if(!u){drawAuth('in');return;}show('account');$('identity').textContent=u.email||'Email indisponibil';$('account-name').textContent=p.username||u.user_metadata&&u.user_metadata.username||'Jucător';$('account-meta').textContent=(p.account_type==='profesor'?'Profesor':'Elev')+(p.is_admin?' · Administrator Hartopia':'');$('sync-state').textContent=s.syncing?'Progresul se sincronizează…':s.error?'Sincronizarea are o problemă: '+s.error:'Progresul și contul sunt conectate.';activity();}
-function err(e){return C.ro(e)||e.message||'A apărut o eroare.'}
-$('tab-in').onclick=function(){drawAuth('in')};$('tab-up').onclick=function(){drawAuth('up')};$('forgot').onclick=function(){drawAuth('forgot')};
-$('auth-form').addEventListener('submit',function(e){e.preventDefault();var btn=$('submit'),email=$('email').value.trim().toLowerCase(),pw=$('password').value;btn.disabled=true;message('auth-message','Se procesează…');
-var p;if(mode==='forgot')p=C.reset(email).then(function(){message('auth-message','Dacă există un cont cu acest email, am trimis instrucțiunile de recuperare.','ok');});
-else if(mode==='up'){var name=$('username').value.trim();p=C.usernameFree(name).then(function(f){if(!f)throw new Error('Numele este deja folosit sau nu este permis.');return C.signUp(email,pw,name,'elev');}).then(function(r){message('auth-message',r.alreadyExists?'Există deja un cont cu acest email. Încearcă autentificarea sau recuperarea parolei.':r.needsConfirm?'Contul a fost creat. Confirmă adresa din email, apoi intră cu parola aleasă.':'Cont creat cu succes.','ok');});}
-else p=C.signIn(email,pw).then(function(){return V.logIn().catch(function(){});}).then(drawAccount);
-p.catch(function(x){message('auth-message',err(x),'err');}).then(function(){btn.disabled=false;});});
-$('change-password').onclick=function(){var b=this;b.disabled=true;V.changePassword($('new-password').value).then(function(){ $('new-password').value='';message('account-message','Parola a fost actualizată.','ok');activity();},function(e){message('account-message',err(e),'err');}).then(function(){b.disabled=false;});};
-$('change-email').onclick=function(){var b=this;b.disabled=true;V.requestEmailChange($('new-email').value).then(function(){message('account-message','Cererea a fost trimisă. Verifică emailurile pentru confirmare.','ok');activity();},function(e){message('account-message',err(e),'err');}).then(function(){b.disabled=false;});};
-$('global-signout').onclick=function(){if(!confirm('Deconectezi toate sesiunile Hartopia? Va trebui să te autentifici din nou pe dispozitive.'))return;this.disabled=true;V.signOutEverywhere().then(function(){location.href='./';},function(e){message('account-message',err(e),'err');}).then(()=>{$('global-signout').disabled=false;});};
-$('signout').onclick=function(){C.signOut().then(function(){location.href='./';});};
-$('refresh').onclick=activity;
-C.onChange(function(){if(C.state().user)drawAccount();else if(!$('auth').classList.contains('hidden'))return;else drawAuth('in');});
-$('save-recovery').onclick=function(){var b=this;b.disabled=true;C.setPassword($('recovery-password').value).then(function(){message('recovery-message','Parola a fost schimbată. Te poți întoarce la Hartopia.','ok');setTimeout(function(){location.href='./';},1200);},function(e){message('recovery-message',err(e),'err');}).then(function(){b.disabled=false;});};
-C.load().then(function(){var s=C.state();if(s.recovery){show('recovery');}else if(s.user){C.sync().then(drawAccount);}else drawAuth(location.search.indexOf('mode=up')>=0?'up':'in');}).catch(function(){drawAuth('in');message('auth-message','Nu am putut inițializa autentificarea. Reîncarcă pagina.','err');});
+var $ = function (id) { return document.getElementById(id); }, mode = 'in';
+var C = window.HM_CONT, V = window.HM_ACCOUNT_V2;
+function message(id, text, kind) { var e = $(id); e.textContent = text || ''; e.className = 'message' + (kind ? ' ' + kind : ''); }
+function show(which) { ['loading', 'auth', 'account', 'recovery'].forEach(function (k) { $(k).classList.toggle('hidden', k !== which); }); }
+function err(e) { if (e && (e.__isAuthError || e.status || e.code)) return (C.ro && C.ro(e)) || 'A apărut o eroare.'; return (e && e.message) || 'A apărut o eroare.'; }
+function date(s) { try { return new Date(s).toLocaleString('ro-RO'); } catch (e) { return s; } }
+function drawAuth(next) {
+  mode = next || 'in'; show('auth');
+  $('heading').textContent = mode === 'up' ? 'Creează un cont' : mode === 'forgot' ? 'Recuperează parola' : 'Intră în Hartopia';
+  $('tab-in').className = 'btn' + (mode === 'up' ? ' ghost' : ''); $('tab-up').className = 'btn' + (mode === 'up' ? '' : ' ghost');
+  $('username-wrap').classList.toggle('hidden', mode !== 'up'); $('password-wrap').classList.toggle('hidden', mode === 'forgot');
+  $('forgot').classList.toggle('hidden', mode !== 'in');
+  $('submit').textContent = mode === 'up' ? 'Creează cont' : mode === 'forgot' ? 'Trimite linkul' : 'Intră în cont';
+  $('password').autocomplete = mode === 'up' ? 'new-password' : 'current-password'; message('auth-message', '');
+}
+function activity() {
+  V.activity(25).then(function (rows) {
+    var box = $('activity'); box.textContent = '';
+    if (!rows.length) { box.textContent = 'Nu există activitate înregistrată încă.'; return; }
+    var labels = { signed_in: 'Autentificare', signed_out: 'Deconectare', password_changed: 'Parolă schimbată', email_change_requested: 'Schimbare email solicitată', profile_updated: 'Profil actualizat' };
+    rows.forEach(function (r) {
+      var d = document.createElement('div'); d.className = 'activity';
+      var a = document.createElement('span'); a.textContent = labels[r.event_type] || 'Activitate';
+      var b = document.createElement('span'); b.className = 'muted small'; b.textContent = date(r.created_at);
+      d.appendChild(a); d.appendChild(b); box.appendChild(d);
+    });
+  }).catch(function () { $('activity').textContent = 'Jurnalul nu este disponibil momentan.'; });
+}
+function drawAccount() {
+  var s = C.state(), u = s.user, p = s.profile || {};
+  if (s.recovery) { show('recovery'); return; }
+  if (!u) { drawAuth('in'); return; }
+  show('account');
+  $('identity').textContent = u.email || '';
+  $('account-name').textContent = p.username || (u.user_metadata && u.user_metadata.username) || 'Jucător';
+  $('account-meta').textContent = (p.is_admin ? 'Fondator Hartopia' : p.account_type === 'profesor' ? 'Profesor' : 'Elev');
+  $('sync-state').textContent = s.syncing ? 'Progresul se sincronizează…' : s.error ? 'Sincronizarea are o problemă: ' + s.error : 'Progresul și contul sunt conectate.';
+  var t = p.account_type || (u.user_metadata && u.user_metadata.role) || 'elev';
+  document.querySelectorAll('input[name=type]').forEach(function (r) { r.checked = r.value === t; });
+  activity();
+}
+$('tab-in').onclick = function () { drawAuth('in'); }; $('tab-up').onclick = function () { drawAuth('up'); }; $('forgot').onclick = function () { drawAuth('forgot'); };
+$('auth-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var btn = $('submit'), email = $('email').value.trim().toLowerCase(), pw = $('password').value;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { message('auth-message', 'Adresa de email nu pare corectă.', 'err'); return; }
+  if (mode !== 'forgot' && pw.length < 8) { message('auth-message', 'Parola trebuie să aibă cel puțin 8 caractere.', 'err'); return; }
+  btn.disabled = true; message('auth-message', 'Se procesează…');
+  var p;
+  if (mode === 'forgot') p = C.reset(email).then(function () { message('auth-message', 'Dacă există un cont cu acest email, am trimis instrucțiunile de recuperare.', 'ok'); });
+  else if (mode === 'up') {
+    var name = $('username').value.trim(), role = document.querySelector('input[name=role]:checked').value;
+    p = C.usernameFree(name).then(function (f) { if (!f) throw new Error('Numele este deja folosit sau nu este permis.'); return C.signUp(email, pw, name, role); })
+      .then(function (r) { message('auth-message', r.alreadyExists ? 'Există deja un cont cu acest email. Încearcă autentificarea sau recuperarea parolei.' : r.needsConfirm ? 'Contul a fost creat. Confirmă adresa din email (verifică și Spam), apoi intră cu parola aleasă.' : 'Cont creat cu succes.', 'ok'); if (!r.needsConfirm && !r.alreadyExists) drawAccount(); });
+  } else p = C.signIn(email, pw).then(function () { return V.logIn().catch(function () {}); }).then(drawAccount);
+  p.catch(function (x) { message('auth-message', err(x), 'err'); }).then(function () { btn.disabled = false; });
+});
+$('change-password').onclick = function () {
+  var b = this; b.disabled = true;
+  V.changePassword($('new-password').value).then(function () { $('new-password').value = ''; message('account-message', 'Parola a fost actualizată.', 'ok'); activity(); })
+    .catch(function (x) { message('account-message', err(x), 'err'); }).then(function () { b.disabled = false; });
+};
+$('change-email').onclick = function () {
+  var b = this; b.disabled = true;
+  V.requestEmailChange($('new-email').value).then(function () { message('account-message', 'Cererea a fost trimisă. Verifică emailurile pentru confirmare.', 'ok'); activity(); })
+    .catch(function (x) { message('account-message', err(x), 'err'); }).then(function () { b.disabled = false; });
+};
+document.querySelectorAll('input[name=type]').forEach(function (r) {
+  r.addEventListener('change', function () {
+    V.setAccountType(r.value).then(function () { message('account-message', 'Tipul contului a fost schimbat.', 'ok'); return C.sync(); }).then(drawAccount)
+      .catch(function (x) { message('account-message', err(x), 'err'); });
+  });
+});
+$('global-signout').onclick = function () {
+  if (!confirm('Deconectezi toate sesiunile Hartopia? Va trebui să te autentifici din nou pe dispozitive.')) return;
+  this.disabled = true;
+  V.signOutEverywhere().then(function () { location.href = './'; }).catch(function (x) { message('account-message', err(x), 'err'); $('global-signout').disabled = false; });
+};
+$('signout').onclick = function () { C.signOut().then(function () { location.href = './'; }); };
+$('refresh').onclick = activity;
+$('delete-start').onclick = function () { $('delete-box').classList.remove('hidden'); $('delete-confirm').focus(); };
+$('delete-cancel').onclick = function () { $('delete-box').classList.add('hidden'); $('delete-confirm').value = ''; };
+$('delete-confirm').addEventListener('input', function () { $('delete-go').disabled = this.value.trim().toUpperCase().replace('Ș', 'S') !== 'STERGE'; });
+$('delete-go').onclick = function () {
+  var b = this; b.disabled = true;
+  C.deleteAccount().then(function () { location.href = './'; }, function (x) { message('account-message', 'Nu am putut șterge contul. ' + err(x), 'err'); b.disabled = false; });
+};
+$('save-recovery').onclick = function () {
+  var b = this; b.disabled = true;
+  C.setPassword($('recovery-password').value).then(function () { message('recovery-message', 'Parola a fost schimbată. Te poți întoarce la jocuri.', 'ok'); })
+    .catch(function (x) { message('recovery-message', err(x), 'err'); }).then(function () { b.disabled = false; });
+};
+C.onChange(function () { if (C.state().user) { if (!$('account').classList.contains('hidden') || !$('loading').classList.contains('hidden')) drawAccount(); } else if ($('auth').classList.contains('hidden') && $('recovery').classList.contains('hidden')) drawAuth('in'); });
+C.load().then(function () {
+  var s = C.state();
+  if (s.recovery) show('recovery'); else if (s.user) C.sync().then(drawAccount); else drawAuth(location.search.indexOf('mode=up') >= 0 ? 'up' : 'in');
+}).catch(function () { drawAuth('in'); message('auth-message', 'Conturile nu s-au putut încărca. Reîncarcă pagina.', 'err'); });
 })();
 </script>
-</body></html>
+</body>
+</html>

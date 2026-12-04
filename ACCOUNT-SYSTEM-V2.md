@@ -11,13 +11,11 @@ This branch introduces a staged account center while retaining Supabase Auth and
 ## Data preservation
 The migration does not delete or recreate users, change passwords, alter user UUIDs, or reset profile/progress fields. Existing `profiles` rows, XP, badges, best records, streaks and extras remain in place. The activity/settings tables start empty.
 
-## Deployment order (important)
-1. Review and run `supabase-v8-account-system.sql` in the Hartopia Supabase project's SQL Editor.
-2. Verify the migration completed successfully. Check that `account_settings` and `account_activity` exist and RLS is enabled.
-3. Deploy this branch to a preview/staging environment first. Do not merge to production before the test checklist passes.
-4. Test with a disposable account: sign up, email confirmation, sign in, reset password, set new password, change password, request email change, activity log, local sign-out and global sign-out.
-5. Test at least one existing account and confirm its UUID, profile, XP, badges, records, streak and extras are unchanged.
-6. Only then merge/deploy.
+## Status (4 decembrie 2026)
+- Migrarea `supabase-v8-account-system.sql` a fost rulată și verificată în Supabase (tabele, coloană, RLS, funcții, trigger).
+- `cont.html` este centrul de securitate și setări (parolă, email, tipul contului, activitate, deconectare, ștergere cont). Intrarea/înregistrarea rămâne disponibilă și direct din site, iar jurnalul și progresul rămân în ecranul „Contul și jurnalul meu” din pagina principală.
+- Progresul local aparține unui singur cont (`hm-owner`): la deconectare se salvează în cloud și apoi se curăță din browser; un alt cont nu moștenește progresul.
+- Pentru „Șterge contul” trebuie rulat `supabase-v6.sql` (funcția `delete_my_account`).
 
 ## Important boundaries
 - The browser uses only the Supabase publishable key. Never put a service-role key in client code.
@@ -27,5 +25,5 @@ The migration does not delete or recreate users, change passwords, alter user UU
 - Global sign-out revokes refresh sessions; already-issued access tokens can remain valid until expiry.
 - Supabase Auth does not expose a complete per-device session inventory through this browser client. The UI therefore does not pretend to show a verified list of every active device.
 
-## Known follow-up before production
-The legacy progress sync in `cont.js` still uses a local-first merge. This migration deliberately does not change it because a safe ownership migration needs a per-account local snapshot and a conflict-resolution strategy. Do not claim cross-device progress isolation is complete until that work is implemented and tested.
+## Rămas de făcut
+Conflictele reale de progres (același cont, două dispozitive cu valori diferite) folosesc în continuare regula „maximul”, nu o rezolvare per câmp.

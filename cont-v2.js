@@ -46,8 +46,8 @@
       });
     },
     changePassword: function (newPassword) {
-      if (typeof newPassword !== 'string' || newPassword.length < 10) {
-        return Promise.reject(new Error('Folosește o parolă de cel puțin 10 caractere.'));
+      if (typeof newPassword !== 'string' || newPassword.length < 8) {
+        return Promise.reject(new Error('Folosește o parolă de cel puțin 8 caractere.'));
       }
       return client().then(function (sb) {
         return sb.auth.updateUser({ password: newPassword }).then(function (r) {

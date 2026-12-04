@@ -707,9 +707,16 @@
   .topbar .brand h1.wm { transition: font-size .2s ease; }
   .topbar.stuck .brand h1.wm { font-size: 1.9rem; }
   @media (max-width: 640px) { .topbar.stuck { flex-wrap: nowrap; } .topbar.stuck .tools > :not(.avwrap) { display: none; } }
+
+  /* Informare discretă despre livrarea e-mailurilor automate */
+  .mail-hint { display: flex; gap: 0.65rem; align-items: flex-start; margin: 0.25rem 0; padding: 0.75rem 0.9rem; border: 1.5px solid var(--rule-strong); border-radius: 12px; background: color-mix(in srgb, var(--blue) 7%, var(--paper)); color: var(--ink-soft); font-size: 0.9rem; line-height: 1.45; }
+  .mail-hint strong { color: var(--ink); }
+  .mail-hint .mail-hint-icon { flex: none; font-size: 1.05rem; line-height: 1.3; }
 </style>
 <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="colaj.css?v=1796292620">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3270533371549072"
+     crossorigin="anonymous"></script>
 </head>
 <body>
 <div class="wrap">
@@ -920,7 +927,7 @@
 </div>
 
 <script src="catalog.js?v=1796292620"></script>
-<script src="cont.js?v=20261203v2"></script>
+<script src="cont.js?v=20261204a"></script>
 <script>
 (function () {
   'use strict';
@@ -932,7 +939,7 @@
   var UMAMI_ID = '30ee3f56-7ea2-4f81-aedb-c54de5eb17a9';
   // Reclame (Google AdSense). Lasă gol până ai cont aprobat și mesajul de consimțământ activat
   // (AdSense -> Privacy & messaging). Completează client (ca-pub-...) și id-ul fiecărei unități de reclamă.
-  var ADSENSE = { client: '', slots: { home: '', end: '' } };
+  var ADSENSE = { client: 'ca-pub-3270533371549072', slots: { home: '', end: '' } };   // completează id-urile unităților de reclamă din AdSense (slots) ca să apară
   var ROUNDS = 10;
 
   var CONT = { E: 'Europa', A: 'Asia', F: 'Africa', N: 'America de Nord și Centrală', S: 'America de Sud', O: 'Australia și Oceania' };
@@ -1338,6 +1345,7 @@
   function loadAds() {
     if (adsReady || !ADSENSE.client) return;
     adsReady = true;
+    if (document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) return;   // scriptul e deja în <head>
     var sc2 = document.createElement('script');
     sc2.async = true; sc2.crossOrigin = 'anonymous';
     sc2.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(ADSENSE.client);
@@ -2744,11 +2752,12 @@
   // ---- cont de jucător ----
   var AV_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>';
   function closeMenu() { var m = $('avmenu'); m.hidden = true; $('av').setAttribute('aria-expanded', 'false'); }
+  function acctType(st) { return (st && st.profile && st.profile.account_type) || store.get('hm-role') || ''; }
   function accUI() {
     var C = window.HM_CONT, av = $('av'), m = $('avmenu');
     if (!av) return;
     var st = C ? C.state() : {};
-    var ap = $('atlas-paths'); if (ap) ap.hidden = !!(st.user && st.profile && st.profile.account_type === 'elev' && !isAdmin());
+    var ap = $('atlas-paths'); if (ap) ap.hidden = !!(st.user && acctType(st) === 'elev' && !isAdmin());
     var nm = st.user ? ((st.profile && st.profile.username) || store.get('hm-name') || 'Explorator') : '';
     av.textContent = '';
     if (st.user) { av.classList.add('on'); av.textContent = nm.charAt(0).toUpperCase(); av.title = nm; }
@@ -2761,7 +2770,7 @@
       m.appendChild(el('small', '', 'Nivel ' + (li + 1) + ' · ' + LEVELS[li][1] + ' · ' + xp + ' XP'));
       m.appendChild(el('small', '', st.syncing ? 'Se sincronizează…' : st.error ? 'Salvarea a eșuat, reîncercăm' : 'Progres salvat în cont'));
       if (isAdmin()) m.appendChild(el('small', 'fond', 'Fondator'));
-      if (st.profile && st.profile.account_type === 'profesor' || isAdmin()) btn('Meniu profesor', '', function () { location.href = 'educatie.html'; });
+      if (acctType(st) === 'profesor' || isAdmin()) btn('Meniu profesor', '', function () { location.href = 'educatie.html'; });
       btn('Contul și jurnalul meu', '', function () { openAcct('acct'); });
       if (st.profile && st.profile.username) btn('Profilul meu', 'ghost', function () { location.href = 'profil.html?u=' + encodeURIComponent(st.profile.username); });
       btn('Ieși', 'ghost', function () { C.signOut().then(accUI); });
@@ -2788,7 +2797,12 @@
     var l = el('label', '', label), i = document.createElement('input'); i.type = type; if (ac) i.autocomplete = ac; l.appendChild(i); return { l: l, i: i };
   }
   function openAcct(mode) {
-    location.href = 'cont.html' + (mode === 'up' ? '?mode=up' : '');
+    var C = window.HM_CONT;
+    show('acct'); renderStrip(); window.scrollTo(0, 0);
+    var body = $('acct-body'); body.textContent = '';
+    if (!C) { body.appendChild(el('p', 'err', 'Contul nu s-a putut încărca. Reîncarcă pagina.')); return; }
+    C.load().catch(function () {});
+    drawAcct(mode === 'up' ? 'up' : window.HM_CONT.state().user ? 'acct' : 'in');
   }
   function drawAcct(mode) {
     var C = window.HM_CONT, body = $('acct-body'), st = C.state();
@@ -2800,7 +2814,7 @@
       $('acct-title').textContent = 'Parolă nouă';
       var np = field('Parola nouă (minim 8 caractere)', 'password', 'new-password'), sv = el('button', 'btn', 'Salvează parola'); sv.type = 'button';
       sv.addEventListener('click', function () { busy(sv, true); C.setPassword(np.i.value).then(function () { drawAcct('acct'); }, function (e) { say(C.ro(e), 'err'); busy(sv, false); }); });
-      body.appendChild(np.l); body.appendChild(sv); body.appendChild(msg); return;
+      body.appendChild(np.l); body.appendChild(sv); body.appendChild(el('p', 'mail-hint', '✉️  Nu găsești e-mailul? Verifică și folderele Spam sau Junk. Dacă găsești mesajul Hartopia acolo, marchează-l ca „Nu este spam”.')); body.appendChild(msg); return;
     }
     if (st.user) {
       $('acct-title').textContent = 'Contul tău';
@@ -2812,6 +2826,7 @@
       cb.addEventListener('change', function () { C.setPublic(cb.checked).catch(function (e) { say(C.ro(e), 'err'); }); });
       body.appendChild(lab);
       if (prof.username) { var a = el('a', 'btn ghost', 'Vezi profilul public'); a.href = 'profil.html?u=' + encodeURIComponent(prof.username); a.style.textAlign = 'center'; body.appendChild(a); }
+      var sec = el('a', 'btn ghost', 'Securitate, email, activitate'); sec.href = 'cont.html'; sec.style.textAlign = 'center'; body.appendChild(sec);
       var so = el('button', 'btn ghost', 'Ieși din cont'); so.type = 'button';
       so.addEventListener('click', function () { C.signOut().then(function () { drawAcct('in'); accUI(); }); });
       body.appendChild(so);
@@ -2854,6 +2869,7 @@
     }
     body.appendChild(em.l); if (mode !== 'forgot') body.appendChild(pw.l);
     body.appendChild(go);
+    body.appendChild(el('p', 'mail-hint', '✉️  Nu găsești e-mailul Hartopia? Verifică și folderele Spam, Junk sau Promoții. Dacă găsești mesajul acolo, marchează-l ca „Nu este spam” pentru a facilita primirea mesajelor viitoare.'));
     if (mode === 'in') { var fg = el('button', 'btn ghost', 'Am uitat parola'); fg.type = 'button'; fg.addEventListener('click', function () { drawAcct('forgot'); }); body.appendChild(fg); }
     if (mode === 'up') body.appendChild(el('p', 'note', 'Răspunsul elev/profesor rămâne privat și nu apare în profilul public. Folosim emailul doar pentru cont. Numele de jucător apare în clasamente și pe profilul public.'));
     body.appendChild(msg);
