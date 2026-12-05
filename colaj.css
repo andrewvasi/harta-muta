@@ -441,3 +441,32 @@ a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--ink); }
 .goal { display: grid; gap: 6px; width: 100%; }
 .goal-text { font: 800 0.9rem var(--f-body); color: var(--ink); }
 .goal .xpbar { width: 100%; }
+
+/* ===== Pașaportul ===== */
+.pp-cover { position: relative; text-align: center; padding: 28px 18px 22px; border-radius: 6px; border: 3px solid #0C2B3D; background: radial-gradient(circle at 30% 20%, #2F5F7C, #1B3A52 70%); color: #F3DFA2; box-shadow: 6px 6px 0 var(--ink); display: grid; gap: 6px; justify-items: center; }
+.pp-cover::after { content: ''; position: absolute; inset: 8px; border: 2px dashed #F3DFA2; opacity: .45; border-radius: 3px; pointer-events: none; }
+.pp-crest { font-size: 2.2rem; line-height: 1; }
+.pp-title { margin: 0; font-family: var(--f-display); font-weight: 900; font-size: clamp(2rem, 7vw, 3rem); letter-spacing: .22em; color: #F3DFA2; text-shadow: 2px 2px 0 #0C2B3D; }
+.pp-sub { margin: 0; font-family: var(--f-type); letter-spacing: .24em; font-size: .78rem; opacity: .9; }
+.pp-name { margin: 12px 0 0; font-family: var(--f-hand); font-size: 1.9rem; color: #FFF7E8; }
+.pp-level { margin: 0; font-weight: 700; opacity: .9; }
+.pp-stats { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; }
+.pp-stats li { display: grid; gap: 0; }
+.pp-stats b { font-family: var(--f-display); font-size: 1.7rem; color: #FFF7E8; }
+.pp-stats span { font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; opacity: .85; }
+.pp-tip { margin: 6px 0 0; font-weight: 700; text-align: center; }
+.pp-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.pp-page { background: var(--paper); border: 2px solid var(--ink); border-radius: 4px; box-shadow: 5px 5px 0 var(--ink); padding: 16px; display: grid; gap: 12px; }
+.pp-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pp-head h3 { margin: 0 !important; font: 900 1.25rem var(--f-display) !important; color: var(--pc); }
+.pp-count { font-family: var(--f-type); color: var(--ink-soft); }
+.pp-seal { margin-left: auto; padding: 3px 10px; border: 3px double var(--pc); border-radius: 50%; color: var(--pc); font: 800 .7rem var(--f-body); letter-spacing: .08em; transform: rotate(-8deg); }
+.pp-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 14px 8px; }
+.pp-grid li { display: grid; gap: 2px; justify-items: center; text-align: center; font: 700 .76rem/1.2 var(--f-body); overflow-wrap: anywhere; }
+.pp-grid small { color: var(--ink-soft); font-weight: 600; }
+.pp-stamp { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; border: 3px double var(--pc); box-shadow: 2px 2px 0 color-mix(in srgb, var(--ink) 25%, transparent); background: var(--paper); }
+.pp-stamp img { width: 100%; height: 100%; object-fit: cover; opacity: .95; }
+.pp-grid .lock .pp-stamp { border: 2px dashed var(--rule-strong); box-shadow: none; color: var(--ink-soft); font: 800 1.4rem var(--f-display); background: transparent; }
+.pp-grid .lock .pp-nm { color: var(--ink-soft); }
+@media (prefers-reduced-motion: no-preference) { .pp-grid .got .pp-stamp { animation: stamp-in .35s ease-out both; } }
+@keyframes stamp-in { from { transform: scale(1.4) rotate(-12deg); opacity: 0; } }

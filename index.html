@@ -716,7 +716,7 @@
   .mail-hint .mail-hint-icon { flex: none; font-size: 1.05rem; line-height: 1.3; }
 </style>
 <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="colaj.css?v=1796479613">
+<link rel="stylesheet" href="colaj.css?v=1796481927">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3270533371549072"
      crossorigin="anonymous"></script>
 </head>
@@ -851,10 +851,10 @@
   <!-- ECRAN: colecția de țări -->
   <section id="col" class="play" hidden>
     <div class="bar"><button class="link" id="col-back" type="button">← Toate jocurile</button></div>
-    <h2 class="prompt" style="font-size: clamp(1.8rem, 5vw, 2.6rem)">Colecția de țări</h2>
+    <h2 class="prompt" style="font-size: clamp(1.8rem, 5vw, 2.6rem)">Pașaportul tău</h2>
     <p class="ask" id="col-count"></p>
     <div class="xpbar"><span id="col-fill"></span></div>
-    <p class="ask">Țările se deblochează când le ghicești corect în orice joc: capitale, steaguri, vecini, continente sau hărți.</p>
+    <p class="ask">Fiecare țară ghicită corect într-un joc primește o ștampilă în pașaport.</p>
     <div id="col-list" class="col-list"></div>
   </section>
 
@@ -2505,6 +2505,7 @@
     var k = knownList();
     if (k.indexOf(cc) !== -1) return false;
     k.push(cc); setJSON('hm-known', k);
+    try { var at = getJSON('hm-known-at', {}); var d = new Date(); at[cc] = d.getFullYear() + '-' + (d.getMonth() + 1); setJSON('hm-known-at', at); } catch (e) {}
     return true;
   }
 
@@ -2812,24 +2813,79 @@
   var S = null;
 
   function openCol() {
-    var known = knownList(), set = {};
+    var known = knownList(), set = {}, at = getJSON('hm-known-at', {}), MON = ['ian', 'feb', 'mar', 'apr', 'mai', 'iun', 'iul', 'aug', 'sep', 'oct', 'nov', 'dec'];
     known.forEach(function (c) { set[c] = 1; });
     var have = COUNTRIES.filter(function (x) { return set[x.cca]; }).length;
     $('col-count').textContent = have + ' / ' + COUNTRIES.length + ' țări descoperite';
     $('col-fill').style.width = Math.round(100 * have / COUNTRIES.length) + '%';
     var host = $('col-list'); host.textContent = '';
+    function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
+    var stats = {}, full = 0, closest = null;
+    CONT_ORDER.forEach(function (k) {
+      var list = COUNTRIES.filter(function (x) { return x.k === k; });
+      var got = list.filter(function (x) { return set[x.cca]; }).length;
+      stats[k] = { total: list.length, got: got };
+      if (got === list.length) full++;
+      else if (!closest || (list.length - got) < (stats[closest].total - stats[closest].got)) closest = k;
+    });
+    // coperta
+    var cover = el('div', 'pp-cover');
+    cover.appendChild(el('div', 'pp-crest', '✦'));
+    cover.appendChild(el('h3', 'pp-title', 'PAȘAPORT'));
+    cover.appendChild(el('p', 'pp-sub', 'HARTOPIA · EXPLORATOR'));
+    var nm = (store.get('hm-name') || '').trim();
+    cover.appendChild(el('p', 'pp-name', nm || 'Explorator fără nume'));
+    var li = levelOf(getXp());
+    cover.appendChild(el('p', 'pp-level', 'Nivel ' + (li + 1) + ' · ' + LEVELS[li][1]));
+    var st = el('ul', 'pp-stats');
+    [[have, 'țări'], [Math.round(100 * have / COUNTRIES.length) + '%', 'din lume'], [full + '/6', 'continente'], [earnedBadges().length, 'insigne']].forEach(function (x) {
+      var li2 = el('li'); li2.appendChild(el('b', '', String(x[0]))); li2.appendChild(el('span', '', x[1])); st.appendChild(li2);
+    });
+    cover.appendChild(st);
+    host.appendChild(cover);
+    // sugestie
+    var tip = el('p', 'pp-tip');
+    if (have === 0) tip.textContent = 'Pașaportul e gol. Joacă o rundă de Capitale sau Steaguri ca să primești prima ștampilă.';
+    else if (closest) tip.textContent = 'Cel mai aproape de o ștampilă completă: ' + CONT[closest] + ' (mai ai ' + (stats[closest].total - stats[closest].got) + ' țări).';
+    else tip.textContent = 'Ai ștampilele tuturor continentelor. Ești un adevărat explorator!';
+    host.appendChild(tip);
+    var acts = el('div', 'pp-actions');
+    var play = el('button', 'btn', 'Descoperă țări noi'); play.type = 'button';
+    play.addEventListener('click', function () { openCont('capitale'); });
+    var sh = el('button', 'btn ghost', 'Împarte pașaportul'); sh.type = 'button';
+    sh.addEventListener('click', function () {
+      var msg = 'Am descoperit ' + have + ' din ' + COUNTRIES.length + ' țări pe Hartopia. Poți mai mult? https://hartopia.ro/';
+      if (navigator.share) { navigator.share({ title: 'Pașaportul meu Hartopia', text: msg }).catch(function () {}); }
+      else if (navigator.clipboard) { navigator.clipboard.writeText(msg).then(function () { toast('Mesajul a fost copiat.'); }).catch(function () { toast(msg); }); }
+      else toast(msg);
+    });
+    acts.appendChild(play); acts.appendChild(sh); host.appendChild(acts);
+    // paginile pe continente
+    var COL = { E: '#2F6F94', A: '#C0452D', F: '#B9801F', N: '#2F8F83', S: '#7B5E96', O: '#3A7D5A' };
     CONT_ORDER.forEach(function (k) {
       var list = COUNTRIES.filter(function (x) { return x.k === k; }).sort(function (a, b) { return a.n.localeCompare(b.n, 'ro'); });
-      var got = list.filter(function (x) { return set[x.cca]; }).length;
-      var h = document.createElement('h3'); h.textContent = CONT[k] + ' · ' + got + '/' + list.length;
-      var ul = document.createElement('ul'); ul.className = 'col-grid';
-      list.forEach(function (x) {
-        var li = document.createElement('li'); li.className = set[x.cca] ? 'got' : 'lock';
-        var im = document.createElement('img'); im.loading = 'lazy'; im.alt = ''; im.src = 'steaguri/' + x.cca.toLowerCase() + '.svg';
-        var nm = document.createElement('span'); nm.textContent = set[x.cca] ? x.n : '???';
-        li.appendChild(im); li.appendChild(nm); ul.appendChild(li);
+      var sk = stats[k], page = el('section', 'pp-page'); page.style.setProperty('--pc', COL[k]);
+      var head = el('div', 'pp-head');
+      head.appendChild(el('h3', '', CONT[k]));
+      head.appendChild(el('span', 'pp-count', sk.got + ' / ' + sk.total));
+      if (sk.got === sk.total) head.appendChild(el('span', 'pp-seal', 'COMPLET'));
+      page.appendChild(head);
+      var bar = el('div', 'xpbar'), f = el('span'); f.style.width = Math.round(100 * sk.got / sk.total) + '%'; bar.appendChild(f); page.appendChild(bar);
+      var ul = el('ul', 'pp-grid');
+      list.forEach(function (x, i) {
+        var li3 = el('li', set[x.cca] ? 'got' : 'lock');
+        var circ = el('div', 'pp-stamp');
+        if (set[x.cca]) {
+          var im = document.createElement('img'); im.loading = 'lazy'; im.alt = ''; im.src = 'steaguri/' + x.cca.toLowerCase() + '.svg';
+          circ.appendChild(im);
+          circ.style.transform = 'rotate(' + (((x.cca.charCodeAt(0) + x.cca.charCodeAt(2) + i) % 11) - 5) + 'deg)';
+        } else circ.textContent = '?';
+        li3.appendChild(circ);
+        li3.appendChild(el('span', 'pp-nm', set[x.cca] ? x.n : '???'));
+        if (set[x.cca] && at[x.cca]) { var pr = String(at[x.cca]).split('-'); li3.appendChild(el('small', '', (MON[(+pr[1] || 1) - 1] || '') + ' ' + pr[0])); }
+        ul.appendChild(li3);
       });
-      host.appendChild(h); host.appendChild(ul);
+      page.appendChild(ul); host.appendChild(page);
     });
     show('col'); window.scrollTo(0, 0);
   }
@@ -3247,8 +3303,8 @@
 
     var cl = document.createElement('button');
     cl.type = 'button'; cl.className = 'tile';
-    var ch = document.createElement('h2'); ch.textContent = 'Colecția de țări';
-    var cp = document.createElement('p'); cp.textContent = 'Ghicește corect o țară și se deblochează în colecție, cu steag cu tot. Le poți aduna pe toate?';
+    var ch = document.createElement('h2'); ch.textContent = 'Pașaportul tău';
+    var cp = document.createElement('p'); cp.textContent = 'Fiecare țară ghicită corect primește o ștampilă. Le poți aduna pe toate?';
     var cs = document.createElement('p'); cs.className = 'record'; cs.textContent = knownList().length + ' / ' + COUNTRIES.length + ' descoperite';
     cl.appendChild(ch); cl.appendChild(cp); cl.appendChild(cs);
     decorate(cl, 'colectie');
