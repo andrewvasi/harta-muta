@@ -405,3 +405,24 @@ a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--ink); }
 .wm-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 760px) { .wm { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .wm-p { transition: none; } }
+
+/* ===== Footer 2.0 ===== */
+.site-foot { margin-top: 28px; padding: 28px clamp(16px, 3vw, 32px) 90px; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 4px; box-shadow: 6px 6px 0 var(--ink); position: relative; }
+.site-foot::before { content: ''; position: absolute; top: -13px; right: 28px; width: 92px; height: 26px; background: color-mix(in srgb, var(--tape, #E6B13A) 78%, transparent); transform: rotate(3deg); }
+.sf-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 28px; }
+.sf-logo { font-family: var(--f-display); font-weight: 900; font-size: 1.9rem; color: var(--ink); text-decoration: none; letter-spacing: -0.03em; }
+.sf-brand p { margin: 8px 0 0; color: var(--ink-soft); }
+.sf-note { font-size: 0.8rem; line-height: 1.45; }
+.sf-col { display: grid; gap: 8px; align-content: start; }
+.sf-col h3 { margin: 0 0 4px; font-family: var(--f-type); font-weight: 400; letter-spacing: 0.14em; font-size: 0.8rem; text-transform: uppercase; color: var(--accent); }
+.sf-col a { color: var(--ink); text-decoration: none; font-weight: 600; padding: 2px 0; width: fit-content; background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 2px no-repeat; transition: background-size .2s; }
+.sf-col a:hover, .sf-col a:focus-visible { background-size: 100% 2px; }
+.sf-copy { margin: 22px 0 0; padding-top: 14px; border-top: 2px dashed var(--rule-strong); text-align: center; color: var(--ink-soft); font-size: 0.85rem; }
+@media (max-width: 760px) { .sf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sf-brand { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .sf-col a { transition: none; } }
+@media (max-width: 760px) {
+  .sf-col { gap: 2px; }
+  .sf-col a { padding: 5px 0; font-size: 0.95rem; }
+  .sf-grid > .sf-col:last-child { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .sf-grid > .sf-col:last-child h3 { width: 100%; margin-bottom: 0; }
+}
