@@ -352,3 +352,8 @@ a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--ink); }
   html #home #tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   html { font-size: 112%; }
 }
+
+/* meniul de cont pe telefon: încape în ecran */
+@media (max-width: 640px) {
+  .avmenu { position: fixed; left: 12px; right: 12px; width: auto; max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; }
+}
