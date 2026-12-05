@@ -716,7 +716,7 @@
   .mail-hint .mail-hint-icon { flex: none; font-size: 1.05rem; line-height: 1.3; }
 </style>
 <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="colaj.css?v=1796479318">
+<link rel="stylesheet" href="colaj.css?v=1796479613">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3270533371549072"
      crossorigin="anonymous"></script>
 </head>
@@ -948,9 +948,11 @@
     </div>
     <ol class="board" id="end-board" hidden></ol>
 
+    <div class="next-box" id="next-box" hidden></div>
+
     <div class="actions">
       <button class="btn" id="repeat-wrong" type="button" hidden>Repetă greșelile</button>
-      <button class="btn ghost" id="again" type="button">Încă o rundă</button>
+      <button class="btn big" id="again" type="button">Încă o rundă</button>
       <button class="btn ghost" id="home-btn" type="button">Alte jocuri</button>
     </div>
     <div class="ad-slot" id="ad-end" hidden></div>
@@ -2578,6 +2580,45 @@
     }
     return st.n;
   }
+
+  // ---------- obiectiv zilnic și „ce urmează" ----------
+  var GOAL_N = 20;
+  var NEXT_GAME = { capitale: 'steaguri', steaguri: 'continente', continente: 'vecini', vecini: 'compara', compara: 'viata', viata: 'capitale', judete: 'harta-judete', 'harta-judete': 'munti', munti: 'romania', romania: 'judete', harta: 'capitale' };
+  function goalDay() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function goalGet() { var g = getJSON('hm-goal', {}); return g && g.date === goalDay() ? (g.n || 0) : 0; }
+  function goalAdd(k) { setJSON('hm-goal', { date: goalDay(), n: goalGet() + k }); }
+  function goalNode() {
+    var n = goalGet(), w = document.createElement('div'); w.className = 'goal';
+    var t = document.createElement('span'); t.className = 'goal-text';
+    t.textContent = n >= GOAL_N ? 'Obiectiv de azi atins ✓ (' + n + ' întrebări)' : 'Obiectiv de azi: ' + n + ' / ' + GOAL_N + ' întrebări';
+    var bar = document.createElement('div'); bar.className = 'xpbar'; var f = document.createElement('span');
+    f.style.width = Math.min(100, Math.round(100 * n / GOAL_N)) + '%'; bar.appendChild(f);
+    w.appendChild(t); w.appendChild(bar); return w;
+  }
+  function openGameById(id) { if (id === 'harta' || ZONED[id]) openCont(id); else startGame(id); }
+  function renderNext() {
+    var box = $('next-box'); box.textContent = '';
+    if (S.mode === 'duel') { box.hidden = true; return; }
+    box.appendChild(goalNode());
+    var kc = knownList().length, ms = [[50, 'col50'], [COUNTRIES.length, 'col194']];
+    for (var i = 0; i < ms.length; i++) {
+      if (kc < ms[i][0]) {
+        var b = BADGES.filter(function (x) { return x.id === ms[i][1]; })[0];
+        var p = document.createElement('p'); p.className = 'next-line';
+        p.textContent = 'Ți-au mai rămas ' + (ms[i][0] - kc) + (ms[i][0] - kc === 1 ? ' țară' : ' țări') + ' până la insigna „' + (b ? b.name : 'colecție') + '”.';
+        box.appendChild(p); break;
+      }
+    }
+    var nx = NEXT_GAME[S.id] || 'capitale';
+    if (nx !== S.id && GAMES[nx]) {
+      var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'btn ghost';
+      bt.textContent = 'Încearcă și: ' + GAMES[nx].name;
+      bt.addEventListener('click', function () { openGameById(nx); });
+      box.appendChild(bt);
+    }
+    box.hidden = false;
+  }
+
   function renderStrip() {
     var host = $('strip');
     host.textContent = '';
@@ -2593,6 +2634,7 @@
     var sk = document.createElement('span'); sk.className = 'streak';
     sk.textContent = n > 0 ? 'Serie: ' + n + (n === 1 ? ' zi' : ' zile') : 'Joacă azi ca să începi o serie';
     host.appendChild(sk);
+    host.appendChild(goalNode());
     var have = earnedBadges(), got = 0;
     BADGES.forEach(function (b) {
       var s = document.createElement('span');
@@ -3338,6 +3380,7 @@
   function settle(ok, r, text) {
     S.answered = true;
     S.results[S.i] = ok;
+    try { goalAdd(1); } catch (e) {}
     if (ok) { S.score++; S.streak++; } else { S.streak = 0; S.wrong.push(r); }
     sfx(ok ? 'ok' : 'no', S.streak);
     stopTimer();
@@ -3473,6 +3516,7 @@
     $('repeat-wrong').hidden = S.wrong.length === 0;
     $('again').hidden = S.mode === 'repeat';
     $('again').textContent = S.mode === 'daily' ? 'Rejoacă pentru antrenament' : 'Încă o rundă';
+    try { renderNext(); } catch (e) {}
 
     track('final', { joc: S.mode === 'daily' ? 'zilnic' : S.mode === 'repeat' ? 'repetare' : S.mode === 'duel' ? 'duel' : S.id, scor: score });
     var isDuel = S.mode === 'duel' && !!D;

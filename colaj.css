@@ -430,3 +430,14 @@ a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--ink); }
 /* contrast în modul întunecat: răspunsurile corecte/greșite din „Încearcă acum" */
 .hq-opts .opt.ok, .hq-opts .opt.bad { color: #2B2118; }
 .hq-opts .opt:disabled:not(.ok):not(.bad) { opacity: .7; }
+
+/* ===== Final de joc: încă o rundă, obiectiv zilnic ===== */
+.end #again.big, .btn.big { font-size: 1.2rem; padding: 18px 34px; min-width: min(100%, 280px); }
+.end .actions { gap: 12px; }
+.end #again { order: -1; }
+.next-box { display: grid; gap: 10px; justify-items: center; text-align: center; padding: 14px 16px; background: var(--paper); border: 2px dashed var(--rule-strong); border-radius: 4px; width: min(100%, 520px); margin-inline: auto; }
+.next-box[hidden] { display: none; }
+.next-line { margin: 0; font-weight: 700; color: var(--ink); }
+.goal { display: grid; gap: 6px; width: 100%; }
+.goal-text { font: 800 0.9rem var(--f-body); color: var(--ink); }
+.goal .xpbar { width: 100%; }
