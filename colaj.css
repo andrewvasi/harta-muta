@@ -357,3 +357,33 @@ a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--ink); }
 @media (max-width: 640px) {
   .avmenu { position: fixed; left: 12px; right: 12px; width: auto; max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; }
 }
+
+/* ===== Aspect: hero mai bogat, benzi de steaguri, ștampile ===== */
+#home .atlas-intro { grid-template-columns: 1.15fr 1fr; min-height: 330px; }
+.hero-art { position: relative; justify-self: center; width: min(100%, 380px); display: grid; place-items: center; }
+.hero-art .atlas-globe { max-width: 340px; width: 100%; animation: globe-float 7s ease-in-out infinite; }
+@keyframes globe-float { 50% { transform: rotate(3deg) translateY(-8px); } }
+.stamp { position: absolute; display: grid; place-items: center; text-align: center; width: 92px; height: 92px; border-radius: 50%; border: 3px double var(--accent); color: var(--accent); font: 800 0.8rem/1.15 var(--f-body); letter-spacing: 0.04em; text-transform: uppercase; background: color-mix(in srgb, var(--paper) 88%, transparent); box-shadow: 3px 3px 0 color-mix(in srgb, var(--ink) 30%, transparent); }
+.stamp.st1 { top: -4px; left: 0; transform: rotate(-12deg); }
+.stamp.st2 { bottom: 6px; right: -6px; transform: rotate(9deg); color: #2F6F94; border-color: #2F6F94; }
+.stamp.st3 { bottom: -2px; left: 8px; width: 78px; height: 78px; transform: rotate(6deg); color: #2F8F83; border-color: #2F8F83; }
+.flagband { overflow: hidden; border-block: 2px solid var(--ink); background: var(--paper); margin-inline: -4px; padding: 10px 0; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.flagtrack { display: flex; gap: 18px; width: max-content; animation: flags-run 60s linear infinite; }
+.flagtrack img { height: 36px; width: 54px; object-fit: cover; border: 1.5px solid var(--ink); border-radius: 2px; box-shadow: 2px 2px 0 color-mix(in srgb, var(--ink) 30%, transparent); }
+.flagtrack img:nth-child(odd) { transform: rotate(-2deg); }
+.flagtrack img:nth-child(even) { transform: rotate(2deg); }
+@keyframes flags-run { to { transform: translateX(-50%); } }
+.flagband:hover .flagtrack { animation-play-state: paused; }
+.tiles .tile { transition: transform .18s ease, box-shadow .18s ease; }
+.tiles .tile:hover, .tiles .tile:focus-visible { transform: translate(-3px, -4px) rotate(-.6deg); }
+.atlas-heading h2, .hp-head h2 { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--sun, #E6B13A) 60%, transparent) 62%); display: inline; padding: 0 4px; }
+@media (max-width: 760px) {
+  #home .atlas-intro { grid-template-columns: 1fr; min-height: 0; }
+  .atlas-globe { display: block !important; }
+  .hero-art { width: min(80%, 260px); order: -1; }
+  .stamp { width: 72px; height: 72px; font-size: 0.66rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-art .atlas-globe, .flagtrack { animation: none; }
+  .tiles .tile { transition: none; }
+}
