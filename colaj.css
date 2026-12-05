@@ -340,3 +340,15 @@ a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--ink); }
   .ro-card { transition: none; }
 }
 .hp-links a { color: var(--accent); font-weight: 700; }
+
+/* ecrane late: pagina folosește mai mult din lățime */
+@media (min-width: 1800px) {
+  html .wrap { max-width: 1640px; }
+  html #home #tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ro-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 2300px) {
+  html .wrap { max-width: 2000px; }
+  html #home #tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  html { font-size: 112%; }
+}
