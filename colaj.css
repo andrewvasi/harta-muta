@@ -426,3 +426,7 @@ a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--ink); }
   .sf-grid > .sf-col:last-child { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 18px; }
   .sf-grid > .sf-col:last-child h3 { width: 100%; margin-bottom: 0; }
 }
+
+/* contrast în modul întunecat: răspunsurile corecte/greșite din „Încearcă acum" */
+.hq-opts .opt.ok, .hq-opts .opt.bad { color: #2B2118; }
+.hq-opts .opt:disabled:not(.ok):not(.bad) { opacity: .7; }
