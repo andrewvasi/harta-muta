@@ -387,3 +387,21 @@ a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--ink); }
   .hero-art .atlas-globe, .flagtrack { animation: none; }
   .tiles .tile { transition: none; }
 }
+
+/* ===== Harta interactivă „Atinge lumea" ===== */
+.wm { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.wm-map { background: #BCD8D3; border: 2px solid var(--ink); border-radius: 4px; box-shadow: 5px 5px 0 var(--ink); overflow: hidden; min-height: 260px; position: relative; background-image: linear-gradient(#0001 1px, transparent 1px), linear-gradient(90deg, #0001 1px, transparent 1px); background-size: 36px 36px; }
+.wm-load { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--ink-soft); }
+.wm-svg { display: block; width: 100%; height: auto; max-height: 560px; touch-action: manipulation; }
+.wm-p { fill: #FBF3E1; stroke: #8B7550; stroke-width: 0.6px; cursor: pointer; transition: fill .15s; }
+.wm-p.got { fill: #E6B13A; }
+.wm-p:hover { fill: #E88E7A; }
+.wm-p.sel { fill: #C0452D; stroke: var(--ink); stroke-width: 1.4px; }
+.wm-card { background: var(--paper); border: 2px solid var(--ink); border-radius: 4px; box-shadow: 5px 5px 0 var(--ink); padding: 18px; display: grid; gap: 10px; align-content: start; }
+.wm-card h3 { margin: 0; font-family: var(--f-display); font-weight: 900; font-size: 1.5rem; }
+.wm-card p { margin: 0; color: var(--ink-soft); }
+.wm-card img { border: 2px solid var(--ink); border-radius: 2px; box-shadow: 3px 3px 0 color-mix(in srgb, var(--ink) 30%, transparent); width: 96px; height: 64px; object-fit: cover; }
+.wm-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-weight: 600; }
+.wm-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 760px) { .wm { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .wm-p { transition: none; } }

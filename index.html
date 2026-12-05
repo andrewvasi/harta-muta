@@ -716,7 +716,7 @@
   .mail-hint .mail-hint-icon { flex: none; font-size: 1.05rem; line-height: 1.3; }
 </style>
 <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="colaj.css?v=1796472470">
+<link rel="stylesheet" href="colaj.css?v=1796477722">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3270533371549072"
      crossorigin="anonymous"></script>
 </head>
@@ -759,6 +759,22 @@
     <section class="hp-sec hp-two rv" id="hp-try" aria-label="Încearcă o întrebare">
       <div class="hp-card" id="hp-quiz"><p class="hp-eyebrow">ÎNCEARCĂ ACUM</p><h3 id="hq-q">Se încarcă…</h3><div class="hq-opts" id="hq-opts"></div><p class="hq-fb" id="hq-fb" aria-live="polite"></p><button class="btn ghost" id="hq-next" type="button">Altă întrebare</button></div>
       <div class="hp-card hp-mission" id="hp-mission"><p class="hp-eyebrow">MISIUNEA ZILEI</p><h3>Expediția de azi</h3><p>7 întrebări, 25 de secunde pentru fiecare răspuns și o singură încercare pe zi. Aceleași întrebări pentru toți jucătorii.</p><p class="hm-status" id="hm-status"></p><button class="btn" id="hm-go" type="button">Începe expediția</button></div>
+    </section>
+
+
+    <section class="hp-sec rv" id="hp-world" aria-labelledby="hp-world-h">
+      <div class="hp-head"><h2 id="hp-world-h">Atinge lumea</h2><p>Pune degetul pe o țară, apoi descoperă-o. Cele aurii le-ai descoperit deja.</p></div>
+      <div class="wm">
+        <div class="wm-map" id="wm-map" aria-hidden="true"><p class="wm-load">Se încarcă harta…</p></div>
+        <aside class="wm-card" id="wm-card" aria-live="polite">
+          <img id="wm-flag" alt="" width="96" height="64" hidden>
+          <h3 id="wm-name">Alege o țară</h3>
+          <p id="wm-cap">Atinge harta sau apasă „Țară surpriză".</p>
+          <ul class="wm-facts" id="wm-facts"></ul>
+          <div class="wm-actions"><button class="btn" id="wm-rand" type="button">Țară surpriză</button><button class="btn ghost" id="wm-play" type="button">Joacă Capitale</button></div>
+        </aside>
+      </div>
+      <div class="hp-filters" id="wm-views" role="group" aria-label="Zonă de pe hartă"></div>
     </section>
 
     <div class="atlas-heading" id="atlas-games"><h2>Alege următoarea aventură</h2><p>Explorează în ritmul tău.</p></div>
@@ -3070,7 +3086,75 @@
         }
       } catch (e) {}
     }
-    homeQuiz(); homeFact(false);
+    homeQuiz(); homeFact(false); wmWatch();
+  }
+
+
+  // ---------- harta interactivă de pe prima pagină ----------
+  var wmInit = false, wmSel = null, wmVB = [0, 0, 1000, 520], wmAnim = 0, wmSvg = null, wmData = null;
+  var WM_K = { E: 'Europa', A: 'Asia', F: 'Africa', N: 'America de Nord și Centrală', S: 'America de Sud', O: 'Australia și Oceania' };
+  function wmFmt(n, d) { return n.toLocaleString('ro-RO', { maximumFractionDigits: d || 0 }); }
+  function wmShow(cc) {
+    var x = BYC[cc]; if (!x) return;
+    wmSel = cc;
+    Array.prototype.forEach.call(wmSvg.querySelectorAll('path'), function (p) { p.classList.toggle('sel', p.getAttribute('data-c') === cc); });
+    var f = $('wm-flag'); f.hidden = false; f.src = 'steaguri/' + cc.toLowerCase() + '.svg';
+    $('wm-name').textContent = x.n;
+    $('wm-cap').textContent = x.c ? 'Capitala: ' + x.c : 'Nu are o capitală recunoscută în joc.';
+    var ul = $('wm-facts'); ul.textContent = '';
+    [WM_K[x.k], 'Suprafață: ' + wmFmt(x.a) + ' km²', 'Populație: ' + wmFmt(x.p, x.p < 10 ? 1 : 0) + ' mil.', knownList().indexOf(cc) !== -1 ? 'Descoperită de tine ✓' : 'Încă nedescoperită'].forEach(function (t) {
+      var li = document.createElement('li'); li.textContent = t; ul.appendChild(li);
+    });
+  }
+  function wmGo(vb) {
+    cancelAnimationFrame(wmAnim);
+    var from = wmVB.slice(), t0 = null, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var k = reduce ? 1 : Math.min(1, (t - t0) / 650), e = 1 - Math.pow(1 - k, 3);
+      wmVB = from.map(function (v, i) { return v + (vb[i] - v) * e; });
+      wmSvg.setAttribute('viewBox', wmVB.join(' '));
+      if (k < 1) wmAnim = requestAnimationFrame(step);
+    }
+    wmAnim = requestAnimationFrame(step);
+  }
+  function wmBuild(d) {
+    wmData = d; var NS = 'http://www.w3.org/2000/svg', known = knownList();
+    var box = $('wm-map'); box.textContent = '';
+    wmSvg = document.createElementNS(NS, 'svg'); wmSvg.setAttribute('viewBox', '0 0 ' + d.w + ' ' + d.h);
+    wmSvg.setAttribute('class', 'wm-svg'); wmSvg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    d.shapes.forEach(function (sh) {
+      var p = document.createElementNS(NS, 'path'); p.setAttribute('d', sh.d); p.setAttribute('data-c', sh.c);
+      p.setAttribute('class', 'wm-p' + (known.indexOf(sh.c) !== -1 ? ' got' : ''));
+      p.addEventListener('mouseenter', function () { wmShow(sh.c); });
+      p.addEventListener('click', function () { wmShow(sh.c); });
+      wmSvg.appendChild(p);
+    });
+    box.appendChild(wmSvg);
+    var vw = $('wm-views'); vw.textContent = '';
+    [['all', 'Toată lumea']].concat(Object.keys(WM_K).map(function (k) { return [k, WM_K[k].split(' și ')[0]]; })).forEach(function (v) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = v[1];
+      b.addEventListener('click', function () { wmGo(v[0] === 'all' ? [0, 0, d.w, d.h] : d.views[v[0]]); });
+      vw.appendChild(b);
+    });
+  }
+  function wmStart() {
+    if (wmInit) return; wmInit = true;
+    loadMap('lume').then(function (d) {
+      wmBuild(d);
+      $('wm-rand').addEventListener('click', function () {
+        var pool = d.shapes.filter(function (s) { return BYC[s.c]; }), s = pool[Math.floor(Math.random() * pool.length)];
+        wmGo(d.views[s.k] || [0, 0, d.w, d.h]); wmShow(s.c);
+      });
+      $('wm-play').addEventListener('click', function () { openCont('capitale'); });
+    }).catch(function () { $('wm-map').textContent = 'Harta nu a putut fi încărcată.'; });
+  }
+  function wmWatch() {
+    var el = $('hp-world'); if (!el) return;
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); wmStart(); } }, { rootMargin: '300px' });
+      io.observe(el);
+    } else wmStart();
   }
 
   function renderHome() {
@@ -3140,7 +3224,7 @@
       host.appendChild(b);
     });
     renderStrip(); accUI();
-    try { homeExtras(); } catch (er) {}
+    try { homeExtras(); if (wmSvg && wmData) wmBuild(wmData); } catch (er) {}
     $('show-boards').hidden = !ENABLED;
     show('home');
     showAd('home');
