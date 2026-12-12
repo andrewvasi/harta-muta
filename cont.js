@@ -84,7 +84,10 @@
     try { var rl = st.user && st.user.user_metadata && st.user.user_metadata.role; if (rl) lsSet('hm-role', rl); } catch (e) {}
     if (ev === 'PASSWORD_RECOVERY') st.recovery = true;
     if (!session) { st.profile = null; }
-    if (ev === 'SIGNED_OUT') { wipeLocal(st.keepLocal); st.keepLocal = false; }
+    // Progresul local se șterge doar la ieșirea cerută de utilizator. La o deconectare involuntară
+    // (sesiune expirată, „deconectare peste tot” de pe alt dispozitiv) poate exista progres nesalvat;
+    // îl păstrăm, iar hm-owner împiedică amestecarea lui cu alt cont.
+    if (ev === 'SIGNED_OUT') { if (st.userOut) wipeLocal(st.keepLocal); st.keepLocal = false; st.userOut = false; }
     emit();
     if (session && (ev === 'INITIAL_SESSION' || ev === 'SIGNED_IN')) setTimeout(sync, 0);
   }
@@ -108,12 +111,14 @@
   }
 
   // ---- sincronizare ----
+  var PROFILE_COLS = 'id,username,public,xp,badges,bests,streak,extras,created_at,is_admin';
+  function role() { var r = st.user && st.user.user_metadata && st.user.user_metadata.role; return r === 'profesor' ? 'profesor' : 'elev'; }
   function pull() {
-    return st.sb.from('profiles').select('*').eq('id', st.user.id).maybeSingle().then(function (r) {
+    return st.sb.from('profiles').select(PROFILE_COLS).eq('id', st.user.id).maybeSingle().then(function (r) {
       if (r.error) throw r.error;
       if (r.data) return r.data;
       return new Promise(function (ok) { setTimeout(ok, 900); }).then(function () {
-        return st.sb.from('profiles').select('*').eq('id', st.user.id).maybeSingle().then(function (r2) { if (r2.error) throw r2.error; return r2.data; });
+        return st.sb.from('profiles').select(PROFILE_COLS).eq('id', st.user.id).maybeSingle().then(function (r2) { if (r2.error) throw r2.error; return r2.data; });
       });
     });
   }
@@ -126,15 +131,8 @@
     st.syncing = true; emit();
     return pull().then(function (p) {
       if (!p) throw new Error('profil lipsă');
+      p.account_type = role();   // sursa unică: user_metadata.role (trigger-ul din baza de date sincronizează profilul)
       st.profile = p;
-      // tipul contului (elev/profesor) din profil urmează alegerea făcută la înregistrare
-      try {
-        var rl = st.user.user_metadata && st.user.user_metadata.role;
-        if ((rl === 'elev' || rl === 'profesor') && p.account_type && p.account_type !== rl) {
-          p.account_type = rl;
-          st.sb.from('profiles').update({ account_type: rl }).eq('id', st.user.id).then(function () {}, function () {});
-        }
-      } catch (e) {}
       try { if (p && p.is_admin) lsSet('hm-admin', '1'); else localStorage.removeItem('hm-admin'); } catch (e) {}
       var owner = lsGet('hm-owner');
       if (owner && owner !== st.user.id) wipeLocal(false);   // progres rămas de la alt cont: nu se amestecă
@@ -178,7 +176,8 @@
 
   var api = {
     load: load,
-    state: function () { return { user: st.user, profile: st.profile, syncing: st.syncing, error: st.error, recovery: st.recovery, last: st.last }; },
+    state: function () { if (st.profile) st.profile.account_type = role(); return { user: st.user, profile: st.profile, syncing: st.syncing, error: st.error, recovery: st.recovery, last: st.last }; },
+    merge: merge,   // funcție pură, expusă pentru teste
     onChange: function (f) { st.subs.push(f); },
     sync: sync,
     ro: ro,
@@ -200,13 +199,13 @@
       // întâi salvăm în cloud ultimul progres, apoi ieșim (handler-ul curăță progresul local)
       return load().then(function (sb) {
         var flush = (st.user && !st.syncing) ? push(collect()).catch(function () {}) : Promise.resolve();
-        return flush.then(function () { return sb.auth.signOut(); });
+        return flush.then(function () { st.userOut = true; return sb.auth.signOut(); });
       }).then(function () { st.user = null; st.profile = null; emit(); });
     },
     deleteAccount: function () {
       return load().then(function (sb) { return sb.rpc('delete_my_account'); })
         .then(function (r) { if (r.error) throw r.error; return load(); })
-        .then(function (sb) { st.keepLocal = true; return sb.auth.signOut({ scope: 'local' }); })
+        .then(function (sb) { st.keepLocal = true; st.userOut = true; return sb.auth.signOut({ scope: 'local' }); })
         .then(function () { st.user = null; st.profile = null; emit(); });
     },
     reset: function (email) {

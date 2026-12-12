@@ -111,9 +111,6 @@
   a.brand:hover h1 { color: var(--accent); }
   .brand svg { width: 64px; height: 64px; flex: none; color: var(--ink); }
   .brand h1 { font-size: clamp(2.5rem, 8vw, 4.2rem); font-weight: 700; letter-spacing: -0.02em; }
-  .coords { font: 500 0.8rem var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin-top: 6px; }
-  .lead { max-width: 52ch; color: var(--ink-soft); font-size: 1.1rem; }
-  .lead strong { color: var(--ink); font-weight: 600; }
 
   /* Bară de stare și selector de zonă */
   .status { display: flex; align-items: center; justify-content: space-between; gap: 12px 18px; flex-wrap: wrap; }
@@ -121,7 +118,6 @@
   .chip { border: 1.5px solid var(--ink); background: var(--paper); border-radius: 6px; padding: 0.35rem 0.8rem; font: 500 0.85rem var(--f-mono); cursor: pointer; }
   .chip[aria-pressed="false"] { color: var(--ink-soft); border-color: var(--rule-strong); }
   .zone { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .zone-label { font: 500 0.78rem var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
   .seg { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 6px; overflow: hidden; background: var(--paper); }
   .seg input { position: absolute; opacity: 0; pointer-events: none; }
   .seg label { padding: 0.45rem 1rem; cursor: pointer; font-weight: 600; }
@@ -145,10 +141,6 @@
   .tile .sample { font: 500 0.95rem var(--f-mono); color: var(--ink); border-top: 1px dashed var(--rule-strong); padding-top: 10px; }
   .tile .record { font: 500 0.78rem var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
   .note { font: 400 0.85rem var(--f-mono); color: var(--ink-soft); }
-
-  /* Insigne */
-  .badges-box { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 8px; padding: 0; }
-  .badges-box summary { cursor: pointer; padding: 14px 18px; font: 500 0.9rem var(--f-mono); letter-spacing: 0.04em; }
   .badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 10px; padding: 0 18px 18px; }
   .badge { display: grid; gap: 2px; padding: 10px 12px; border: 1.5px dashed var(--rule-strong); border-radius: 6px; color: var(--ink-soft); min-width: 0; }
   .badge strong { font-family: var(--f-display); font-size: 1.05rem; }
@@ -193,7 +185,6 @@
   .fb-text.good { color: var(--good); }
   .fb-text.bad { color: var(--bad); }
   .fact { border-left: 4px solid var(--accent); padding: 4px 0 4px 14px; color: var(--ink); animation: fade 0.3s ease; }
-  .fact-k { font: 500 0.78rem var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-right: 6px; }
   .btn {
     border: 0; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
     padding: 0.75rem 1.3rem; font-weight: 700; cursor: pointer;
@@ -282,11 +273,6 @@
   .tbar b { position: absolute; inset: 0; display: grid; place-items: center; font: 700 0.75rem var(--f-mono); color: var(--ink); mix-blend-mode: normal; }
   .col-list { display: grid; gap: 10px; }
   .col-list h3 { margin: 14px 0 0; font: 700 1.1rem var(--f-display); }
-  .col-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 10px; }
-  .col-grid li { display: grid; gap: 4px; justify-items: center; text-align: center; font: 600 0.8rem/1.2 var(--f-body); overflow-wrap: anywhere; }
-  .col-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--paper); }
-  .col-grid li.lock img { filter: grayscale(1) contrast(0.6) brightness(1.1); opacity: 0.3; }
-  .col-grid li.lock span { color: var(--ink-soft); }
   /* Nivele */
   .xp { flex: 1 1 100%; display: grid; gap: 6px; }
   .xp-text { font: 500 0.85rem var(--f-mono); }
@@ -383,7 +369,6 @@
   .hello .mascot { width: 92px; height: 92px; flex: none; }
   .hello p { position: relative; background: var(--paper); border: 2px solid var(--rule); border-bottom-width: 4px; border-radius: 18px; padding: 0.8rem 1.1rem; font-weight: 800; font-size: 1.05rem; animation: rise 0.4s ease both; }
   .hello p::before { content: ''; position: absolute; left: -10px; top: 50%; width: 16px; height: 16px; background: var(--paper); border-left: 2px solid var(--rule); border-bottom: 2px solid var(--rule); transform: translateY(-50%) rotate(45deg); }
-  .lead { max-width: none; color: var(--ink-soft); font-size: 1rem; }
 
   /* Progres: nivel, serie, insigne */
   .strip { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
@@ -396,7 +381,6 @@
   .badge.locked { border: 2px dashed var(--rule-strong); background: transparent; color: var(--ink-soft); }
   .strip:not(.all) .badge.locked { display: none; }
   .zone { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .zone-label { font: 800 0.8rem var(--f-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
   .seg { display: inline-flex; border: 2px solid var(--rule); border-bottom-width: 4px; border-radius: 14px; overflow: hidden; background: var(--paper); }
   .seg label { padding: 0.5rem 1.1rem; font-weight: 800; }
   .seg input + label + input + label { border-left: 2px solid var(--rule); }
@@ -498,8 +482,6 @@
   .submit label, .board-msg { font: 800 0.8rem var(--f-body); letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); }
   .duel-code { font: 900 clamp(2.4rem, 11vw, 3.6rem)/1 var(--f-display); color: var(--blue-d); letter-spacing: 0.12em; }
   .duel-players li { border-left: 4px solid var(--btn); font: 800 1rem var(--f-body); }
-  .col-grid img { border: 2px solid var(--rule); border-radius: 10px; }
-  .col-grid li { font-weight: 800; }
   .col-list h3 { font-weight: 900; }
   .badges-box, .mapbox { border: 2px solid var(--rule); border-radius: 18px; box-shadow: none; }
   .mapbox { background: var(--water); }
@@ -582,30 +564,21 @@
   .scene .cl { fill: var(--cloud); opacity: 0.95; animation: cloud 38s linear infinite; }
   .scene .cl.c2 { animation-duration: 54s; animation-delay: -20s; opacity: 0.8; }
   .scene .ly { transition: transform 0.25s ease-out; transform: translateX(calc(var(--px, 0) * var(--k, 1) * 1px)); }
-  .scene .l1 { --k: 6; } .scene .l2 { --k: 12; } .scene .l3 { --k: 20; }
-  .scene .m1 { fill: var(--mt1); } .scene .m2 { fill: var(--mt2); } .scene .m3 { fill: var(--mt3); } .scene .snow { fill: var(--snowc); }
+  .scene .l1 { --k: 6; } .scene .l2 { --k: 12; }
   @keyframes cloud { 0% { transform: translateX(-260px); } 100% { transform: translateX(980px); } }
   @keyframes sunpulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
   .tile { transition: transform 0.15s ease, border-color 0.12s ease; }
   @media (hover: hover) { .tile:hover:not(:disabled) { transform: translateY(-4px) rotate(-0.6deg); } .tile:nth-child(even):hover:not(:disabled) { transform: translateY(-4px) rotate(0.6deg); } }
   @media (prefers-reduced-motion: reduce) { .scene .cl, .scene .sun, .pinring { animation: none; } .scene .ly { transition: none; } }
-
-/* Atlas: home-only visual refresh, preserves existing game controls. */
-#home .atlas-intro{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:18px;padding:clamp(22px,4vw,36px);border-radius:26px;background:#123d3b;color:#f7fff9;overflow:hidden;position:relative}
-#home .atlas-intro h2{font-size:clamp(2rem,5vw,3.5rem);line-height:1.02;letter-spacing:-.04em;margin:8px 0 14px;color:#fff}
-#home .atlas-intro p{max-width:43ch;color:#d4ede2;font-size:1rem}
-#home .atlas-intro .atlas-eyebrow{font-size:.72rem;font-weight:900;letter-spacing:.13em;color:#a6e2c7}
-.atlas-globe{width:100%;max-width:240px;justify-self:center;filter:drop-shadow(0 10px 24px #092b2860)}
-.atlas-cta{display:inline-block;margin-top:18px;padding:11px 17px;border-radius:12px;background:#f4cd78;color:#143936;font-weight:900;text-decoration:none}
 .atlas-paths[hidden]{display:none}
 .atlas-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .atlas-paths a{position:relative;display:grid;gap:5px;padding:18px;border-radius:18px;background:var(--paper);border:1px solid var(--rule-strong);color:var(--ink);text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}
 .atlas-paths a:hover{transform:translateY(-3px);box-shadow:0 8px 20px #123d3b16}
-.atlas-paths strong{font-size:1.2rem}.atlas-paths small{color:var(--ink-soft);line-height:1.35}.atlas-icon{font-size:1.7rem}.atlas-arrow{position:absolute;right:14px;top:14px;color:var(--ink-soft)}
+.atlas-paths strong{font-size:1.2rem}.atlas-paths small{color:var(--ink-soft);line-height:1.35}
 .atlas-heading{display:grid;gap:4px;scroll-margin-top:16px}.atlas-heading h2{font-size:1.35rem}.atlas-heading p{color:var(--ink-soft);font-size:.9rem}
 #home .scene{height:clamp(82px,13vw,120px)}#home .hello{margin-top:-10px}#home .tile:not(.daily){border-radius:18px;min-height:145px}#home .tile:not(.daily):hover{box-shadow:0 8px 18px #123d3b15}
 @media(min-width:800px){#home #tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){#home .atlas-intro{grid-template-columns:1fr}.atlas-globe{display:none}.atlas-paths{grid-template-columns:1fr}.atlas-paths a{grid-template-columns:auto 1fr;column-gap:12px;padding:14px}.atlas-icon{grid-row:span 2}.atlas-paths small{grid-column:2}.atlas-arrow{right:12px}}
+@media(max-width:600px){.atlas-paths{grid-template-columns:1fr}.atlas-paths a{grid-template-columns:auto 1fr;column-gap:12px;padding:14px}.atlas-paths small{grid-column:2}}
 @media(prefers-reduced-motion:reduce){.atlas-paths a{transition:none}.atlas-paths a:hover{transform:none}}
 
   /* Inimi pentru modul 3 vieți */
@@ -670,7 +643,6 @@
     /* celelalte ecrane */
     #boards, #cont, #duel, #col { max-width: 1100px; }
     #cont .tiles, #cont-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .col-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)) !important; }
     #end { max-width: 860px; }
   }
   @media (min-width: 1400px) { #home #tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } .wrap { max-width: 1360px; } .feedback { padding-left: max(16px, calc((100vw - 1360px) / 2 + 20px)); padding-right: max(16px, calc((100vw - 1360px) / 2 + 20px)); } }
@@ -713,7 +685,6 @@
   /* Informare discretă despre livrarea e-mailurilor automate */
   .mail-hint { display: flex; gap: 0.65rem; align-items: flex-start; margin: 0.25rem 0; padding: 0.75rem 0.9rem; border: 1.5px solid var(--rule-strong); border-radius: 12px; background: color-mix(in srgb, var(--blue) 7%, var(--paper)); color: var(--ink-soft); font-size: 0.9rem; line-height: 1.45; }
   .mail-hint strong { color: var(--ink); }
-  .mail-hint .mail-hint-icon { flex: none; font-size: 1.05rem; line-height: 1.3; }
 </style>
 <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/karla-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -1161,6 +1132,7 @@
 <button class="to-top" id="to-top" type="button" aria-label="Înapoi sus" hidden>↑</button>
 
 <script src="catalog.js?v=1796292620"></script>
+<script src="tari.js?v=20261212"></script>
 <script src="cont.js?v=20261204a"></script>
 <script>
 (function () {
@@ -1180,202 +1152,7 @@
   var CONT_ORDER = ['E', 'A', 'F', 'N', 'S', 'O'];
 
   // nume, capitală (null = nu apare la Capitale), continent, suprafață (km²), populație (mil.), ambiguu între continente, cod ISO
-  var RAW = [
-    ["Afganistan","Kabul","A",652230,43.8,0,"AFG"],
-    ["Albania","Tirana","E",28748,2.3,0,"ALB"],
-    ["Algeria","Alger","F",2381741,47.4,0,"DZA"],
-    ["Andorra","Andorra la Vella","E",468,0.08,0,"AND"],
-    ["Angola","Luanda","F",1246700,39,0,"AGO"],
-    ["Antigua și Barbuda","Saint John's","N",442,0.09,0,"ATG"],
-    ["Argentina","Buenos Aires","S",2780400,45.9,0,"ARG"],
-    ["Armenia","Erevan","A",29743,3.1,1,"ARM"],
-    ["Australia","Canberra","O",7741220,27.6,0,"AUS"],
-    ["Austria","Viena","E",83871,9.2,0,"AUT"],
-    ["Azerbaidjan","Baku","A",86600,10.2,1,"AZE"],
-    ["Bahamas","Nassau","N",13943,0.4,0,"BHS"],
-    ["Bahrain","Manama","A",765,1.6,0,"BHR"],
-    ["Bangladesh","Dhaka","A",147570,175.7,0,"BGD"],
-    ["Barbados","Bridgetown","N",430,0.28,0,"BRB"],
-    ["Belarus","Minsk","E",207600,9.1,0,"BLR"],
-    ["Belgia","Bruxelles","E",30528,11.9,0,"BEL"],
-    ["Belize","Belmopan","N",22966,0.42,0,"BLZ"],
-    ["Benin",null,"F",112622,14.8,0,"BEN"],
-    ["Bhutan","Thimphu","A",38394,0.8,0,"BTN"],
-    ["Bolivia",null,"S",1098581,12.6,0,"BOL"],
-    ["Bosnia și Herțegovina","Sarajevo","E",51209,3.1,0,"BIH"],
-    ["Botswana","Gaborone","F",582000,2.6,0,"BWA"],
-    ["Brazilia","Brasília","S",8515767,212.8,0,"BRA"],
-    ["Brunei","Bandar Seri Begawan","A",5765,0.47,0,"BRN"],
-    ["Bulgaria","Sofia","E",110879,6.4,0,"BGR"],
-    ["Burkina Faso","Ouagadougou","F",272967,24.1,0,"BFA"],
-    ["Burundi",null,"F",27834,14.4,0,"BDI"],
-    ["Cambodgia","Phnom Penh","A",181035,17.8,0,"KHM"],
-    ["Camerun","Yaoundé","F",475442,29.9,0,"CMR"],
-    ["Canada","Ottawa","N",9984670,41.7,0,"CAN"],
-    ["Capul Verde","Praia","F",4033,0.53,0,"CPV"],
-    ["Republica Centrafricană","Bangui","F",622984,5.5,0,"CAF"],
-    ["Ciad","N'Djamena","F",1284000,21,0,"TCD"],
-    ["Chile","Santiago","S",756102,19.9,0,"CHL"],
-    ["China","Beijing","A",9596960,1406.6,0,"CHN"],
-    ["Columbia","Bogotá","S",1141748,53.4,0,"COL"],
-    ["Comore","Moroni","F",1862,0.88,0,"COM"],
-    ["Costa Rica","San José","N",51100,5.2,0,"CRI"],
-    ["Croația","Zagreb","E",56594,3.9,0,"HRV"],
-    ["Cuba","Havana","N",109884,10.9,0,"CUB"],
-    ["Cipru","Nicosia","E",9251,1.4,1,"CYP"],
-    ["Cehia","Praga","E",78865,10.9,0,"CZE"],
-    ["Danemarca","Copenhaga","E",43094,6,0,"DNK"],
-    ["Djibouti","Djibouti","F",23200,1.2,0,"DJI"],
-    ["Dominica","Roseau","N",751,0.07,0,"DMA"],
-    ["Republica Dominicană","Santo Domingo","N",48671,11.5,0,"DOM"],
-    ["R.D. Congo","Kinshasa","F",2344858,112.8,0,"COD"],
-    ["Ecuador","Quito","S",276841,18.3,0,"ECU"],
-    ["Egipt","Cairo","F",1002450,118.4,0,"EGY"],
-    ["El Salvador","San Salvador","N",21041,6.4,0,"SLV"],
-    ["Guineea Ecuatorială","Malabo","F",28051,1.9,0,"GNQ"],
-    ["Eritreea","Asmara","F",117600,3.6,0,"ERI"],
-    ["Estonia","Tallinn","E",45227,1.4,0,"EST"],
-    ["Eswatini",null,"F",17364,1.3,0,"SWZ"],
-    ["Etiopia","Addis Abeba","F",1104300,135.5,0,"ETH"],
-    ["Fiji","Suva","O",18272,0.93,0,"FJI"],
-    ["Finlanda","Helsinki","E",338424,5.6,0,"FIN"],
-    ["Franța","Paris","E",551695,68.7,0,"FRA"],
-    ["Gabon","Libreville","F",267668,2.6,0,"GAB"],
-    ["Gambia","Banjul","F",10689,2.8,0,"GMB"],
-    ["Georgia","Tbilisi","A",69700,3.9,1,"GEO"],
-    ["Germania","Berlin","E",357114,83.5,0,"DEU"],
-    ["Ghana","Accra","F",238533,35.1,0,"GHA"],
-    ["Grecia","Atena","E",131990,10.4,0,"GRC"],
-    ["Grenada","Saint George's","N",344,0.12,0,"GRD"],
-    ["Guatemala","Ciudad de Guatemala","N",108889,18.7,0,"GTM"],
-    ["Guineea","Conakry","F",245857,15.1,0,"GIN"],
-    ["Guineea-Bissau","Bissau","F",36125,2.2,0,"GNB"],
-    ["Guyana","Georgetown","S",214969,0.84,0,"GUY"],
-    ["Haiti","Port-au-Prince","N",27750,11.9,0,"HTI"],
-    ["Honduras","Tegucigalpa","N",112492,11,0,"HND"],
-    ["Ungaria","Budapesta","E",93028,9.5,0,"HUN"],
-    ["Islanda","Reykjavík","E",103000,0.39,0,"ISL"],
-    ["India","New Delhi","A",3287590,1463.9,0,"IND"],
-    ["Indonezia","Jakarta","A",1904569,285.7,0,"IDN"],
-    ["Iran","Teheran","A",1648195,92.4,0,"IRN"],
-    ["Irak","Bagdad","A",438317,47,0,"IRQ"],
-    ["Irlanda","Dublin","E",70273,5.5,0,"IRL"],
-    ["Israel",null,"A",20770,10.1,0,"ISR"],
-    ["Italia","Roma","E",301336,58.9,0,"ITA"],
-    ["Coasta de Fildeș",null,"F",322463,32.7,0,"CIV"],
-    ["Jamaica","Kingston","N",10991,2.8,0,"JAM"],
-    ["Japonia","Tokyo","A",377930,123.4,0,"JPN"],
-    ["Iordania","Amman","A",89342,11.5,0,"JOR"],
-    ["Kazahstan","Astana","A",2724900,20.8,1,"KAZ"],
-    ["Kenya","Nairobi","F",580367,57.5,0,"KEN"],
-    ["Kiribati",null,"O",811,0.14,0,"KIR"],
-    ["Kuweit","Kuweit","A",17818,4.9,0,"KWT"],
-    ["Kârgâzstan","Bișkek","A",199951,7.3,0,"KGZ"],
-    ["Laos","Vientiane","A",236800,7.9,0,"LAO"],
-    ["Letonia","Riga","E",64559,1.8,0,"LVA"],
-    ["Liban","Beirut","A",10452,5.8,0,"LBN"],
-    ["Lesotho","Maseru","F",30355,2.4,0,"LSO"],
-    ["Liberia","Monrovia","F",111369,5.7,0,"LBR"],
-    ["Libia","Tripoli","F",1759540,7.5,0,"LBY"],
-    ["Liechtenstein","Vaduz","E",160,0.04,0,"LIE"],
-    ["Lituania","Vilnius","E",65300,2.9,0,"LTU"],
-    ["Luxemburg","Luxemburg","E",2586,0.69,0,"LUX"],
-    ["Madagascar","Antananarivo","F",587041,32.7,0,"MDG"],
-    ["Malawi","Lilongwe","F",118484,22.2,0,"MWI"],
-    ["Malaysia","Kuala Lumpur","A",330803,36,0,"MYS"],
-    ["Maldive","Malé","A",300,0.53,0,"MDV"],
-    ["Mali","Bamako","F",1240192,25.2,0,"MLI"],
-    ["Malta","Valletta","E",316,0.58,0,"MLT"],
-    ["Insulele Marshall","Majuro","O",181,0.04,0,"MHL"],
-    ["Mauritania","Nouakchott","F",1030700,5.3,0,"MRT"],
-    ["Mauritius","Port Louis","F",2040,1.2,0,"MUS"],
-    ["Mexic","Ciudad de Mexico","N",1964375,131.9,0,"MEX"],
-    ["Micronezia","Palikir","O",702,0.11,0,"FSM"],
-    ["Republica Moldova","Chișinău","E",33846,2.4,0,"MDA"],
-    ["Monaco","Monaco","E",2,0.04,0,"MCO"],
-    ["Mongolia","Ulan Bator","A",1564110,3.6,0,"MNG"],
-    ["Muntenegru","Podgorica","E",13812,0.62,0,"MNE"],
-    ["Maroc","Rabat","F",446550,38.4,0,"MAR"],
-    ["Mozambic","Maputo","F",801590,35.6,0,"MOZ"],
-    ["Myanmar","Naypyidaw","A",676578,54.9,0,"MMR"],
-    ["Namibia","Windhoek","F",825615,3.1,0,"NAM"],
-    ["Nauru",null,"O",21,0.01,0,"NRU"],
-    ["Nepal","Kathmandu","A",147181,29.6,0,"NPL"],
-    ["Olanda","Amsterdam","E",41850,18.1,0,"NLD"],
-    ["Noua Zeelandă","Wellington","O",270467,5.3,0,"NZL"],
-    ["Nicaragua","Managua","N",130373,7,0,"NIC"],
-    ["Niger","Niamey","F",1267000,27.9,0,"NER"],
-    ["Nigeria","Abuja","F",923768,237.5,0,"NGA"],
-    ["Coreea de Nord","Phenian","A",120538,26.6,0,"PRK"],
-    ["Macedonia de Nord","Skopje","E",25713,1.8,0,"MKD"],
-    ["Norvegia","Oslo","E",323802,5.6,0,"NOR"],
-    ["Oman","Muscat","A",309500,5.5,0,"OMN"],
-    ["Pakistan","Islamabad","A",881912,255.2,0,"PAK"],
-    ["Palau","Ngerulmud","O",459,0.02,0,"PLW"],
-    ["Panama","Panama","N",75417,4.6,0,"PAN"],
-    ["Papua-Noua Guinee","Port Moresby","O",462840,10.8,0,"PNG"],
-    ["Paraguay","Asunción","S",406752,7,0,"PRY"],
-    ["Peru","Lima","S",1285216,34.6,0,"PER"],
-    ["Filipine","Manila","A",342353,116.8,0,"PHL"],
-    ["Polonia","Varșovia","E",312679,36.4,0,"POL"],
-    ["Portugalia","Lisabona","E",92090,10.8,0,"PRT"],
-    ["Qatar","Doha","A",11586,3,0,"QAT"],
-    ["Republica Congo","Brazzaville","F",342000,6.5,0,"COG"],
-    ["România","București","E",238391,19,0,"ROU"],
-    ["Rusia","Moscova","E",17098242,143.5,1,"RUS"],
-    ["Rwanda","Kigali","F",26338,14.6,0,"RWA"],
-    ["Saint Kitts și Nevis","Basseterre","N",261,0.05,0,"KNA"],
-    ["Sfânta Lucia","Castries","N",616,0.18,0,"LCA"],
-    ["Saint Vincent și Grenadinele","Kingstown","N",389,0.1,0,"VCT"],
-    ["Samoa","Apia","O",2842,0.22,0,"WSM"],
-    ["San Marino","San Marino","E",61,0.03,0,"SMR"],
-    ["Sao Tome și Principe","São Tomé","F",964,0.24,0,"STP"],
-    ["Arabia Saudită","Riad","A",2149690,37,0,"SAU"],
-    ["Senegal","Dakar","F",196722,18.9,0,"SEN"],
-    ["Serbia","Belgrad","E",88361,6.5,0,"SRB"],
-    ["Seychelles","Victoria","F",452,0.12,0,"SYC"],
-    ["Sierra Leone","Freetown","F",71740,8.8,0,"SLE"],
-    ["Singapore","Singapore","A",710,6.1,0,"SGP"],
-    ["Slovacia","Bratislava","E",49037,5.4,0,"SVK"],
-    ["Slovenia","Ljubljana","E",20273,2.1,0,"SVN"],
-    ["Insulele Solomon","Honiara","O",28896,0.84,0,"SLB"],
-    ["Somalia","Mogadiscio","F",637657,19.7,0,"SOM"],
-    ["Africa de Sud","Pretoria","F",1221037,64.7,0,"ZAF"],
-    ["Coreea de Sud","Seul","A",100210,51.7,0,"KOR"],
-    ["Sudanul de Sud","Juba","F",619745,12.2,0,"SSD"],
-    ["Spania","Madrid","E",505992,49.4,0,"ESP"],
-    ["Sri Lanka",null,"A",65610,21.8,0,"LKA"],
-    ["Sudan","Khartum","F",1861484,51.7,0,"SDN"],
-    ["Suriname","Paramaribo","S",163820,0.64,0,"SUR"],
-    ["Suedia","Stockholm","E",450295,10.6,0,"SWE"],
-    ["Elveția","Berna","E",41284,9.1,0,"CHE"],
-    ["Siria","Damasc","A",185180,25.6,0,"SYR"],
-    ["Tadjikistan","Dușanbe","A",143100,10.8,0,"TJK"],
-    ["Tanzania","Dodoma","F",945087,70.5,0,"TZA"],
-    ["Thailanda","Bangkok","A",513120,71.6,0,"THA"],
-    ["Timorul de Est","Dili","A",14874,1.4,0,"TLS"],
-    ["Togo","Lomé","F",56785,8.6,0,"TGO"],
-    ["Tonga","Nuku'alofa","O",747,0.1,0,"TON"],
-    ["Trinidad și Tobago","Port of Spain","N",5130,1.4,0,"TTO"],
-    ["Tunisia","Tunis","F",163610,12.3,0,"TUN"],
-    ["Turcia","Ankara","A",783562,85.9,1,"TUR"],
-    ["Turkmenistan","Așgabat","A",488100,7.6,0,"TKM"],
-    ["Tuvalu","Funafuti","O",26,0.01,0,"TUV"],
-    ["Uganda","Kampala","F",241550,51.4,0,"UGA"],
-    ["Ucraina","Kiev","E",603500,39,0,"UKR"],
-    ["Emiratele Arabe Unite","Abu Dhabi","A",83600,11.5,0,"ARE"],
-    ["Regatul Unit","Londra","E",242900,69.5,0,"GBR"],
-    ["SUA","Washington, D.C.","N",9833517,341.8,0,"USA"],
-    ["Uruguay","Montevideo","S",181034,3.4,0,"URY"],
-    ["Uzbekistan","Tașkent","A",447400,37.1,0,"UZB"],
-    ["Vanuatu","Port Vila","O",12189,0.34,0,"VUT"],
-    ["Vatican",null,"E",0,null,0,"VAT"],
-    ["Venezuela","Caracas","S",916445,28.5,0,"VEN"],
-    ["Vietnam","Hanoi","A",331212,101.6,0,"VNM"],
-    ["Yemen",null,"A",527968,41.8,0,"YEM"],
-    ["Zambia","Lusaka","F",752612,21.9,0,"ZMB"],
-    ["Zimbabwe","Harare","F",390757,17,0,"ZWE"]
-  ];
+  var RAW = window.HM_TARI;   // tari.js
   var COUNTRIES = RAW.map(function (r) {
     return { n: r[0], c: r[1], k: r[2], a: r[3], p: r[4], amb: !!r[5], cca: r[6] };
   });
@@ -2747,7 +2524,7 @@
   // ---------- obiectiv zilnic și „ce urmează" ----------
   var GOAL_N = 20;
   var NEXT_GAME = { capitale: 'steaguri', steaguri: 'continente', continente: 'vecini', vecini: 'compara', compara: 'viata', viata: 'capitale', judete: 'harta-judete', 'harta-judete': 'munti', munti: 'romania', romania: 'judete', harta: 'capitale' };
-  function goalDay() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function goalDay() { return todayStr(); }
   function goalGet() { var g = getJSON('hm-goal', {}); return g && g.date === goalDay() ? (g.n || 0) : 0; }
   function goalAdd(k) { setJSON('hm-goal', { date: goalDay(), n: goalGet() + k }); }
   function goalNode() {
@@ -2857,7 +2634,7 @@
           if (!confirm('Ștergi scorul lui ' + row.nume + ' (' + row.scor + ')?')) return;
           dx.disabled = true;
           window.HM_CONT.load().then(function (sb) { return sb.from('scoruri').delete().eq('id', row.id); })
-            .then(function (r) { if (r.error) throw r.error; li.remove(); }, function () { dx.disabled = false; alert('Nu am putut șterge. Rulează supabase-v7.sql în Supabase.'); });
+            .then(function (r) { if (r.error) throw r.error; li.remove(); }, function () { dx.disabled = false; alert('Nu am putut șterge. Verifică dacă supabase-complet.sql (partea v7) a fost rulat în Supabase.'); });
         });
         nm.appendChild(dx);
       }
@@ -2898,7 +2675,7 @@
     selectBoard(list[0][0]);
   }
 
-  // Filtrul de nume (se repetă și în baza de date, vezi supabase-v2.sql)
+  // Filtrul de nume (se repetă și în baza de date, vezi scoruri_guard în supabase-complet.sql)
   var BAD_LONG = ['pizda', 'muie', 'cacat', 'curva', 'fututi', 'sugi', 'hitler', 'nazist'];
   var BAD_TOKEN = ['pula', 'fut', 'cur'];
   function plainName(n) {
@@ -3346,7 +3123,7 @@
     drawFilters(); applyHomeFilters(); homeStats();
     $('ro-n1').textContent = COUNTIES.length + ' județe și orașele lor de reședință';
     $('ro-n2').textContent = MUNTI.length + ' masive din Carpați';
-    var d = getJSON('hm-geo-daily-v1:' + new Date().toISOString().slice(0, 10), {});
+    var d = getJSON('hm-geo-daily-v1:' + todayStr(), {});
     $('hm-status').textContent = d.status === 'done' ? 'Scorul tău de azi: ' + d.total + '/700 P' : d.status === 'started' ? 'Ai început deja încercarea de azi.' : 'Încă nejucată azi.';
     if (!homeExtrasInit) {
       homeExtrasInit = true;
@@ -3406,8 +3183,10 @@
   }
   function h3Countdown() {
     var el = $('h-cd'); if (!el) return;
-    var now = new Date(), next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
-    var s = Math.max(0, Math.floor((next - now.getTime()) / 1000));
+    // secunde până la miezul nopții, ora României (când se schimbă GeoExpediția)
+    // shortcut: greșește cu o oră doar între 00:00 și 03:00 în cele două nopți de schimbare a orei; suficient pentru o numărătoare afișată
+    var t = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Bucharest', hourCycle: 'h23', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date()).split(':');
+    var s = Math.max(0, 86400 - (+t[0] * 3600 + +t[1] * 60 + +t[2]));
     function two(n) { return (n < 10 ? '0' : '') + n; }
     el.textContent = two(Math.floor(s / 3600)) + ':' + two(Math.floor(s % 3600 / 60)) + ':' + two(s % 60);
     if (s === 0) { try { homeExtras(); } catch (e) {} }
@@ -3530,7 +3309,7 @@
     var host = $('tiles');
     host.textContent = '';
 
-    var dailyDate = new Date().toISOString().slice(0,10);
+    var dailyDate = todayStr();
     var daily = getJSON('hm-geo-daily-v1:'+dailyDate, {});
     var db = document.createElement('button');
     db.type = 'button'; db.className = 'tile daily';
@@ -4076,12 +3855,6 @@
   $('cont-back').addEventListener('click', renderHome);
   $('col-back').addEventListener('click', renderHome);
   $('hello-box').addEventListener('click', renderHello);
-  (function () {
-    var sc = $('scene'); if (!sc) return;
-    function move(x) { var r = sc.getBoundingClientRect(); if (r.width) sc.style.setProperty('--px', String(((x - r.left) / r.width - 0.5) * -1)); }
-    document.addEventListener('pointermove', function (e) { if (!REDUCED && !$('home').hidden) move(e.clientX); });
-    window.addEventListener('scroll', function () { if (!REDUCED) sc.style.setProperty('--py', String(window.scrollY)); }, { passive: true });
-  })();
   document.addEventListener('pointerdown', function (e) {
     var t = e.target.closest ? e.target.closest('.btn, .tile, .tab, .chip, .mbtn, .link, .seg label') : null;
     if (t && !t.disabled) sfx('tap');

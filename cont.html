@@ -140,9 +140,9 @@ function drawAccount() {
   show('account');
   $('identity').textContent = u.email || '';
   $('account-name').textContent = p.username || (u.user_metadata && u.user_metadata.username) || 'Jucător';
-  $('account-meta').textContent = (p.is_admin ? 'Fondator Hartopia' : p.account_type === 'profesor' ? 'Profesor' : 'Elev');
+  $('account-meta').textContent = (p.is_admin ? 'Fondator Hartopia' : (u.user_metadata && u.user_metadata.role) === 'profesor' ? 'Profesor' : 'Elev');
   $('sync-state').textContent = s.syncing ? 'Progresul se sincronizează…' : s.error ? 'Sincronizarea are o problemă: ' + s.error : 'Progresul și contul sunt conectate.';
-  var t = p.account_type || (u.user_metadata && u.user_metadata.role) || 'elev';
+  var t = (u.user_metadata && u.user_metadata.role) === 'profesor' ? 'profesor' : 'elev';
   document.querySelectorAll('input[name=type]').forEach(function (r) { r.checked = r.value === t; });
   activity();
 }
