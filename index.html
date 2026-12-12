@@ -980,6 +980,8 @@
         <a href="ghiduri/capitalele-europei/">Capitalele Europei</a>
         <a href="ghiduri/judetele-romaniei/">Județele României</a>
         <a href="ghiduri/muntii-romaniei/">Munții României</a>
+        <a href="ghiduri/regiunile-istorice-ale-romaniei/">Regiunile României</a>
+        <a href="ghiduri/raurile-romaniei/">Râurile României</a>
         <a href="ghiduri/cum-inveti-harta/">Cum înveți harta</a>
         <a href="educatie.html">Pentru clasă</a>
         <a href="ghiduri/">Toate ghidurile</a>
@@ -3168,7 +3170,7 @@
   function homeStats() {
     var row = $('stats-row'); row.textContent = '';
     var nGames = tileKeys().length;
-    [[nGames, 'jocuri și provocări'], [COUNTRIES.length, 'țări și teritorii în colecție'], [COUNTIES.length, 'județe cu reședințe'], [MUNTI.length, 'masive muntoase'], [7, 'ghiduri de învățat']].forEach(function (x) {
+    [[nGames, 'jocuri și provocări'], [COUNTRIES.length, 'țări și teritorii în colecție'], [COUNTIES.length, 'județe cu reședințe'], [MUNTI.length, 'masive muntoase'], [15, 'ghiduri de învățat']].forEach(function (x) {
       var li = document.createElement('li'), b = document.createElement('b'), sp = document.createElement('span');
       b.textContent = x[0]; sp.textContent = x[1]; li.appendChild(b); li.appendChild(sp); row.appendChild(li);
     });
