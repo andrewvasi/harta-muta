@@ -74,7 +74,6 @@ body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-event
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .27  0 0 0 0 .17  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
 .wrap, #play, #end, #cont, #acct, #boards, #duel, #col { position: relative; z-index: 1; }
 h1, h2, h3 { font-family: var(--f-display); font-weight: 800; letter-spacing: -0.01em; }
-.hand { font-family: var(--f-hand); font-weight: 700; }
 
 /* ---------- bara de sus ---------- */
 .topbar { background: color-mix(in srgb, var(--sea) 90%, transparent); border-bottom: 2px dashed var(--rule-strong); }
@@ -108,27 +107,8 @@ a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--ink); }
 #home .scene { height: clamp(86px, 13vw, 124px); filter: drop-shadow(0 4px 0 color-mix(in srgb, var(--ink) 16%, transparent)); }
 .scene .sun { fill: var(--sun); stroke: var(--ink); stroke-width: 2; }
 .scene .cl ellipse { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; }
-.scene .m1, .scene .m2, .scene .m3 { stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
-.scene .m1 { fill: #7FA79B; } .scene .m2 { fill: #4F8478; } .scene .m3 { fill: #2F5D56; }
-.scene .snow { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
-:root[data-theme="dark"] .scene .m1, :root:not([data-theme="light"]) .scene .m1 { }
 .hello p { background: var(--paper); border: 2px solid var(--ink); border-bottom-width: 2px; border-radius: 4px 14px 14px 14px; box-shadow: 3px 3px 0 var(--ink); font-family: var(--f-hand); font-size: 1.45rem; font-weight: 700; line-height: 1.15; }
 .hello p::before { border-left-color: var(--ink); border-bottom-color: var(--ink); background: var(--paper); }
-
-#home .atlas-intro { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 4px; box-shadow: 7px 7px 0 var(--ink); position: relative;
-  background-image: repeating-linear-gradient(0deg, transparent 0 27px, color-mix(in srgb, var(--blue) 18%, transparent) 27px 28px); }
-#home .atlas-intro::before { content: ''; position: absolute; top: -13px; left: 28px; width: 92px; height: 26px; background: color-mix(in srgb, var(--tape) 78%, transparent); transform: rotate(-3deg); clip-path: polygon(0 12%, 4% 0, 8% 14%, 12% 0, 100% 0, 96% 50%, 100% 100%, 8% 100%, 4% 86%, 0 100%, 3% 50%); }
-#home .atlas-intro h2 { color: var(--ink); font-family: var(--f-display); font-weight: 900; letter-spacing: -0.03em; }
-#home .atlas-intro p { color: var(--ink-soft); }
-#home .atlas-intro .atlas-eyebrow { font-family: var(--f-type); font-weight: 400; letter-spacing: 0.16em; color: var(--accent); }
-.atlas-cta { background: var(--accent); color: var(--accent-ink); border: 2px solid var(--ink); border-radius: 4px; box-shadow: 4px 4px 0 var(--ink); font-family: var(--f-body); letter-spacing: 0.05em; text-transform: uppercase; transform: rotate(-1deg); }
-.atlas-cta:hover { transform: rotate(0) translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
-.atlas-globe { filter: drop-shadow(5px 5px 0 color-mix(in srgb, var(--ink) 25%, transparent)); transform: rotate(6deg); }
-.atlas-globe circle:first-child { fill: #BCD8D3; stroke: var(--ink); stroke-width: 3; }
-.atlas-globe g:nth-of-type(1) { stroke: var(--ink); opacity: .5; }
-.atlas-globe g:nth-of-type(2) { fill: #E6B13A; stroke: var(--ink); stroke-width: 2; }
-.atlas-globe path[stroke-dasharray] { stroke: var(--accent); stroke-width: 4; }
-.atlas-globe circle[r="5"] { fill: var(--accent); stroke: var(--ink); stroke-width: 2; }
 
 .atlas-paths a { border: 2px solid var(--ink); border-radius: 3px; background: var(--paper); box-shadow: 4px 4px 0 var(--ink); }
 .atlas-paths a:nth-child(1) { transform: rotate(-0.8deg); } .atlas-paths a:nth-child(2) { transform: rotate(0.6deg); } .atlas-paths a:nth-child(3) { transform: rotate(-0.4deg); }
@@ -206,7 +186,6 @@ a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--ink); }
 .duel-code { font-family: var(--f-mono); font-weight: 400; color: var(--accent); border: 3px dashed var(--ink); border-radius: 4px; display: inline-block; padding: 0.1em 0.4em; transform: rotate(-1deg); }
 .duel-players li { border-left: 4px solid var(--accent); font-family: var(--f-body); }
 .acct-body .tabs button[aria-pressed=true] { background: var(--sun); color: var(--ink); }
-.col-grid img { border: 2px solid var(--ink); border-radius: 2px; box-shadow: 2px 2px 0 var(--ink); }
 
 /* ---------- insigne = ștampile ---------- */
 .badge { font-family: var(--f-mono); font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.78rem; border: 2px solid var(--accent); border-radius: 3px; background: transparent; color: var(--accent); transform: rotate(-2deg); box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px var(--accent); padding: 0.3rem 0.7rem; }
@@ -280,29 +259,14 @@ a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--ink); }
 }
 :root[data-theme="dark"] { --land: #6B5B3F; --land-dim: #3A2F20; --water: #1C373B; }
 :root[data-theme="dark"] .mp { stroke: #B9A687; }
-
-/* ===== Hartopia 2.0 – pagina principală ===== */
-.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
-.hero-cta .atlas-cta { margin-top: 0; cursor: pointer; font: inherit; font-weight: 800; text-decoration: none; display: inline-block; }
-.atlas-cta.ghost { background: var(--paper); color: var(--ink); }
-.atlas-globe path[stroke-dasharray] { stroke-dashoffset: 0; animation: route-dash 2.4s linear infinite; }
-.atlas-globe circle[r="5"] { animation: pin-pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes route-dash { to { stroke-dashoffset: -28; } }
 @keyframes pin-pulse { 50% { transform: scale(1.35); } }
-.hp-sec { display: grid; gap: 14px; }
-.hp-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.hp-card { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 4px; box-shadow: 5px 5px 0 var(--ink); padding: 20px; display: grid; gap: 12px; align-content: start; }
-.hp-card h2, .hp-card h3 { margin: 0; font-family: var(--f-display); font-weight: 900; letter-spacing: -0.02em; line-height: 1.15; }
-.hp-card p { margin: 0; color: var(--ink-soft); }
-.hp-eyebrow { font-family: var(--f-type); letter-spacing: 0.14em; font-size: 0.78rem; color: var(--accent) !important; }
 .hq-opts { display: grid; gap: 8px; }
 .hq-opts .opt { text-align: left; }
 .hq-opts .opt.ok { background: #CFE7D3; border-color: #2F7A45; }
 .hq-opts .opt.bad { background: #F3D2CC; border-color: #A33A2B; }
 .hq-fb { min-height: 1.4em; font-weight: 700; color: var(--ink) !important; }
 .hm-status { font-weight: 700; color: var(--ink) !important; }
-.hp-head h2 { margin: 0; font-family: var(--f-display); font-weight: 900; font-size: 1.7rem; }
-.hp-head p { margin: 2px 0 0; font-family: var(--f-hand); font-size: 1.25rem; color: var(--accent); }
 .hp-filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .hp-filters .chip { cursor: pointer; }
 .hp-filters .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
@@ -321,9 +285,6 @@ a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--ink); }
 .stats-row b { font-family: var(--f-display); font-size: 2rem; font-weight: 900; color: var(--accent); }
 .stats-row span { font-size: 0.85rem; color: var(--ink-soft); }
 .hp-teach { grid-template-columns: 1.4fr 1fr; align-items: center; gap: 20px; }
-.ht-actions { display: grid; gap: 10px; }
-.ht-actions .btn { text-align: center; text-decoration: none; }
-.foot-tag { text-align: center; margin: 4px 0 0; color: var(--ink-soft); font-size: 0.9rem; }
 .to-top { position: fixed; right: 16px; bottom: 16px; width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); font-size: 1.3rem; box-shadow: 3px 3px 0 var(--ink); cursor: pointer; z-index: 20; }
 .to-top[hidden] { display: none; }
 .rv-on .rv { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
@@ -335,7 +296,6 @@ a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--ink); }
   .stats-row li:last-child { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .atlas-globe path[stroke-dasharray], .atlas-globe circle[r="5"] { animation: none; }
   .rv-on .rv { opacity: 1; transform: none; transition: none; }
   .ro-card { transition: none; }
 }
@@ -357,16 +317,8 @@ a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--ink); }
 @media (max-width: 640px) {
   .avmenu { position: fixed; left: 12px; right: 12px; width: auto; max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; }
 }
-
-/* ===== Aspect: hero mai bogat, benzi de steaguri, ștampile ===== */
-#home .atlas-intro { grid-template-columns: 1.15fr 1fr; min-height: 330px; }
-.hero-art { position: relative; justify-self: center; width: min(100%, 380px); display: grid; place-items: center; }
-.hero-art .atlas-globe { max-width: 340px; width: 100%; animation: globe-float 7s ease-in-out infinite; }
 @keyframes globe-float { 50% { transform: rotate(3deg) translateY(-8px); } }
 .stamp { position: absolute; display: grid; place-items: center; text-align: center; width: 92px; height: 92px; border-radius: 50%; border: 3px double var(--accent); color: var(--accent); font: 800 0.8rem/1.15 var(--f-body); letter-spacing: 0.04em; text-transform: uppercase; background: color-mix(in srgb, var(--paper) 88%, transparent); box-shadow: 3px 3px 0 color-mix(in srgb, var(--ink) 30%, transparent); }
-.stamp.st1 { top: -4px; left: 0; transform: rotate(-12deg); }
-.stamp.st2 { bottom: 6px; right: -6px; transform: rotate(9deg); color: #2F6F94; border-color: #2F6F94; }
-.stamp.st3 { bottom: -2px; left: 8px; width: 78px; height: 78px; transform: rotate(6deg); color: #2F8F83; border-color: #2F8F83; }
 .flagband { overflow: hidden; border-block: 2px solid var(--ink); background: var(--paper); margin-inline: -4px; padding: 10px 0; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .flagtrack { display: flex; gap: 18px; width: max-content; animation: flags-run 60s linear infinite; }
 .flagtrack img { height: 36px; width: 54px; object-fit: cover; border: 1.5px solid var(--ink); border-radius: 2px; box-shadow: 2px 2px 0 color-mix(in srgb, var(--ink) 30%, transparent); }
@@ -378,9 +330,6 @@ a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--ink); }
 .tiles .tile:hover, .tiles .tile:focus-visible { transform: translate(-3px, -4px) rotate(-.6deg); }
 .atlas-heading h2, .hp-head h2 { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--sun, #E6B13A) 60%, transparent) 62%); display: inline; padding: 0 4px; }
 @media (max-width: 760px) {
-  #home .atlas-intro { grid-template-columns: 1fr; min-height: 0; }
-  .atlas-globe { display: block !important; }
-  .hero-art { width: min(80%, 260px); order: -1; }
   .stamp { width: 72px; height: 72px; font-size: 0.66rem; }
 }
 @media (prefers-reduced-motion: reduce) {

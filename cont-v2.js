@@ -1,7 +1,6 @@
 /* Hartopia account v2 helpers.
  * Additive compatibility layer: keeps Supabase Auth and existing user IDs.
- * This module intentionally does not replace HM_CONT until the migration and
- * the complete UI have been verified on a staging project.
+ * Used by cont.html next to HM_CONT (sign-in and progress sync stay in cont.js).
  */
 (function (w) {
   'use strict';
@@ -86,10 +85,8 @@
         return Promise.reject(new Error('Tip de cont invalid.'));
       }
       return client().then(function (sb) {
-        return sb.auth.updateUser({ data: { role: type } }).then(function (r) {
-          if (r.error) throw r.error;
-          return sb.from('profiles').update({ account_type: type }).eq('id', r.data.user.id);
-        });
+        // profilul se actualizează din baza de date (trigger-ul sync_profile_account_type)
+        return sb.auth.updateUser({ data: { role: type } });
       }).then(function (r) {
         if (r.error) throw r.error;
         return type;
