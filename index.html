@@ -716,94 +716,244 @@
   .mail-hint .mail-hint-icon { flex: none; font-size: 1.05rem; line-height: 1.3; }
 </style>
 <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/karla-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="colaj.css?v=1796481927">
+<link rel="stylesheet" href="acasa.css?v=20261212">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3270533371549072"
      crossorigin="anonymous"></script>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar">
-    <a class="brand" id="brand" href="./" aria-label="Hartopia, înapoi la meniu">
-      <h1 class="wm" aria-label="Hartopia"><span class="wm-a" aria-hidden="true">hart</span><svg class="wm-globe" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#1CB0F6" stroke="#1899D6" stroke-width="3"/><path d="M11 13c3-3 7-3 9-1s1 5-2 6-3 4-6 3-4-5-1-8zM24 22c3-1 6 0 7 3s-1 6-4 6-5-3-4-6z" fill="#58CC02"/><path d="M12 9c3 2 5 2 8 1" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span class="wm-b" aria-hidden="true">pia</span></h1>
+  <header class="topbar" id="topbar">
+    <a class="brand" id="brand" href="./" aria-label="Hartopia, prima pagină">
+      <span class="wm" aria-hidden="true"><span class="wm-a">hart</span><svg class="wm-globe" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#1CB0F6" stroke="#1899D6" stroke-width="3"/><path d="M11 13c3-3 7-3 9-1s1 5-2 6-3 4-6 3-4-5-1-8zM24 22c3-1 6 0 7 3s-1 6-4 6-5-3-4-6z" fill="#58CC02"/><path d="M12 9c3 2 5 2 8 1" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span class="wm-b">pia</span></span>
     </a>
+    <nav class="h-nav" id="h-nav" aria-label="Navigare principală">
+      <a href="#jocuri" data-go="jocuri">Jocuri</a>
+      <a href="#provocare" data-go="provocare">Provocarea zilei</a>
+      <a href="#exploreaza" data-go="exploreaza">Harta lumii</a>
+      <a href="#romania" data-go="romania">România</a>
+      <a href="ghiduri/">Ghiduri</a>
+      <a href="educatie.html">La clasă</a>
+    </nav>
     <div class="tools">
+      <div class="h-setwrap">
+        <button class="h-icon" id="h-set" type="button" aria-label="Setări de joc" aria-haspopup="true" aria-expanded="false" aria-controls="h-setmenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
+        <div class="h-setmenu" id="h-setmenu" hidden>
+          <p class="h-setmenu-h">Setări de joc</p>
+          <button class="chip" id="tmr" type="button" aria-pressed="false" title="Cronometru de 10 secunde pe întrebare, cu puncte de viteză">Cronometru: oprit</button>
+          <button class="chip" id="mus" type="button" aria-pressed="false">Muzică: oprită</button>
+          <button class="chip" id="snd" type="button" aria-pressed="true">Sunet: pornit</button>
+        </div>
+      </div>
       <div class="avwrap"><button class="av" id="av" type="button" aria-label="Contul meu" aria-haspopup="true" aria-expanded="false"></button><div class="avmenu" id="avmenu" hidden></div></div>
-      <button class="chip" id="tmr" type="button" aria-pressed="false" title="Cronometru de 10 secunde pe întrebare, cu puncte de viteză">Cronometru: oprit</button>
-      <button class="chip" id="mus" type="button" aria-pressed="false">Muzică: oprită</button>
-      <button class="chip" id="snd" type="button" aria-pressed="true">Sunet: pornit</button>
+      <button class="h-icon h-burger" id="h-burger" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="h-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path class="b1" d="M4 7h16"/><path class="b2" d="M4 12h16"/><path class="b3" d="M4 17h16"/></svg></button>
     </div>
-  </div>
+  </header>
 
   <canvas id="fx" aria-hidden="true"></canvas>
   <div class="toast" id="toast" role="status" hidden></div>
 
-  <!-- ECRAN: alegerea jocului -->
-  <main id="home" class="wrap" style="gap:22px">
-    <div class="scene" id="scene" aria-hidden="true">
-      <svg viewBox="0 0 800 200" preserveAspectRatio="xMidYMax slice">
-        <circle class="sun" cx="640" cy="62" r="34"/>
-        <g class="cl c1"><ellipse cx="150" cy="60" rx="46" ry="15"/><ellipse cx="180" cy="48" rx="30" ry="16"/><ellipse cx="124" cy="52" rx="24" ry="12"/></g>
-        <g class="cl c2"><ellipse cx="470" cy="36" rx="38" ry="12"/><ellipse cx="494" cy="27" rx="24" ry="13"/><ellipse cx="450" cy="30" rx="20" ry="10"/></g>
-        <g class="ly l1"><path class="m1" d="M-40,200 L90,86 L150,128 L250,52 L350,140 L440,78 L560,150 L650,96 L760,140 L840,90 L840,200Z"/><path class="snow" d="M250,52 L232,68 L246,64 L252,72 L262,62 L270,68Z M90,86 L76,98 L88,95 L94,102 L102,94Z M440,78 L424,92 L438,88 L444,96 L454,88Z M650,96 L636,108 L648,105 L654,112 L662,104Z"/></g>
-        <g class="ly l2"><path class="m2" d="M-40,200 L40,130 L120,170 L210,110 L300,168 L400,120 L500,172 L610,118 L710,170 L840,124 L840,200Z"/></g>
-        <g class="ly l3"><path class="m3" d="M-40,200 Q80,150 200,178 T440,176 T700,170 T840,176 L840,200Z"/></g>
-      </svg>
-    </div>
-    <div class="hello" id="hello-box" title="Atinge ca să schimbi mesajul"><span class="mascot-slot" data-size="92"></span><p id="hello"></p></div>
+  <!-- ECRAN: prima pagină -->
+  <main id="home">
 
-    <div class="atlas-intro"><div><p class="atlas-eyebrow">HARTOPIA • GEOGRAFIE PRIN JOC • GRATUIT</p><h2>Descoperă lumea.<br>Joacă. Învață.</h2><p>Hărți, capitale, steaguri și România, în jocuri scurte pe care le poți juca singur sau în duel cu un prieten. Fără cont, direct în browser.</p><div class="hero-cta"><button class="atlas-cta" id="hero-start" type="button">Începe explorarea</button><a class="atlas-cta ghost" href="#atlas-games">Descoperă jocurile</a></div></div><div class="hero-art"><svg class="atlas-globe" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="95" fill="#d5efdf" stroke="#90cbb8" stroke-width="2"/><g fill="none" stroke="#79aa9c" stroke-width="1.5"><ellipse cx="110" cy="110" rx="45" ry="95"/><ellipse cx="110" cy="110" rx="76" ry="95"/><path d="M15 110h190M30 60h160M30 160h160"/></g><g fill="#21846d"><path d="M44 50l27-14 32 9 9 16-18 17-11 24-19-3-7-21-19-9zM83 106l24 7 11 22-18 35-12 15-6-27-12-24zM124 44l31-5 36 27-8 19-25-3-9 19-24-9-11-25zM124 101l28 3 12 20-17 36-16-9-11-28zM166 152l23-6 13 14-8 16-26-3z"/></g><path d="M48 143Q106 24 179 110" fill="none" stroke="#e4a449" stroke-width="3" stroke-dasharray="5 6"/><circle cx="48" cy="143" r="5" fill="#f3b84e"/><circle cx="179" cy="110" r="5" fill="#f3b84e"/></svg><span class="stamp st1">194<br>țări</span><span class="stamp st2">fără cont<br>gratis</span><span class="stamp st3">în<br>română</span></div></div>
-        <div class="flagband" aria-hidden="true"><div class="flagtrack"><img src="steaguri/rou.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/fra.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/deu.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/ita.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/esp.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/gbr.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/usa.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/bra.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/jpn.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/can.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/aus.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/egy.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/ind.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/chn.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/mex.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/tur.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/zaf.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/arg.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/nor.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/grc.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/kor.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/ken.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/per.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/rou.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/fra.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/deu.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/ita.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/esp.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/gbr.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/usa.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/bra.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/jpn.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/can.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/aus.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/egy.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/ind.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/chn.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/mex.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/tur.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/zaf.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/arg.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/nor.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/grc.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/kor.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/ken.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/per.svg" alt="" width="54" height="36" loading="lazy"></div></div>
-    <div class="atlas-paths" id="atlas-paths" aria-label="Alege traseul tău"><a href="#atlas-games"><span class="atlas-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="#2F8F83" fill-opacity=".8"/><path d="M20.5 11.5l-3 7-6 2 3-7z" fill="#FFF7E8"/><circle cx="16" cy="16" r="1.4" fill="currentColor" stroke="none"/></svg></span><strong>Joacă</strong><small>Hărți, dueluri și provocări</small><span class="atlas-arrow" aria-hidden="true">↗</span></a><a href="educatie.html#topic"><span class="atlas-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h9a3 3 0 0 1 2 1 3 3 0 0 1 2-1h9v19h-9a3 3 0 0 0-2 1 3 3 0 0 0-2-1H5z" fill="#E6B13A" fill-opacity=".85"/><path d="M16 7v19"/></svg></span><strong>Învață</strong><small>Explicații și recapitulare</small><span class="atlas-arrow" aria-hidden="true">↗</span></a><a href="educatie.html"><span class="atlas-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="24" height="16" rx="1" fill="#2F6F94" fill-opacity=".8"/><path d="M8 12h9M8 16h6M9 26l2-4M23 26l-2-4M4 22h24"/></svg></span><strong>La clasă</strong><small>Tablă interactivă și fișe</small><span class="atlas-arrow" aria-hidden="true">↗</span></a></div>
-
-
-    <section class="hp-sec hp-two rv" id="hp-try" aria-label="Încearcă o întrebare">
-      <div class="hp-card" id="hp-quiz"><p class="hp-eyebrow">ÎNCEARCĂ ACUM</p><h3 id="hq-q">Se încarcă…</h3><div class="hq-opts" id="hq-opts"></div><p class="hq-fb" id="hq-fb" aria-live="polite"></p><button class="btn ghost" id="hq-next" type="button">Altă întrebare</button></div>
-      <div class="hp-card hp-mission" id="hp-mission"><p class="hp-eyebrow">MISIUNEA ZILEI</p><h3>Expediția de azi</h3><p>7 întrebări, 25 de secunde pentru fiecare răspuns și o singură încercare pe zi. Aceleași întrebări pentru toți jucătorii.</p><p class="hm-status" id="hm-status"></p><button class="btn" id="hm-go" type="button">Începe expediția</button></div>
+    <!-- 2. Hero -->
+    <section class="h-hero" aria-labelledby="h-hero-t">
+      <div class="h-hero-copy">
+        <p class="h-eyebrow"><span class="h-dot" aria-hidden="true"></span>Geografie prin joc · gratuit · în română</p>
+        <h1 id="h-hero-t">Descoperă lumea.<br><span>Joacă. Învață.</span></h1>
+        <p class="h-lede">Capitale, steaguri, hărți interactive și județele României, în jocuri scurte pentru copii, elevi, profesori și adulți. Joci singur, cu clasa sau în duel cu un prieten.</p>
+        <div class="h-cta">
+          <button class="h-btn h-btn-primary" id="hero-start" type="button">Joacă acum <span aria-hidden="true">→</span></button>
+          <a class="h-btn h-btn-ghost" href="#provocare" data-go="provocare">Provocarea zilei</a>
+        </div>
+        <ul class="h-checks">
+          <li>Fără cont</li><li>Fără instalare</li><li>Pe telefon, tabletă și calculator</li>
+        </ul>
+      </div>
+      <div class="h-hero-stage">
+        <svg class="h-globe" viewBox="0 0 400 400" aria-hidden="true"><defs><clipPath id="hg-c"><circle cx="200" cy="200" r="150"/></clipPath></defs><circle cx="200" cy="200" r="186" class="hg-orbit"/><circle cx="200" cy="200" r="150" class="hg-sea"/><g clip-path="url(#hg-c)"><g class="hg-land"><path d="M70 120l50-28 58 16 16 30-32 30-20 44-34-6-12-38-34-16z"/><path d="M142 218l42 12 20 40-32 62-22 26-10-48-22-44z"/><path d="M216 98l56-8 64 48-14 34-46-6-16 34-42-16-20-46z"/><path d="M218 200l50 6 22 36-30 64-28-16-20-50z"/><path d="M296 290l40-10 22 24-14 28-46-6z"/></g><g class="hg-grid"><ellipse cx="200" cy="200" rx="70" ry="150"/><ellipse cx="200" cy="200" rx="122" ry="150"/><path d="M50 200h300M62 130h276M62 270h276"/></g></g><circle cx="200" cy="200" r="150" class="hg-rim"/><path class="hg-route" d="M118 252Q190 60 300 176"/><circle class="hg-pin" cx="118" cy="252" r="8"/><circle class="hg-pin" cx="300" cy="176" r="8"/></svg>
+        <img class="h-float f1" src="steaguri/rou.svg" alt="" width="60" height="40">
+        <img class="h-float f2" src="steaguri/jpn.svg" alt="" width="60" height="40">
+        <img class="h-float f3" src="steaguri/bra.svg" alt="" width="60" height="40">
+        <div class="h-quiz" id="hp-quiz">
+          <div class="hello" id="hello-box" title="Atinge ca să schimbi mesajul"><span class="mascot-slot" data-size="54"></span><p id="hello"></p></div>
+          <p class="h-kicker">Încearcă acum</p>
+          <h2 id="hq-q">Se încarcă…</h2>
+          <div class="hq-opts" id="hq-opts"></div>
+          <p class="hq-fb" id="hq-fb" aria-live="polite"></p>
+          <button class="h-btn h-btn-ghost h-btn-sm" id="hq-next" type="button">Altă întrebare</button>
+        </div>
+      </div>
     </section>
 
+    <div class="h-under">
+    <div class="flagband" aria-hidden="true"><div class="flagtrack"><img src="steaguri/rou.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/fra.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/deu.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/ita.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/esp.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/gbr.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/usa.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/bra.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/jpn.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/can.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/aus.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/egy.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/ind.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/chn.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/mex.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/tur.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/zaf.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/arg.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/nor.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/grc.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/kor.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/ken.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/per.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/rou.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/fra.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/deu.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/ita.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/esp.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/gbr.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/usa.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/bra.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/jpn.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/can.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/aus.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/egy.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/ind.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/chn.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/mex.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/tur.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/zaf.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/arg.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/nor.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/grc.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/kor.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/ken.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/per.svg" alt="" width="54" height="36" loading="lazy"></div></div>
 
-    <section class="hp-sec rv" id="hp-world" aria-labelledby="hp-world-h">
-      <div class="hp-head"><h2 id="hp-world-h">Atinge lumea</h2><p>Pune degetul pe o țară, apoi descoperă-o. Cele aurii le-ai descoperit deja.</p></div>
-      <div class="wm">
-        <div class="wm-map" id="wm-map" aria-hidden="true"><p class="wm-load">Se încarcă harta…</p></div>
+    <nav class="h-paths" id="atlas-paths" aria-label="Pentru cine este Hartopia">
+      <a href="#jocuri" data-go="jocuri"><span class="h-pi" style="--c:var(--blue)" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><path d="M20.5 11.5l-3 7-6 2 3-7z" fill="currentColor"/></svg></span><span><strong>Copii și elevi</strong><small>Jocuri scurte cu puncte, insigne și serii zilnice</small></span></a>
+      <a href="ghiduri/"><span class="h-pi" style="--c:#2E6F4E" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h9a3 3 0 0 1 2 1 3 3 0 0 1 2-1h9v19h-9a3 3 0 0 0-2 1 3 3 0 0 0-2-1H5z"/><path d="M16 7v19"/></svg></span><span><strong>Curioși de orice vârstă</strong><small>Ghiduri clare, de citit în 5 minute</small></span></a>
+      <a href="educatie.html"><span class="h-pi" style="--c:var(--accent)" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="24" height="16" rx="1.5"/><path d="M8 12h9M8 16h6M9 26l2-4M23 26l-2-4"/></svg></span><span><strong>Profesori</strong><small>Mod pentru tablă și fișe de lucru</small></span></a>
+    </nav>
+    </div>
+
+    <!-- 3. Jocuri recomandate -->
+    <section class="h-sec rv" id="jocuri" aria-labelledby="h-feat-t">
+      <div class="h-head">
+        <div><p class="h-kicker">Jocuri</p><h2 id="h-feat-t">Recomandate pentru început</h2></div>
+        <a class="h-more" href="#toate" data-go="toate">Toate jocurile <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="h-feat">
+        <article class="h-fc h-fc-xl" style="--c:#1F5F87;--c2:#BCD8D3">
+          <div class="h-fc-art" aria-hidden="true"><svg viewBox="0 0 320 200"><circle cx="160" cy="112" r="78" fill="#2F7FA6" stroke="#2B2118" stroke-width="4"/><path d="M110 78l34-14 30 8 8 22-22 18-10 26-24-4-8-24-18-12z M190 120l26 2 14 20-14 30-20-6-8-28z" fill="#E6B13A" stroke="#2B2118" stroke-width="3" stroke-linejoin="round"/><path d="M96 150Q150 30 232 96" fill="none" stroke="#C4432B" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/><g transform="translate(214 40)"><path d="M0 34L26 18l26 16z" fill="#FBF4E3" stroke="#2B2118" stroke-width="3" stroke-linejoin="round"/><path d="M6 36v22M18 36v22M34 36v22M46 36v22M0 60h52" stroke="#2B2118" stroke-width="3" stroke-linecap="round"/></g><circle cx="96" cy="150" r="9" fill="#C4432B" stroke="#2B2118" stroke-width="3"/></svg></div>
+          <div class="h-fc-body">
+            <span class="h-tag">Cel mai bun început</span>
+            <h3>Capitale</h3>
+            <p>Țara și capitala ei, în ambele sensuri, cu harta mereu în față. Toată lumea sau pe continente.</p>
+            <ul class="h-meta"><li>10 întrebări</li><li>6 continente</li><li>Hartă la fiecare rundă</li></ul>
+            <p class="h-rec" data-rec="capitale"></p>
+          </div>
+          <button class="h-fc-go" type="button" data-game="capitale" aria-label="Joacă Capitale">Joacă <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="h-fc" style="--c:#C4432B;--c2:#F4D6CB">
+          <div class="h-fc-art" aria-hidden="true"><svg viewBox="0 0 320 200"><path d="M50 50l70-20 80 20 70-20v120l-70 20-80-20-70 20z" fill="#FBF4E3" stroke="#2B2118" stroke-width="4" stroke-linejoin="round"/><path d="M120 30v120M200 50v120" stroke="#2B2118" stroke-width="3" opacity=".35"/><path d="M70 110c20-30 50 10 80-20s50 20 80-10" fill="none" stroke="#1F5F87" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/><path d="M232 98s-26-26-26-44a26 26 0 0 1 52 0c0 18-26 44-26 44z" fill="#C4432B" stroke="#2B2118" stroke-width="4" stroke-linejoin="round"/><circle cx="232" cy="54" r="9" fill="#FBF4E3" stroke="#2B2118" stroke-width="3"/></svg></div>
+          <div class="h-fc-body">
+            <span class="h-tag">Hartă interactivă</span>
+            <h3>Găsește pe hartă</h3>
+            <p>Harta mută, în variantă de joc: primești numele unei țări și o atingi pe hartă.</p>
+            <p class="h-rec" data-rec="harta"></p>
+          </div>
+          <button class="h-fc-go" type="button" data-game="harta" aria-label="Joacă Găsește pe hartă">Joacă <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="h-fc" style="--c:#D9822B;--c2:#F6E2BF">
+          <div class="h-fc-art h-fc-flags" aria-hidden="true"><img src="steaguri/fra.svg" alt="" width="96" height="64" loading="lazy"><img src="steaguri/kor.svg" alt="" width="96" height="64" loading="lazy"><img src="steaguri/ken.svg" alt="" width="96" height="64" loading="lazy"><img src="steaguri/can.svg" alt="" width="96" height="64" loading="lazy"></div>
+          <div class="h-fc-body">
+            <span class="h-tag">194 de steaguri</span>
+            <h3>Steaguri</h3>
+            <p>Al cui este steagul? Fiecare steag apare o singură dată, până le vezi pe toate.</p>
+            <p class="h-rec" data-rec="steaguri"></p>
+          </div>
+          <button class="h-fc-go" type="button" data-game="steaguri" aria-label="Joacă Steaguri">Joacă <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="h-fc h-fc-wide" style="--c:#2E6F4E;--c2:#DCE9C8">
+          <div class="h-fc-art" aria-hidden="true"><svg viewBox="0 0 320 200"><circle cx="96" cy="100" r="46" fill="#2F7FA6" stroke="#2B2118" stroke-width="4"/><circle cx="96" cy="88" r="14" fill="#FBF4E3" stroke="#2B2118" stroke-width="3"/><path d="M70 128c6-18 46-18 52 0" fill="#FBF4E3" stroke="#2B2118" stroke-width="3"/><circle cx="224" cy="100" r="46" fill="#C4432B" stroke="#2B2118" stroke-width="4"/><circle cx="224" cy="88" r="14" fill="#FBF4E3" stroke="#2B2118" stroke-width="3"/><path d="M198 128c6-18 46-18 52 0" fill="#FBF4E3" stroke="#2B2118" stroke-width="3"/><path d="M168 62l-18 40h20l-14 40 34-50h-22l14-30z" fill="#E6B13A" stroke="#2B2118" stroke-width="3" stroke-linejoin="round"/></svg></div>
+          <div class="h-fc-body">
+            <span class="h-tag">În timp real</span>
+            <h3>Duel 1 la 1</h3>
+            <p>Trimiți un link unui prieten și jucați aceleași 10 întrebări în același timp. Câștigă cine nimerește mai multe.</p>
+            <ul class="h-meta"><li>Fără cont</li><li>Cod de cameră</li></ul>
+          </div>
+          <button class="h-fc-go" type="button" data-game="duel" aria-label="Începe un duel 1 la 1">Începe un duel <span aria-hidden="true">→</span></button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Categorii + catalogul complet -->
+    <section class="h-sec rv" id="categorii" aria-labelledby="h-cat-t">
+      <div class="h-head">
+        <div><p class="h-kicker">Categorii</p><h2 id="h-cat-t">Alege ce vrei să explorezi</h2></div>
+      </div>
+      <div class="h-cats">
+        <button class="h-cat" type="button" data-cat="lume" style="--c:#1F5F87"><span class="h-ci" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="16" r="11"/><ellipse cx="16" cy="16" rx="4.5" ry="11"/><path d="M5 16h22M7 10h18M7 22h18"/></svg></span><strong>Lumea</strong><small>Capitale, steaguri, vecini, continente</small><span class="h-count" data-count="lume"></span></button>
+        <button class="h-cat" type="button" data-cat="ro" style="--c:#C4432B"><span class="h-ci" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22l5-7 5 3 4-6 5 5 4-2 3 7z"/><path d="M3 27h26"/></svg></span><strong>România</strong><small>Județe, reședințe, munți și locuri celebre</small><span class="h-count" data-count="ro"></span></button>
+        <button class="h-cat" type="button" data-cat="harta" style="--c:#2E6F4E"><span class="h-ci" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l8-3 10 3 8-3v19l-8 3-10-3-8 3z"/><path d="M11 5v19M21 8v19"/></svg></span><strong>Pe hartă</strong><small>Atingi locul direct pe hartă</small><span class="h-count" data-count="harta"></span></button>
+        <button class="h-cat" type="button" data-cat="multi" style="--c:#8A4F7D"><span class="h-ci" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="12" r="4"/><circle cx="22" cy="12" r="4"/><path d="M4 26c1-5 4-7 7-7s6 2 7 7M15 26c1-5 4-7 7-7s6 2 7 7"/></svg></span><strong>Cu prietenii</strong><small>Duel în timp real, cu un link</small><span class="h-count" data-count="multi"></span></button>
+      </div>
+
+      <div class="h-catalog" id="toate">
+        <div class="h-head h-head-sm">
+          <h3>Toate jocurile</h3>
+          <div class="hp-filters" id="game-filters" role="group" aria-label="Filtrează jocurile"></div>
+        </div>
+        <div class="tiles" id="tiles"></div>
+        <div><button class="h-btn h-btn-ghost h-btn-sm" id="show-boards" type="button" hidden>Vezi clasamentele</button></div>
+      </div>
+    </section>
+
+    <!-- 5. Provocarea zilei -->
+    <section class="h-daily rv" id="provocare" aria-labelledby="h-daily-t">
+      <div class="h-daily-main" id="hp-mission">
+        <p class="h-daily-date"><span class="h-dot" aria-hidden="true"></span><span id="h-date">Azi</span></p>
+        <h2 id="h-daily-t">GeoExpediția zilei</h2>
+        <p class="h-daily-desc">Aceleași întrebări pentru toți jucătorii din țară. Ai o singură încercare: vezi cât de departe ajungi.</p>
+        <ul class="h-daily-facts"><li><b>7</b><span>întrebări</span></li><li><b>25 s</b><span>pe răspuns</span></li><li><b>1</b><span>încercare pe zi</span></li></ul>
+        <p class="hm-status" id="hm-status"></p>
+        <div class="h-daily-cta">
+          <button class="h-btn h-btn-sun" id="hm-go" type="button">Începe expediția <span aria-hidden="true">→</span></button>
+          <p class="h-cd">Următoarea expediție în <b id="h-cd">--:--:--</b></p>
+        </div>
+      </div>
+      <div class="h-daily-side">
+        <div class="h-goal"><p class="h-kicker">Obiectivul tău de azi</p><div id="h-goal"></div></div>
+        <div class="h-fact" id="hp-fact"><p class="h-kicker" id="hp-fact-h">Știai că…?</p><p class="hf-text" id="hf-text" aria-live="polite"></p><button class="h-link" id="hf-next" type="button">Altă curiozitate <span aria-hidden="true">↻</span></button></div>
+      </div>
+    </section>
+
+    <!-- 6. Explorare interactivă -->
+    <section class="h-sec rv" id="exploreaza" aria-labelledby="hp-world-h">
+      <div class="h-head">
+        <div><p class="h-kicker">Explorează</p><h2 id="hp-world-h">Atinge lumea</h2><p class="h-sub">Atinge o țară ca să afli capitala, suprafața și populația. Țările aurii le-ai descoperit deja în jocuri.</p></div>
+      </div>
+      <div class="h-world" id="hp-world">
+        <div class="h-world-map">
+          <div class="wm-map" id="wm-map" aria-hidden="true"><p class="wm-load">Se încarcă harta…</p></div>
+          <div class="hp-filters h-views" id="wm-views" role="group" aria-label="Zonă de pe hartă"></div>
+        </div>
         <aside class="wm-card" id="wm-card" aria-live="polite">
           <img id="wm-flag" alt="" width="96" height="64" hidden>
           <h3 id="wm-name">Alege o țară</h3>
           <p id="wm-cap">Atinge harta sau apasă „Țară surpriză".</p>
           <ul class="wm-facts" id="wm-facts"></ul>
-          <div class="wm-actions"><button class="btn" id="wm-rand" type="button">Țară surpriză</button><button class="btn ghost" id="wm-play" type="button">Joacă Capitale</button></div>
+          <div class="wm-actions"><button class="h-btn h-btn-primary h-btn-sm" id="wm-rand" type="button">Țară surpriză</button><button class="h-btn h-btn-ghost h-btn-sm" id="wm-play" type="button">Joacă Capitale</button></div>
         </aside>
       </div>
-      <div class="hp-filters" id="wm-views" role="group" aria-label="Zonă de pe hartă"></div>
     </section>
 
-    <div class="atlas-heading" id="atlas-games"><h2>Alege următoarea aventură</h2><p>Explorează în ritmul tău.</p></div>
-    <div class="hp-filters" id="game-filters" role="group" aria-label="Filtrează jocurile"></div>
-    <div class="tiles" id="tiles"></div>
-    <div><button class="btn ghost" id="show-boards" type="button" hidden>Vezi clasamentele</button></div>
-
-    <section class="hp-sec rv" id="hp-ro" aria-labelledby="hp-ro-h">
-      <div class="hp-head"><h2 id="hp-ro-h">Explorează România</h2><p>Județe, munți și locuri din țara ta.</p></div>
-      <div class="ro-grid">
-        <button class="ro-card" type="button" data-play="judete"><strong>Reședințe de județ</strong><span id="ro-n1"></span></button>
-        <button class="ro-card" type="button" data-play="harta-judete"><strong>Județele pe hartă</strong><span>Găsește județul pe harta României</span></button>
-        <button class="ro-card" type="button" data-play="munti"><strong>Munții României</strong><span id="ro-n2"></span></button>
-        <button class="ro-card" type="button" data-play="romania"><strong>Cunoaște România</strong><span>Munți, râuri, orașe și locuri celebre</span></button>
+    <section class="h-sec h-ro rv" id="romania" aria-labelledby="hp-ro-h">
+      <div class="h-head">
+        <div><p class="h-kicker">Acasă</p><h2 id="hp-ro-h">Explorează România</h2><p class="h-sub">Județe, munți și locuri din țara ta.</p></div>
+        <p class="hp-links">Pentru învățat: <a href="ghiduri/judetele-romaniei/">județele</a> · <a href="ghiduri/muntii-romaniei/">munții</a> · <a href="ghiduri/raurile-romaniei/">râurile</a></p>
       </div>
-      <p class="hp-links">Pentru învățat: <a href="ghiduri/judetele-romaniei/">județele și reședințele</a> · <a href="ghiduri/muntii-romaniei/">munții României</a></p>
+      <div class="ro-grid">
+        <button class="ro-card" type="button" data-play="judete" style="--c:#7C8F3A"><span class="h-ci" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10l7-4 8 3 7-3v17l-7 3-8-3-7 4z"/><path d="M12 6v17M20 9v17"/></svg></span><strong>Reședințe de județ</strong><span id="ro-n1"></span></button>
+        <button class="ro-card" type="button" data-play="harta-judete" style="--c:#1F5F87"><span class="h-ci" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 28S6 18 6 12a10 10 0 0 1 20 0c0 6-10 16-10 16z"/><circle cx="16" cy="12" r="3.5"/></svg></span><strong>Județele pe hartă</strong><span>Găsește județul pe harta României</span></button>
+        <button class="ro-card" type="button" data-play="munti" style="--c:#8A4F7D"><span class="h-ci" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 26L12 8l6 10 3-5 9 13z"/></svg></span><strong>Munții României</strong><span id="ro-n2"></span></button>
+        <button class="ro-card" type="button" data-play="romania" style="--c:#C4432B"><span class="h-ci" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v24"/><path d="M7 6c5-3 8 3 14 0v11c-6 3-9-3-14 0z"/></svg></span><strong>Cunoaște România</strong><span>Munți, râuri, orașe și locuri celebre</span></button>
+      </div>
     </section>
 
-    <section class="hp-sec rv" id="hp-fact" aria-labelledby="hp-fact-h">
-      <div class="hp-card hp-fact"><p class="hp-eyebrow" id="hp-fact-h">ȘTIAI CĂ…?</p><p class="hf-text" id="hf-text" aria-live="polite"></p><button class="btn ghost" id="hf-next" type="button">Altă curiozitate</button></div>
+    <!-- 7. Resurse educaționale -->
+    <section class="h-sec rv" id="resurse" aria-labelledby="h-res-t">
+      <div class="h-head">
+        <div><p class="h-kicker">Învață</p><h2 id="h-res-t">Resurse educaționale</h2></div>
+        <a class="h-more" href="ghiduri/">Toate ghidurile <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="h-res">
+        <div class="h-teach" id="hp-teach">
+          <p class="h-kicker">Pentru profesori</p>
+          <h3 id="hp-te-h">Geografie la clasă</h3>
+          <p>Gratuit și fără conturi pentru elevi. Nu colectăm nume sau rezultate în această secțiune.</p>
+          <ul class="h-teach-list"><li>Mod pentru tabla interactivă</li><li>Fișe de lucru generate automat</li><li>Întrebări de recapitulare</li></ul>
+          <div class="h-teach-cta"><a class="h-btn h-btn-sun" href="educatie.html">Zona pentru clasă <span aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="h-guides">
+          <a class="h-guide" href="ghiduri/capitalele-europei/" style="--c:#1F5F87"><span class="h-gt">Lumea</span><strong>Capitalele Europei</strong><span class="h-gm">Ghid</span></a>
+          <a class="h-guide" href="ghiduri/judetele-romaniei/" style="--c:#C4432B"><span class="h-gt">România</span><strong>Județele României și reședințele lor</strong><span class="h-gm">Ghid</span></a>
+          <a class="h-guide" href="ghiduri/cum-inveti-harta/" style="--c:#2E6F4E"><span class="h-gt">Metodă</span><strong>Cum înveți harta lumii</strong><span class="h-gm">Ghid</span></a>
+          <a class="h-guide" href="ghiduri/cum-citesti-o-harta/" style="--c:#2E6F4E"><span class="h-gt">Hărți</span><strong>Cum citești o hartă</strong><span class="h-gm">Ghid</span></a>
+          <a class="h-guide" href="ghiduri/regiunile-istorice-ale-romaniei/" style="--c:#C4432B"><span class="h-gt">România</span><strong>Regiunile istorice ale României</strong><span class="h-gm">Ghid</span></a>
+          <a class="h-guide" href="ghiduri/oceanele-lumii/" style="--c:#1F5F87"><span class="h-gt">Lumea</span><strong>Oceanele lumii</strong><span class="h-gm">Ghid</span></a>
+        </div>
+      </div>
+      <div class="h-stats" id="hp-stats" aria-labelledby="hp-st-h">
+        <h3 class="h-vh" id="hp-st-h">Hartopia în cifre</h3>
+        <ul class="stats-row" id="stats-row"></ul>
+      </div>
     </section>
 
-    <section class="hp-sec rv" id="hp-stats" aria-labelledby="hp-st-h">
-      <div class="hp-head"><h2 id="hp-st-h">Hartopia în cifre</h2></div>
-      <ul class="stats-row" id="stats-row"></ul>
-    </section>
-
-    <section class="hp-sec rv" id="hp-teach" aria-labelledby="hp-te-h">
-      <div class="hp-card hp-teach"><div><p class="hp-eyebrow">PENTRU PROFESORI</p><h2 id="hp-te-h">Geografie la clasă</h2><p>Mod pentru tablă, fișe de lucru generate automat și întrebări de recapitulare, gratuit și fără conturi pentru elevi. Nu colectăm nume sau rezultate în această secțiune.</p></div><div class="ht-actions"><a class="btn" href="educatie.html">Mergi la zona pentru clasă</a><a class="btn ghost" href="ghiduri/">Ghiduri de învățat</a></div></div>
+    <section class="h-final rv" aria-labelledby="h-final-t">
+      <div><h2 id="h-final-t">Gata de prima expediție?</h2><p>O rundă durează câteva minute. Primele tale ștampile te așteaptă în pașaport.</p></div>
+      <button class="h-btn h-btn-sun" type="button" data-game="capitale">Începe cu Capitale <span aria-hidden="true">→</span></button>
     </section>
     <div class="ad-slot" id="ad-home" hidden></div>
   </main>
@@ -961,16 +1111,18 @@
   <footer class="site-foot">
     <div class="sf-grid">
       <div class="sf-brand">
-        <a class="sf-logo" href="/" aria-label="Hartopia – prima pagină">hartopia</a>
-        <p>Geografie prin joc. Gratuit, în română, fără cont.</p>
+        <a class="sf-logo" href="/" aria-label="Hartopia – prima pagină"><span class="wm-a">hart</span><span class="wm-o" aria-hidden="true"></span><span class="wm-b">pia</span></a>
+        <p>Geografie prin joc. Gratuit, în română, fără cont. Pentru copii, elevi, profesori și oricine e curios de lume.</p>
         <p class="sf-note">Suprafețele și populațiile sunt valori aproximative, rotunjite. Hărțile sunt simplificate și folosesc datele Natural Earth (domeniu public).</p>
       </div>
       <nav class="sf-col" aria-label="Jocuri">
         <h3>Jocuri</h3>
+        <a href="geoexpeditia.html">GeoExpediția zilei</a>
         <a href="jocuri/duel-1-la-1/">Duel 1 la 1</a>
         <a href="jocuri/drumul/">Drumul</a>
         <a href="jocuri/capitale/">Capitale</a>
         <a href="jocuri/steaguri/">Steaguri</a>
+        <a href="jocuri/gaseste-pe-harta/">Găsește pe hartă</a>
         <a href="jocuri/continente/">Continente</a>
         <a href="jocuri/vecinii/">Vecinii</a>
         <a href="jocuri/">Toate jocurile</a>
@@ -994,7 +1146,7 @@
         <a href="confidentialitate.html">Confidențialitate</a>
       </nav>
     </div>
-    <p class="sf-copy">© 2026 Hartopia · hartopia.ro</p>
+    <div class="sf-bottom"><p class="sf-copy">© 2026 Hartopia · hartopia.ro</p><p class="sf-made">Făcut în România, pentru cei care învață geografie.</p></div>
   </footer>
 </div>
 
@@ -3202,7 +3354,90 @@
         }
       } catch (e) {}
     }
-    homeQuiz(); homeFact(false); wmWatch();
+    homeQuiz(); homeFact(false); wmWatch(); homeV3();
+  }
+
+  // ---------- prima pagină 3.0: navigare, recomandate, categorii, provocarea zilei ----------
+  var h3Init = false, h3Timer = 0;
+  var RO_DAYS = ['duminică', 'luni', 'marți', 'miercuri', 'joi', 'vineri', 'sâmbătă'];
+  var RO_MONTHS = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
+  function h3Open(key) {
+    if (key === 'duel') duelOpen('');
+    else if (key === 'drum') location.href = 'drumul.html';
+    else if (key === 'colectie') openCol();
+    else if (key === 'zilnic') startDaily();
+    else if (GAMES[key]) openGameById(key);
+  }
+  function h3Menu(open) {
+    var nav = $('h-nav'), b = $('h-burger'); if (!nav || !b) return;
+    nav.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open));
+  }
+  function h3Set(open) {
+    var m = $('h-setmenu'), b = $('h-set'); if (!m || !b) return;
+    m.hidden = !open; b.setAttribute('aria-expanded', String(open));
+  }
+  function h3Go(id) {
+    h3Menu(false);
+    if ($('home').hidden) { renderHome(); }
+    var el = $(id); if (!el) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.classList.add('in');
+    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+  function h3Filter(cat) {
+    var b = document.querySelector('#game-filters [data-f="' + cat + '"]');
+    if (b) b.click();
+    h3Go('toate');
+  }
+  function h3Countdown() {
+    var el = $('h-cd'); if (!el) return;
+    var now = new Date(), next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+    var s = Math.max(0, Math.floor((next - now.getTime()) / 1000));
+    function two(n) { return (n < 10 ? '0' : '') + n; }
+    el.textContent = two(Math.floor(s / 3600)) + ':' + two(Math.floor(s % 3600 / 60)) + ':' + two(s % 60);
+    if (s === 0) { try { homeExtras(); } catch (e) {} }
+  }
+  function homeV3() {
+    var d = new Date();
+    if ($('h-date')) $('h-date').textContent = RO_DAYS[d.getDay()].charAt(0).toUpperCase() + RO_DAYS[d.getDay()].slice(1) + ', ' + d.getDate() + ' ' + RO_MONTHS[d.getMonth()];
+    var g = $('h-goal'); if (g) { g.textContent = ''; g.appendChild(goalNode()); }
+    var keys = tileKeys();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function (el) {
+      var c = el.getAttribute('data-count'), n = keys.filter(function (k) { return (HOME_CATS[k] || '').split(' ').indexOf(c) !== -1; }).length;
+      el.textContent = n + (n === 1 ? ' joc' : ' jocuri');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-rec]'), function (el) {
+      var id = el.getAttribute('data-rec'), best = ZONED[id] ? bestAny(id) : getBest(id);
+      el.textContent = best === null ? '' : 'Recordul tău: ' + best + (id === 'viata' ? '' : '/10');
+      el.hidden = best === null;
+    });
+    if (!h3Init) {
+      h3Init = true;
+      Array.prototype.forEach.call(document.querySelectorAll('[data-game]'), function (b) {
+        b.addEventListener('click', function () { h3Open(b.getAttribute('data-game')); });
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-cat]'), function (b) {
+        b.addEventListener('click', function () { h3Filter(b.getAttribute('data-cat')); });
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('a[data-go]'), function (a) {
+        a.addEventListener('click', function (e) {
+          if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+          e.preventDefault(); h3Go(a.getAttribute('data-go'));
+        });
+      });
+      var bu = $('h-burger'); if (bu) bu.addEventListener('click', function (e) { e.stopPropagation(); h3Set(false); h3Menu(bu.getAttribute('aria-expanded') !== 'true'); });
+      var st = $('h-set'); if (st) st.addEventListener('click', function (e) { e.stopPropagation(); h3Menu(false); h3Set($('h-setmenu').hidden); });
+      document.addEventListener('click', function (e) {
+        if ($('h-setmenu') && !$('h-setmenu').hidden && !e.target.closest('.h-setwrap')) h3Set(false);
+        if ($('h-nav') && $('h-nav').classList.contains('open') && !e.target.closest('#h-nav')) h3Menu(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        if ($('h-setmenu') && !$('h-setmenu').hidden) { h3Set(false); $('h-set').focus(); }
+        if ($('h-nav') && $('h-nav').classList.contains('open')) { h3Menu(false); $('h-burger').focus(); }
+      });
+      h3Countdown(); h3Timer = setInterval(function () { if (!$('home').hidden) h3Countdown(); }, 1000);
+    }
   }
 
 
