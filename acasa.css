@@ -180,6 +180,10 @@ html body .h-quiz .hello p::before { display: none; }
 .h-fc-go span { transition: transform .2s var(--h-ease); }
 .h-fc:hover .h-fc-go span { transform: translateX(4px); }
 .h-fc-wide .h-fc-go { left: calc(42% + 20px); }
+.h-fc-more { position: absolute; z-index: 2; right: 20px; bottom: 26px; font: 800 .88rem var(--f-body); color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.h-fc-more:hover { color: var(--accent); }
+.h-rules { color: var(--ink-soft); font-weight: 600; }
+.h-rules a { color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
 /* ---------- 4. categorii și catalog ---------- */
 .h-cats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
@@ -211,8 +215,7 @@ html body #home #tiles .tile.daily { display: none; }
 #home .tiles .tile p { font-size: .9rem; line-height: 1.4; font-weight: 500; color: var(--ink-soft); }
 #home .tiles .tile .sample { display: none; }
 #home .tiles .tile .record { margin-top: 4px; font: 800 .74rem var(--f-body); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); }
-#home .tiles .tile:has(.rec) h2 { padding-right: 92px; }
-#home .tiles .tile .rec { position: absolute; top: 14px; right: 14px; padding: 2px 8px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--sun); color: #2B2118; font: 800 .68rem var(--f-body); letter-spacing: .04em; transform: none; }
+#home .tiles .tile .rec { order: -1; grid-column: 2; justify-self: start; position: static; margin: 0 0 2px; padding: 2px 9px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--sun); color: #2B2118; font: 800 .66rem/1.4 var(--f-body); letter-spacing: .06em; text-transform: uppercase; transform: none; box-shadow: none; }
 #home #show-boards { justify-self: start; }
 
 /* ---------- 5. provocarea zilei ---------- */
