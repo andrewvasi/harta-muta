@@ -21,7 +21,7 @@ const server = http.createServer((req, res) => {
   let fail = 0, pass = 0;
   const ok = (name, cond, extra) => { cond ? pass++ : fail++; console.log((cond ? '  ✓ ' : '  ✗ ') + name + (extra !== undefined && !cond ? '  [' + extra + ']' : '')); };
   const only = process.argv[2];
-  for (const mod of ['unitar', 'navigare', 'acasa']) {
+  for (const mod of ['unitar', 'navigare', 'acasa', 'geo2']) {
     if (only && only !== mod) continue;
     console.log('\n' + mod);
     try { await require('./' + mod)(browser, base, ok); }
