@@ -1,192 +1,221 @@
-<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101d32"><title>GeoExpediția — Hartopia</title>
-<meta name="description" content="Jocuri de geografie în română: capitale, steaguri, vecini, hărți interactive și duel 1 la 1.">
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GeoExpediția: câte locuri poți numi în 30 de secunde? | Hartopia</title>
+<meta name="description" content="Joc zilnic de geografie: 7 întrebări, 30 de secunde fiecare. Numește cât mai multe țări, capitale, râuri sau munți; răspunsurile rare aduc mai multe puncte. Gratuit, în română.">
+<link rel="canonical" href="https://hartopia.ro/geoexpeditia.html">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#EADFC6">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hartopia">
 <meta property="og:locale" content="ro_RO">
-<meta property="og:title" content="GeoExpediția — Hartopia">
-<meta property="og:description" content="Jocuri de geografie în română: capitale, steaguri, vecini, hărți interactive și duel 1 la 1.">
-<link rel="canonical" href="https://hartopia.ro/geoexpeditia.html">
+<meta property="og:title" content="GeoExpediția: câte locuri poți numi în 30 de secunde?">
+<meta property="og:description" content="7 întrebări, 30 de secunde fiecare. Răspunsurile rare aduc mai multe puncte. Joc zilnic de geografie, gratuit, în română.">
 <meta property="og:url" content="https://hartopia.ro/geoexpeditia.html">
 <meta property="og:image" content="https://hartopia.ro/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#101d32;color:#fff4df;font:600 16px/1.45 system-ui,sans-serif}button,input{font:inherit}button,a,input{touch-action:manipulation}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffc96c;outline-offset:4px}[hidden]{display:none!important}.shell{max-width:1180px;margin:auto;padding:20px 24px 32px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.back{font-size:.85rem;text-decoration:none;color:#b9c9df}.logo{font-weight:1000;letter-spacing:-.06em;font-size:clamp(20px,4vw,32px);line-height:1}.logo b{color:#ffcb6b}.sound{border:1px solid #52647e;background:#20344e;color:white;border-radius:12px;padding:9px 13px}.layout{display:grid;grid-template-columns:1.04fr 1fr;gap:24px;align-items:stretch}.scene{position:relative;overflow:hidden;border-radius:28px;min-height:540px;background:linear-gradient(#263e66,#e2a479);isolation:isolate;border:1px solid #506582}.scene svg{position:absolute;width:100%;height:100%;inset:0}.hud{position:absolute;z-index:2;inset:20px 20px auto;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.hud small{display:block;color:#cad8e8;font-size:10px;letter-spacing:.14em}.hud div{padding:10px 14px;border:1px solid #7d98b4;background:#142b45e8;border-radius:15px}.hud strong{font-size:clamp(20px,4vw,34px);line-height:1.15;font-variant-numeric:tabular-nums}.hud .gold{color:#ffd17e}.maplabel{position:absolute;bottom:18px;left:20px;color:#d9ebe9;font-size:11px;letter-spacing:.12em}.panel{background:#192941;border:1px solid #3b506b;border-radius:28px;padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;justify-content:center;min-width:0}.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:#ffc96c;font-weight:900}.steps{display:flex;gap:7px;margin:14px 0 25px}.steps span{height:8px;background:#354861;border-radius:9px;flex:1}.steps .active{background:#ffcb6b}.steps .done{background:#66d7b1}.steps .miss{background:#eb8d87}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(29px,4vw,49px);line-height:1.06;letter-spacing:-.045em;font-weight:950}h2{font-size:clamp(26px,4vw,42px);line-height:1.1;letter-spacing:-.04em}.muted{color:#b4c5dc;font-size:14px}.hint{border-left:3px solid #ffc96c;padding-left:12px;margin:20px 0;color:#d9e3ef;font-size:14px}.scale{display:flex;gap:4px;margin:14px 0 22px}.scale span{flex:1;height:6px;border-radius:6px}.labels{display:flex;justify-content:space-between;font-size:11px;color:#aabed7;margin-top:-15px;margin-bottom:20px}label{font-size:12px;color:#c2d1e4}input{display:block;width:100%;border:2px solid #56718e;background:#101e31;color:white;border-radius:15px;padding:16px;margin:7px 0 12px;font-size:19px;min-width:0}input::placeholder{color:#869bb6}.actions{display:flex;gap:10px;align-items:center}.primary{border:0;border-bottom:4px solid #bd782c;background:#ffca71;color:#342313;padding:14px 20px;border-radius:15px;font-weight:950;flex:1;transition:transform .15s}.primary:active{transform:translateY(2px)}.ghost{background:transparent;color:#c0d0e3;border:1px solid #52647e;padding:14px;border-radius:15px}.result{padding:16px;background:#101e31;border-radius:18px;margin:12px 0;border:1px solid #405776}.result strong{display:block;font-size:clamp(24px,4vw,43px);line-height:1.1;color:#ffcb6b;letter-spacing:-.04em}.result p{margin:8px 0 0}.result.good{border-color:#65cdb0}.result.bad{border-color:#d68285}.result.pop{animation:pop .45s cubic-bezier(.2,.8,.2,1.3)}@keyframes pop{0%{transform:scale(.92)}65%{transform:scale(1.025)}100%{transform:scale(1)}}details{margin:12px 0;color:#d9e6f4}summary{cursor:pointer;font-size:14px}#answers{max-height:210px;overflow:auto;padding:0;list-style:none}#answers li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #344962}#answers b{color:#ffc96c}#next{width:100%;margin-top:12px}#review{padding-left:22px;color:#d3dfee;font-size:14px}#review li{margin-bottom:10px}.finalScore{font-size:clamp(40px,7vw,72px);color:#ffcb6b;font-weight:1000;letter-spacing:-.06em;line-height:1.1}.foot{margin-top:20px;color:#a8b8cf;font-size:12px;max-width:78ch}.cloud{animation:drift 18s ease-in-out infinite alternate}.cloud2{animation:drift 23s ease-in-out infinite alternate-reverse}@keyframes drift{to{transform:translateX(65px)}}#explorer{transition:transform .9s cubic-bezier(.2,.8,.2,1)}.spark{animation:spark .8s ease-out both}@keyframes spark{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(2)}}@media(max-width:780px){.shell{padding:12px}.layout{grid-template-columns:1fr;gap:12px}.scene{min-height:260px;aspect-ratio:1.65}.panel{padding:20px}.top{margin-bottom:12px}.hud{inset:12px 12px auto}.hud div{padding:7px 10px}.maplabel{bottom:9px;left:12px}.steps{margin-bottom:16px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-/* Cosmic expedition — immersive single scene */
-body{background:#080b20;color:#f5f4ff}.shell{max-width:none;min-height:100svh;padding:0;position:relative;isolation:isolate;display:flex;flex-direction:column}.top{position:relative;z-index:3;max-width:1280px;width:100%;margin:0 auto;padding:20px 30px}.logo{letter-spacing:.04em;font-size:clamp(17px,3vw,26px)}.logo b{color:#a7e8ff}.back,.sound{color:#e0e6fc}.sound{background:#141c39;border-color:#48537b}.layout{display:flex;flex-direction:column;align-items:center;gap:0;flex:1;padding:0 20px 24px}.scene{position:absolute;inset:0;z-index:-1;border:0;border-radius:0;min-height:0;aspect-ratio:auto;background:#080b20}.scene svg{height:100%;width:100%;opacity:.94}.scene:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#07091c66 0%,transparent 25%,transparent 48%,#080b20b0 76%,#080b20 100%);pointer-events:none}.hud{inset:95px 5% auto;z-index:2;max-width:1160px;margin:auto}.hud div{background:#0b112bdc;border:1px solid #6d79a4;border-radius:15px;box-shadow:0 8px 25px #07091c80}.hud strong{font-size:clamp(24px,5vw,42px);color:#eafaff}.hud .gold{color:#ffd799}.maplabel{bottom:auto;top:185px;left:5%;z-index:2;color:#d4defa}.panel{margin-top:clamp(310px,49vh,540px);width:min(100%,720px);background:#101833eb;border:1px solid #66749b;border-radius:24px;padding:clamp(20px,4vw,36px);box-shadow:0 24px 80px #040615aa;backdrop-filter:blur(16px);text-align:center}.eyebrow{color:#b4edff;letter-spacing:.13em}h1{font-size:clamp(27px,4vw,43px);line-height:1.12;letter-spacing:-.03em}.hint{border:0;padding:0;color:#d4dcf0;margin:12px auto;font-size:14px;max-width:47ch}.steps{margin:12px 0 18px}.steps .active{background:#b4edff;box-shadow:0 0 12px #a0e9ff99}.steps .done{background:#74dfc8}.primary{background:#b4edff;border-bottom-color:#589db9;color:#10243a;min-height:52px;box-shadow:0 5px 25px #75c9ed20}.primary:hover{background:#dbf8ff}.ghost{color:#d7e3fa;border-color:#7483a9}input{background:#080f27;border-color:#8296c5;color:#fff;text-align:center}input::placeholder{color:#aab8d8}.scale{margin-top:16px}.labels{color:#c6d3ee}.result{background:#080f28;border-color:#8194bc}.result strong{color:#ffd799}.foot{position:relative;z-index:1;margin:0 auto;padding:8px 20px 18px;text-align:center;color:#b9c5e1}.finalScore{color:#b4edff}#explorer{transition:transform 1.15s cubic-bezier(.16,1,.3,1)}#trail{transition:d 1.15s ease}#clock{display:inline-block;background:#223454;padding:6px 12px;border-radius:20px;font-variant-numeric:tabular-nums}#beginDaily{width:100%;margin-top:18px}#dailyMessage{margin-top:12px}#review{text-align:left}#answers{text-align:left} @media(min-width:1000px){.panel{margin-top:clamp(330px,49vh,540px)}}@media(max-width:780px){.top{padding:14px 12px;gap:6px}.sound{font-size:12px;padding:8px}.back{font-size:12px}.layout{padding:0 12px 18px}.hud{inset:70px 12px auto}.hud strong{font-size:23px}.maplabel{top:130px;left:12px;font-size:9px}.panel{margin-top:clamp(230px,39vh,370px);padding:19px;border-radius:20px}.scene svg{object-fit:cover}.scene:after{background:linear-gradient(180deg,#07091c66,transparent 25%,transparent 42%,#080b20c0 70%,#080b20)}.hint{font-size:13px}.foot{font-size:11px}} @media(prefers-reduced-motion:reduce){#explorer,#trail{transition:none!important}}
-#explorer,#trail{transition:none!important}.scene svg{overflow:visible}.boost-label{position:absolute;z-index:5;left:50%;top:30%;transform:translate(-50%,-50%);pointer-events:none;color:#fff4c4;text-shadow:0 0 15px #f7c476,0 3px 8px #08102b;font-size:clamp(25px,5vw,52px);font-weight:1000;white-space:nowrap;animation:boostFloat 1.4s ease both}@keyframes boostFloat{0%{opacity:0;transform:translate(-50%,0) scale(.8)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-120%) scale(1)}}#next:disabled{opacity:.65}@media(prefers-reduced-motion:reduce){.boost-label{animation:none}}
-#explorer{transform-box:view-box;transform-origin:0 0}.boost-label{animation-duration:2.5s}#altitude,#score{font-variant-numeric:tabular-nums;min-width:5ch;display:block}@media(prefers-reduced-motion:reduce){.boost-label{animation:none}}
-
-/* Separate the compass trajectory from the question. */
-.shell{min-height:100svh}
-.layout{display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 20px 20px}
-.scene{position:relative;inset:auto;z-index:0;isolation:isolate;width:min(100%,1000px);height:clamp(340px,55svh,650px);min-height:0;aspect-ratio:auto;overflow:hidden;border:1px solid #48537b;border-radius:22px}
-.scene svg{display:block;width:100%;height:100%;overflow:hidden}
-.scene:after{background:linear-gradient(180deg,#07091c33,transparent 35%,transparent 80%,#080b2033);z-index:0}
-.hud{inset:12px 14px auto;max-width:none;margin:0}
-.maplabel{top:auto;bottom:9px;left:14px;font-size:10px}
-.panel{position:relative;z-index:1;margin:0!important;width:min(100%,860px);padding:clamp(16px,3vw,26px);flex:none}
-.panel h1{font-size:clamp(23px,3vw,36px);line-height:1.15}
-.foot{padding-bottom:18px}
-@media(max-width:780px){.layout{padding:0 10px 12px;gap:10px}.scene{height:clamp(290px,47svh,450px);border-radius:16px}.hud{inset:8px 8px auto}.hud strong{font-size:20px}.maplabel{bottom:6px;left:8px;font-size:8px}.panel{padding:16px;border-radius:18px}.panel h1{font-size:clamp(22px,5vw,29px)}}
-
-/* Interactivitate */
-.tbar{height:10px;border-radius:9px;background:#22305a;overflow:hidden;margin:2px auto 14px;max-width:420px}.tbar span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#74dfc8,#b4edff);border-radius:9px;transition:width .1s linear}.tbar.low span{background:linear-gradient(90deg,#ff8f8f,#ffc96c)}.tbar.low{animation:throb .5s ease-in-out infinite alternate}@keyframes throb{to{transform:scaleY(1.5)}}
-.hintline{background:#0b112b;border:1px dashed #b4edff;border-radius:14px;padding:10px 14px;margin:8px auto 4px;color:#e6f9ff;font-weight:800;max-width:47ch}
-#hint{white-space:nowrap}#beginPractice{width:100%;margin-top:10px}#end .primary,#end .ghost{display:block;width:100%;margin-top:10px;text-align:center;text-decoration:none}
-.panel.shake{animation:shake .45s}@keyframes shake{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
-#streak{color:#ffb347}.boost-label.milestone{top:58%;font-size:clamp(18px,3.5vw,34px);color:#b4edff;text-shadow:0 0 15px #5fd0ff,0 3px 8px #08102b}
-#fxc{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
-@media(min-width:1100px){
-.shell{max-width:1380px;padding-bottom:40px}.top{max-width:1380px!important}
-.layout{display:grid!important;flex-direction:initial!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px!important;align-items:start!important;padding:0 30px 20px!important;justify-items:stretch}
-.scene{width:100%!important;height:clamp(540px,calc(100svh - 130px),820px)!important;position:sticky!important;top:16px}
-.panel{width:100%!important;min-height:clamp(540px,calc(100svh - 130px),820px);justify-content:center;box-shadow:0 24px 70px #04061566}
-.panel h1{font-size:clamp(32px,3vw,46px)!important}
-.panel .primary,.panel .ghost{font-size:1.05rem}
-}
-@media(prefers-reduced-motion:reduce){.tbar.low,.panel.shake{animation:none!important}}
-</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3270533371549072"
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Hartopia – GeoExpediția","url":"https://hartopia.ro/geoexpeditia.html","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ro","isAccessibleForFree":true,"description":"Joc zilnic de geografie: 7 întrebări, 30 de secunde fiecare, răspunsuri multiple punctate după raritate.","offers":{"@type":"Offer","price":"0","priceCurrency":"RON"}}]</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3270533371549072"
      crossorigin="anonymous"></script>
-<style>.info{display:grid;gap:12px;max-width:1100px;margin:18px auto 0;padding:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.18);border-radius:18px;color:#f5f4ff;font:500 1rem/1.6 system-ui,sans-serif}.info h2{margin:6px 0 0;font-size:1.3rem;color:#fff}.info h3{margin:4px 0 0;font-size:1.05rem;color:#ffd98a}.info p,.info ul,.info ol{margin:0}.info ul,.info ol{padding-left:1.2rem;display:grid;gap:5px}.info a{color:#8eeaff;font-weight:700}</style>
-</head><body><main class="shell"><header class="top"><a class="back" href="./">← Hartopia</a><div class="logo">GEO<b>EXPEDIȚIA</b></div><button id="sound" class="sound" aria-pressed="true">♪ Sunet pornit</button></header><div class="layout"><section class="scene" aria-label="Expediție montană ilustrată"><svg viewBox="0 0 1000 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="cosmicSky" x2="0" y2="1"><stop stop-color="#06071b"/><stop offset=".48" stop-color="#192350"/><stop offset="1" stop-color="#754f85"/></linearGradient><radialGradient id="nebula"><stop stop-color="#8d74f6" stop-opacity=".5"/><stop offset="1" stop-color="#8d74f6" stop-opacity="0"/></radialGradient><linearGradient id="rock" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#b9c9f1"/><stop offset=".25" stop-color="#6175ac"/><stop offset="1" stop-color="#1b2449"/></linearGradient><linearGradient id="brass"><stop stop-color="#fff5c3"/><stop offset=".45" stop-color="#e4a95c"/><stop offset="1" stop-color="#885328"/></linearGradient><radialGradient id="dial"><stop stop-color="#304a77"/><stop offset="1" stop-color="#101a39"/></radialGradient><radialGradient id="planet"><stop stop-color="#d1bbff"/><stop offset="1" stop-color="#6156aa"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="7"/></filter></defs><rect width="1000" height="900" fill="url(#cosmicSky)"/><ellipse cx="350" cy="320" rx="480" ry="260" fill="url(#nebula)" transform="rotate(-25 350 320)"/><circle cx="19.0" cy="11.0" r="2" fill="#99eaff" opacity="0.25"/><circle cx="192.4" cy="108.7" r="0.87" fill="#f3edff" opacity="0.37"/><circle cx="365.7" cy="206.5" r="1.09" fill="#f3edff" opacity="0.49"/><circle cx="539.1" cy="304.2" r="1.31" fill="#f3edff" opacity="0.61"/><circle cx="712.5" cy="401.9" r="0.65" fill="#f3edff" opacity="0.73"/><circle cx="885.9" cy="499.7" r="0.87" fill="#f3edff" opacity="0.85"/><circle cx="59.2" cy="597.4" r="1.09" fill="#f3edff" opacity="0.25"/><circle cx="232.6" cy="695.1" r="1.31" fill="#99eaff" opacity="0.37"/><circle cx="406.0" cy="792.8" r="0.65" fill="#f3edff" opacity="0.49"/><circle cx="579.3" cy="890.6" r="0.87" fill="#f3edff" opacity="0.61"/><circle cx="752.7" cy="88.3" r="1.09" fill="#f3edff" opacity="0.73"/><circle cx="926.1" cy="186.0" r="2" fill="#f3edff" opacity="0.85"/><circle cx="99.4" cy="283.8" r="0.65" fill="#f3edff" opacity="0.25"/><circle cx="272.8" cy="381.5" r="0.87" fill="#f3edff" opacity="0.37"/><circle cx="446.2" cy="479.2" r="1.09" fill="#99eaff" opacity="0.49"/><circle cx="619.6" cy="577.0" r="1.31" fill="#f3edff" opacity="0.61"/><circle cx="792.9" cy="674.7" r="0.65" fill="#f3edff" opacity="0.73"/><circle cx="966.3" cy="772.4" r="0.87" fill="#f3edff" opacity="0.85"/><circle cx="139.7" cy="870.1" r="1.09" fill="#f3edff" opacity="0.25"/><circle cx="313.0" cy="67.9" r="1.31" fill="#f3edff" opacity="0.37"/><circle cx="486.4" cy="165.6" r="0.65" fill="#f3edff" opacity="0.49"/><circle cx="659.8" cy="263.3" r="0.87" fill="#99eaff" opacity="0.61"/><circle cx="833.1" cy="361.1" r="2" fill="#f3edff" opacity="0.73"/><circle cx="6.5" cy="458.8" r="1.31" fill="#f3edff" opacity="0.85"/><circle cx="179.9" cy="556.5" r="0.65" fill="#f3edff" opacity="0.25"/><circle cx="353.3" cy="654.3" r="0.87" fill="#f3edff" opacity="0.37"/><circle cx="526.6" cy="752.0" r="1.09" fill="#f3edff" opacity="0.49"/><circle cx="700.0" cy="849.7" r="1.31" fill="#f3edff" opacity="0.61"/><circle cx="873.4" cy="47.4" r="0.65" fill="#99eaff" opacity="0.73"/><circle cx="46.7" cy="145.2" r="0.87" fill="#f3edff" opacity="0.85"/><circle cx="220.1" cy="242.9" r="1.09" fill="#f3edff" opacity="0.25"/><circle cx="393.5" cy="340.6" r="1.31" fill="#f3edff" opacity="0.37"/><circle cx="566.8" cy="438.4" r="0.65" fill="#f3edff" opacity="0.49"/><circle cx="740.2" cy="536.1" r="2" fill="#f3edff" opacity="0.61"/><circle cx="913.6" cy="633.8" r="1.09" fill="#f3edff" opacity="0.73"/><circle cx="86.9" cy="731.6" r="1.31" fill="#99eaff" opacity="0.85"/><circle cx="260.3" cy="829.3" r="0.65" fill="#f3edff" opacity="0.25"/><circle cx="433.7" cy="27.0" r="0.87" fill="#f3edff" opacity="0.37"/><circle cx="607.1" cy="124.7" r="1.09" fill="#f3edff" opacity="0.49"/><circle cx="780.4" cy="222.5" r="1.31" fill="#f3edff" opacity="0.61"/><circle cx="953.8" cy="320.2" r="0.65" fill="#f3edff" opacity="0.73"/><circle cx="127.2" cy="417.9" r="0.87" fill="#f3edff" opacity="0.85"/><circle cx="300.5" cy="515.7" r="1.09" fill="#99eaff" opacity="0.25"/><circle cx="473.9" cy="613.4" r="1.31" fill="#f3edff" opacity="0.37"/><circle cx="647.3" cy="711.1" r="2" fill="#f3edff" opacity="0.49"/><circle cx="820.7" cy="808.9" r="0.87" fill="#f3edff" opacity="0.61"/><circle cx="994.0" cy="6.6" r="1.09" fill="#f3edff" opacity="0.73"/><circle cx="167.4" cy="104.3" r="1.31" fill="#f3edff" opacity="0.85"/><circle cx="340.8" cy="202.0" r="0.65" fill="#f3edff" opacity="0.25"/><circle cx="514.1" cy="299.8" r="0.87" fill="#99eaff" opacity="0.37"/><circle cx="687.5" cy="397.5" r="1.09" fill="#f3edff" opacity="0.49"/><circle cx="860.9" cy="495.2" r="1.31" fill="#f3edff" opacity="0.61"/><circle cx="34.2" cy="593.0" r="0.65" fill="#f3edff" opacity="0.73"/><circle cx="207.6" cy="690.7" r="0.87" fill="#f3edff" opacity="0.85"/><circle cx="381.0" cy="788.4" r="1.09" fill="#f3edff" opacity="0.25"/><circle cx="554.4" cy="886.2" r="2" fill="#f3edff" opacity="0.37"/><circle cx="727.7" cy="83.9" r="0.65" fill="#99eaff" opacity="0.49"/><circle cx="901.1" cy="181.6" r="0.87" fill="#f3edff" opacity="0.61"/><circle cx="74.5" cy="279.3" r="1.09" fill="#f3edff" opacity="0.73"/><circle cx="247.8" cy="377.1" r="1.31" fill="#f3edff" opacity="0.85"/><circle cx="421.2" cy="474.8" r="0.65" fill="#f3edff" opacity="0.25"/><circle cx="594.6" cy="572.5" r="0.87" fill="#f3edff" opacity="0.37"/><circle cx="767.9" cy="670.3" r="1.09" fill="#f3edff" opacity="0.49"/><circle cx="941.3" cy="768.0" r="1.31" fill="#99eaff" opacity="0.61"/><circle cx="114.7" cy="865.7" r="0.65" fill="#f3edff" opacity="0.73"/><circle cx="288.1" cy="63.4" r="0.87" fill="#f3edff" opacity="0.85"/><circle cx="461.4" cy="161.2" r="2" fill="#f3edff" opacity="0.25"/><circle cx="634.8" cy="258.9" r="1.31" fill="#f3edff" opacity="0.37"/><circle cx="808.2" cy="356.6" r="0.65" fill="#f3edff" opacity="0.49"/><circle cx="981.5" cy="454.4" r="0.87" fill="#f3edff" opacity="0.61"/><circle cx="154.9" cy="552.1" r="1.09" fill="#99eaff" opacity="0.73"/><circle cx="328.3" cy="649.8" r="1.31" fill="#f3edff" opacity="0.85"/><circle cx="501.6" cy="747.6" r="0.65" fill="#f3edff" opacity="0.25"/><circle cx="675.0" cy="845.3" r="0.87" fill="#f3edff" opacity="0.37"/><circle cx="848.4" cy="43.0" r="1.09" fill="#f3edff" opacity="0.49"/><circle cx="21.8" cy="140.8" r="1.31" fill="#f3edff" opacity="0.61"/><circle cx="195.1" cy="238.5" r="0.65" fill="#f3edff" opacity="0.73"/><circle cx="368.5" cy="336.2" r="2" fill="#99eaff" opacity="0.85"/><circle cx="541.9" cy="433.9" r="1.09" fill="#f3edff" opacity="0.25"/><circle cx="715.2" cy="531.7" r="1.31" fill="#f3edff" opacity="0.37"/><circle cx="888.6" cy="629.4" r="0.65" fill="#f3edff" opacity="0.49"/><circle cx="62.0" cy="727.1" r="0.87" fill="#f3edff" opacity="0.61"/><circle cx="235.3" cy="824.9" r="1.09" fill="#f3edff" opacity="0.73"/><circle cx="408.7" cy="22.6" r="1.31" fill="#f3edff" opacity="0.85"/><circle cx="582.1" cy="120.3" r="0.65" fill="#99eaff" opacity="0.25"/><circle cx="755.5" cy="218.1" r="0.87" fill="#f3edff" opacity="0.37"/><circle cx="928.8" cy="315.8" r="1.09" fill="#f3edff" opacity="0.49"/><circle cx="102.2" cy="413.5" r="1.31" fill="#f3edff" opacity="0.61"/><circle cx="275.6" cy="511.2" r="2" fill="#f3edff" opacity="0.73"/><circle cx="448.9" cy="609.0" r="0.87" fill="#f3edff" opacity="0.85"/><circle cx="622.3" cy="706.7" r="1.09" fill="#f3edff" opacity="0.25"/><circle cx="795.7" cy="804.4" r="1.31" fill="#99eaff" opacity="0.37"/><circle cx="969.0" cy="2.2" r="0.65" fill="#f3edff" opacity="0.49"/><circle cx="142.4" cy="99.9" r="0.87" fill="#f3edff" opacity="0.61"/><circle cx="315.8" cy="197.6" r="1.09" fill="#f3edff" opacity="0.73"/><circle cx="489.2" cy="295.4" r="1.31" fill="#f3edff" opacity="0.85"/><circle cx="662.5" cy="393.1" r="0.65" fill="#f3edff" opacity="0.25"/><circle cx="835.9" cy="490.8" r="0.87" fill="#f3edff" opacity="0.37"/><circle cx="9.3" cy="588.5" r="1.09" fill="#99eaff" opacity="0.49"/><circle cx="182.6" cy="686.3" r="2" fill="#f3edff" opacity="0.61"/><circle cx="356.0" cy="784.0" r="0.65" fill="#f3edff" opacity="0.73"/><circle cx="529.4" cy="881.7" r="0.87" fill="#f3edff" opacity="0.85"/><circle cx="702.7" cy="79.5" r="1.09" fill="#f3edff" opacity="0.25"/><circle cx="876.1" cy="177.2" r="1.31" fill="#f3edff" opacity="0.37"/><circle cx="49.5" cy="274.9" r="0.65" fill="#f3edff" opacity="0.49"/><g opacity=".8"><circle cx="805" cy="190" r="95" fill="url(#planet)"/><ellipse cx="805" cy="190" rx="149" ry="23" transform="rotate(-27 805 190)" fill="none" stroke="#dac6ff" stroke-width="9" opacity=".54"/></g><g stroke="#c3d6ff" stroke-width="1" stroke-dasharray="3 10" opacity=".18"><path d="M75 800H925"/><path d="M75 710H925"/><path d="M75 620H925"/><path d="M75 530H925"/><path d="M75 440H925"/><path d="M75 350H925"/><path d="M75 260H925"/><path d="M75 170H925"/></g><g fill="#e1e9ff" font-family="system-ui" font-size="15" opacity=".8"><text x="77" y="792">0 m</text><text x="77" y="702">1000 m</text><text x="77" y="612">2000 m</text><text x="77" y="522">3000 m</text><text x="77" y="432">4000 m</text><text x="77" y="342">5000 m</text><text x="77" y="252">6000 m</text><text x="77" y="162">7000 m</text></g><path d="M0 900L0 760 145 600 245 690 385 370 510 580 650 430 855 735 1000 670V900Z" fill="#22294e"/><path d="M80 900L235 700 315 735 500 145 670 550 730 510 960 900Z" fill="url(#rock)"/><path d="M500 145L670 550 730 510 960 900 640 900 565 680 585 515 510 370Z" fill="#262b57"/><path d="M500 145L423 391 467 366 489 404 514 358 555 407 575 365Z" fill="#dbe7ff"/><path d="M235 700L315 735 423 391 380 617 420 669 345 900H80Z" fill="#3c507b"/><path d="M0 850L180 780 330 830 520 755 700 845 850 780 1000 825V900H0Z" fill="#121a35"/><path d="M500 800L500 170" stroke="#d7ccff" stroke-width="2" stroke-dasharray="4 12" opacity=".6"/><path id="trail" d="M500 800L500 800" stroke="#8eeaff" stroke-width="7" stroke-linecap="round" opacity=".8"/><g id="explorer" style="transform:translate(500px,800px)"><circle r="65" fill="#8feaff" opacity=".25" filter="url(#glow)"/><circle r="47" fill="#131c38" stroke="#fff1bc" stroke-width="2"/><circle r="42" fill="url(#brass)"/><circle r="35" fill="url(#dial)" stroke="#ffedbd" stroke-width="1.5"/><path d="M0 -29V-24" stroke="#d1d9ee" stroke-width="2" transform="rotate(0)"/><path d="M0 -29V-24" stroke="#d1d9ee" stroke-width="1" transform="rotate(30)"/><path d="M0 -29V-24" stroke="#d1d9ee" stroke-width="1" transform="rotate(60)"/><path d="M0 -29V-24" stroke="#d1d9ee" stroke-width="2" transform="rotate(90)"/><path d="M0 -29V-24" stroke="#d1d9ee" stroke-width="1" transform="rotate(120)"/><path d="M0 -29V-24" stroke="#d1d9ee" stroke-width="1" transform="rotate(150)"/><path d="M0 -29V-24" stroke="#d1d9ee" stroke-width="2" transform="rotate(180)"/><path d="M0 -29V-24" stroke="#d1d9ee" stroke-width="1" transform="rotate(210)"/><path d="M0 -29V-24" stroke="#d1d9ee" stroke-width="1" transform="rotate(240)"/><path d="M0 -29V-24" stroke="#d1d9ee" stroke-width="2" transform="rotate(270)"/><path d="M0 -29V-24" stroke="#d1d9ee" stroke-width="1" transform="rotate(300)"/><path d="M0 -29V-24" stroke="#d1d9ee" stroke-width="1" transform="rotate(330)"/><g font-size="9" fill="#fff5d5" text-anchor="middle" font-weight="800"><text y="-16">N</text><text y="23">S</text><text x="22" y="3">E</text><text x="-22" y="3">V</text></g><path d="M0 -20L8 4 0 0 -8 4Z" fill="#ffca7e"/><path d="M0 20L8 -4 0 0 -8 -4Z" fill="#91d9f9"/><circle r="3" fill="#fff4dd"/></g></svg><div class="hud"><div><small>ALTITUDINE</small><strong id="altitude">0 m</strong></div><div><small>SERIE</small><strong id="streak">0</strong></div><div><small>SCOR TOTAL</small><strong class="gold" id="score">0 P</strong></div></div><span class="maplabel">ASCENSIUNE COSMICĂ · 0–7.000 M</span></section><section class="panel"><div id="welcome"><p class="eyebrow">PROVOCAREA ZILNICĂ</p><h1>Expediția de azi</h1><p id="dailyInfo" class="muted"></p><p>7 întrebări · o singură încercare pe zi. Ai 25 de secunde pentru fiecare răspuns.</p><p id="dayStreak" class="muted" hidden></p><button id="beginDaily" class="primary">Începe expediția ↗</button><button id="beginPractice" class="ghost">Antrenament liber · altă expediție oricând</button><p id="dailyMessage" role="status" class="muted"></p></div><div id="game" hidden><div class="eyebrow" id="round"></div><p id="clock" class="eyebrow"></p><div class="tbar" id="tbar" aria-hidden="true"><span id="tfill"></span></div><div class="steps" id="steps" aria-hidden="true"></div><p class="eyebrow" id="category"></p><h1 id="question"></h1><p class="hint">Alege un răspuns rar și urcă mai sus.</p><div class="scale" aria-hidden="true"><span style="background:#8798ae"></span><span style="background:#63bcae"></span><span style="background:#7c9fe8"></span><span style="background:#c9a1f2"></span><span style="background:#ffca71"></span></div><div class="labels"><span>Comun · 10 P</span><span>Rar · 100 P</span></div><p id="hintline" class="hintline" hidden></p><form id="form"><label for="guess">RĂSPUNSUL TĂU</label><input id="guess" maxlength="80" autocomplete="off" placeholder="Scrie un răspuns…" required><div class="actions"><button type="submit" class="primary" id="submit">Verifică răspunsul ↗</button><button type="button" class="ghost" id="hint">💡 Indiciu −50%</button><button type="button" class="ghost" id="skip">Pas</button></div></form><div id="feedback" class="result" role="status" hidden></div><details id="reveal" hidden><summary>Explorează toate răspunsurile acceptate</summary><ul id="answers"></ul></details><button id="next" class="primary" hidden>Continuă →</button></div><div id="end" hidden><p class="eyebrow">JURNAL DE EXPEDIȚIE</p><h2 id="endTitle"></h2><p class="finalScore" id="finalScore"></p><p id="best" class="muted"></p><ol id="review"></ol><button id="share" class="primary">Trimite rezultatul 📤</button><button id="again" class="ghost">Încă o expediție de antrenament</button><a class="ghost" href="./">Înapoi la Hartopia</a></div></section></div><section class="info" aria-labelledby="info-h">
-<h2 id="info-h">Cum funcționează GeoExpediția</h2>
-<p>GeoExpediția este provocarea zilnică Hartopia. În fiecare zi, toți jucătorii primesc <strong>aceleași 7 întrebări</strong>. Nu alegi dintre variante: <strong>scrii singur răspunsul</strong>, iar pentru fiecare întrebare ai 25 de secunde.</p>
-<ul>
-<li>Fiecare întrebare acceptă mai multe răspunsuri corecte, de exemplu „Numește un stat cu litoral la Marea Neagră”.</li>
-<li>Un răspuns corect, dar foarte la îndemână, aduce <strong>10 puncte</strong>. Unul corect și rar aduce <strong>până la 100 de puncte</strong>.</li>
-<li>Poți cere un indiciu, dar punctele scad la jumătate. Poți și să sari peste o întrebare.</li>
-<li>Ai o singură încercare oficială pe zi. Modul antrenament îți dă oricând alte expediții, fără să-ți afecteze scorul zilei.</li>
-</ul>
-<h3>Un exemplu</h3>
-<p>La întrebarea „Numește un stat care are frontieră terestră cu România”, Ungaria aduce 10 puncte, Republica Moldova 30, Ucraina 60, iar Serbia 100. Toate sunt corecte, dar Serbia e cea la care se gândesc cei mai puțini.</p>
-<h3>Ce înveți</h3>
-<p>Pentru că nu vezi variante, trebuie să-ți amintești singur, cel mai eficient fel de a învăța. Iar căutarea unui răspuns rar te face să treci în revistă mai multe țări, nu doar pe cea mai cunoscută. După fiecare întrebare poți vedea toate răspunsurile acceptate.</p>
-<p>Punctajele de raritate sunt estimări editoriale ale Hartopia, nu statistici măsurate pe jucători. Mai multe: <a href="/jocuri/geoexpeditia/">pagina jocului</a> · <a href="/surse.html">surse și metodă</a> · <a href="/ghiduri/">ghiduri de geografie</a>.</p>
-</section>
-<p class="foot">Punctajele de raritate sunt estimări editoriale, nu statistici măsurate. Altitudinea este simbolică. Încercarea și recordul sunt salvate în browser. Provocarea se schimbă la miezul nopții, ora României.</p></main><script src="tari.js?v=20261212"></script><script src="cont.js?v=20261204a"></script><script>
-'use strict';
-const bank=[
-{c:'Europa',q:'Numește un stat membru al Uniunii Europene.',rows:[['România',10],['Franța',10],['Germania',10],['Italia',10],['Spania',10],['Polonia',20],['Grecia',20],['Ungaria',20],['Portugalia',30],['Austria',30],['Belgia',30],['Țările de Jos',30,'Olanda'],['Suedia',30],['Danemarca',40],['Finlanda',40],['Irlanda',40],['Bulgaria',40],['Cehia',50,'Republica Cehă'],['Croația',60],['Slovacia',70],['Slovenia',80],['Lituania',80],['Letonia',90],['Estonia',90],['Luxemburg',90,'Luxembourg'],['Cipru',90],['Malta',100]]},
-{c:'Hidrografie',q:'Numește un stat traversat sau mărginit de Dunăre.',rows:[['România',10],['Ungaria',20],['Germania',20],['Austria',30],['Bulgaria',30],['Serbia',40],['Slovacia',70],['Croația',80],['Ucraina',90],['Republica Moldova',100,'Moldova']]},
-{c:'România',q:'Numește un județ al României care se învecinează cu Ucraina.',rows:[['Suceava',10],['Maramureș',20],['Botoșani',40],['Satu Mare',60],['Tulcea',100]]},
-{c:'Europa',q:'Numește un stat european fără ieșire la mare (inclusiv microstate și Kosovo).',rows:[['Elveția',10,'Switzerland'],['Austria',20],['Ungaria',20],['Cehia',30,'Republica Cehă'],['Slovacia',40],['Serbia',40],['Belarus',50,'Bielorusia'],['Republica Moldova',50,'Moldova'],['Macedonia de Nord',70],['Luxemburg',80,'Luxembourg'],['Andorra',80],['San Marino',90],['Liechtenstein',100,'Lichtenstein','Lichetein','Lichenstein','Lichtentein'],['Vatican',90,'Cetatea Vaticanului','Statul Cetății Vaticanului'],['Kosovo',80]]},
-{c:'Africa',q:'Numește un stat african traversat de Ecuator (inclusiv insule).',rows:[['Kenya',10],['Uganda',30],['Republica Democratică Congo',40,'RD Congo','R D Congo','Congo Kinshasa','Republica Democrată Congo'],['Republica Congo',60,'Congo Brazzaville','Republica Congoului'],['Gabon',70],['Somalia',80],['São Tomé și Príncipe',100,'Sao Tome si Principe','Sao Tome and Principe']]},
-{c:'America de Sud',q:'Numește un stat suveran din America de Sud.',rows:[['Brazilia',10],['Argentina',10],['Chile',20],['Peru',20],['Columbia',30,'Colombia'],['Venezuela',40],['Ecuador',50],['Bolivia',50],['Uruguay',60],['Paraguay',70],['Guyana',90],['Surinam',100,'Suriname']]},
-{c:'Europa',q:'Numește un stat care are litoral la Marea Baltică.',rows:[['Germania',10],['Suedia',20],['Polonia',20],['Danemarca',30],['Finlanda',40],['Rusia',50,'Federația Rusă'],['Estonia',80],['Letonia',90],['Lituania',100]]},
-{c:'Asia',q:'Numește un stat suveran care se învecinează terestru cu India.',rows:[['China',10],['Pakistan',20],['Nepal',40],['Bangladesh',60],['Myanmar',80,'Birmania'],['Bhutan',100]]},
-{c:'Europa',q:'Numește un stat care se învecinează cu Germania.',rows:[['Franța',10],['Polonia',15],['Austria',30],['Elveția',30],['Cehia',60,'Republica Cehă'],['Țările de Jos',60,'Olanda'],['Belgia',60],['Danemarca',85],['Luxemburg',100]]},
-{c:'Asia',q:'Numește un stat din Asia Centrală (clasificarea ONU).',rows:[['Kazahstan',10],['Uzbekistan',30],['Turkmenistan',60],['Kârgâzstan',85,'Kirghizstan','Kirgizstan'],['Tadjikistan',100]]},
-{c:'România',q:'Numește un județ care se învecinează cu Ungaria.',rows:[['Bihor',10],['Arad',30],['Satu Mare',60],['Timiș',100]]},
-{c:'Europa',q:'Numește un stat care se învecinează terestru cu Italia.',rows:[['Franța',10],['Elveția',15],['Austria',30],['Slovenia',60],['Vatican',85,'Cetatea Vaticanului'],['San Marino',100]]},
-{c:'Africa',q:'Numește un stat nord-african suveran conform clasificării ONU.',rows:[['Egipt',10],['Maroc',15],['Tunisia',30],['Algeria',60],['Libia',85],['Sudan',100]]},
-{c:'America',q:'Numește un stat suveran din America Centrală, fără Mexic.',rows:[['Panama',10],['Costa Rica',15],['Guatemala',30],['Honduras',60],['Nicaragua',85],['El Salvador',85],['Belize',100]]},
-{c:'Europa',q:'Numește un stat nordic suveran.',rows:[['Suedia',10],['Norvegia',15],['Finlanda',30],['Danemarca',60],['Islanda',100]]},
-{c:'Asia',q:'Numește un stat membru al Consiliului de Cooperare al Golfului.',rows:[['Arabia Saudită',10],['Emiratele Arabe Unite',15,'EAU'],['Qatar',30],['Kuweit',60,'Kuwait'],['Oman',85],['Bahrain',100]]},
-{c:'Africa',q:'Numește un stat suveran care se învecinează cu Africa de Sud.',rows:[['Namibia',10],['Zimbabwe',15],['Mozambic',30],['Botswana',60],['Lesotho',85],['Eswatini',100,'Swaziland']]},
-{c:'Europa',q:'Numește un stat care se învecinează terestru cu Polonia.',rows:[['Germania',10],['Ucraina',15],['Cehia',30,'Republica Cehă'],['Slovacia',60],['Belarus',60,'Bielorusia'],['Rusia',85],['Lituania',100]]},
-{c:'Asia',q:'Numește un stat care se învecinează terestru cu Thailanda.',rows:[['Myanmar',10,'Birmania'],['Cambodgia',30],['Laos',60],['Malaysia',100,'Malaezia']]},
-{c:'România',q:'Numește un județ al României cu litoral la Marea Neagră.',rows:[['Constanța',10],['Tulcea',100]]},
-{c:'Europa',q:'Numește un stat din Benelux.',rows:[['Belgia',10],['Țările de Jos',30,'Olanda'],['Luxemburg',100]]},
-{c:'Asia',q:'Numește un stat suveran de pe Peninsula Coreeană.',rows:[['Coreea de Sud',10,'Republica Coreea'],['Coreea de Nord',100]]},
-{"c":"Europa","q":"Numește un stat care are frontieră terestră cu România.","rows":[["Ungaria",10],["Bulgaria",15],["Republica Moldova",30,"Moldova"],["Ucraina",60],["Serbia",100]]},
-{"c":"Europa","q":"Numește un stat care are frontieră terestră cu Elveția.","rows":[["Franța",10],["Germania",15],["Italia",30],["Austria",60],["Liechtenstein",100,"Lichetein","Lichtenstein"]]},
-{"c":"Europa","q":"Numește un stat cu litoral la Marea Neagră.","rows":[["România",10],["Turcia",15],["Bulgaria",30],["Ucraina",60],["Rusia",85],["Georgia",100]]},
-{"c":"Europa","q":"Numește un stat care se învecinează terestru cu Austria.","rows":[["Germania",10],["Italia",15],["Ungaria",30],["Elveția",30],["Cehia",60],["Slovacia",85],["Slovenia",85],["Liechtenstein",100,"Lichetein","Lichtenstein"]]},
-{"c":"Africa","q":"Numește un stat care se învecinează terestru cu Egiptul.","rows":[["Libia",10],["Israel",60],["Sudan",100]]},
-{"c":"America","q":"Numește un stat suveran cu frontieră terestră cu Mexicul.","rows":[["Statele Unite ale Americii",10,"SUA","Statele Unite","USA"],["Guatemala",60],["Belize",100]]},
-{"c":"Asia","q":"Numește un stat cu frontieră terestră cu Mongolia.","rows":[["China",10],["Rusia",100]]},
-{"c":"Europa","q":"Numește un stat baltic.","rows":[["Lituania",10],["Letonia",60],["Estonia",100]]},
-{"c":"Asia","q":"Numește un stat cu frontieră terestră cu Vietnamul.","rows":[["China",10],["Cambodgia",60],["Laos",100]]},
-{"c":"Africa","q":"Numește un stat cu frontieră terestră cu Kenya.","rows":[["Tanzania",10],["Uganda",15],["Somalia",30],["Etiopia",60],["Sudanul de Sud",100,"Sudan de Sud"]]},
-{"c":"America de Sud","q":"Numește un stat cu frontieră terestră cu Argentina.","rows":[["Brazilia",10],["Chile",15],["Uruguay",30],["Paraguay",85],["Bolivia",100]]},
-{"c":"Asia","q":"Numește un stat cu frontieră terestră cu Nepalul.","rows":[["India",10],["China",100]]},
-{"c":"Europa","q":"Numește un stat cu frontieră terestră cu Grecia.","rows":[["Turcia",10],["Albania",30],["Bulgaria",60],["Macedonia de Nord",100]]},
-{"c":"Africa","q":"Numește un stat suveran cu frontieră terestră cu Marocul, în afara Saharei Occidentale.","rows":[["Algeria",10],["Spania",100]]},
-{"c":"Asia","q":"Numește un stat cu frontieră terestră cu Bangladesh.","rows":[["India",10],["Myanmar",100,"Birmania"]]},
-{"c":"Europa","q":"Numește un stat cu frontieră terestră cu Norvegia.","rows":[["Suedia",10],["Finlanda",60],["Rusia",100]]},
-{"c":"Africa","q":"Numește un stat cu frontieră terestră cu Rwanda.","rows":[["Uganda",10],["Tanzania",30],["Republica Democratică Congo",85,"RD Congo"],["Burundi",100]]},
-{"c":"America de Sud","q":"Numește un stat cu frontieră terestră cu Ecuadorul.","rows":[["Columbia",10,"Colombia"],["Peru",100]]},
-{"c":"Asia","q":"Numește un stat cu frontieră terestră cu Laos.","rows":[["China",10],["Vietnam",15],["Thailanda",30],["Cambodgia",60],["Myanmar",100,"Birmania"]]}
-];
+<link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/karla-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="colaj.css?v=1796481927">
+<link rel="stylesheet" href="geoexpeditia.css?v=2">
+</head>
+<body class="g2">
+<header class="g2-top">
+  <a class="g2-back" href="/">← Hartopia</a>
+  <a class="g2-logo" href="#" id="g2-logo" aria-label="GeoExpediția, ecranul de start"><span class="g2-logo-globe" aria-hidden="true"></span><span>Geo<b>Expediția</b></span></a>
+  <button class="g2-icon" id="g2-sound" type="button" aria-pressed="true" aria-label="Sunet pornit">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="g2-wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+  </button>
+</header>
 
-// fără țările transcontinentale și Vatican (continent ambiguu / fără populație), ca întrebările să aibă un singur răspuns corect
-const geoData=window.HM_TARI.filter(r=>!r[5]&&r[4]!==null).map(r=>r.slice(0,5));
-const continentNames={E:'Europa',A:'Asia',F:'Africa',N:'America de Nord și Centrală',S:'America de Sud',O:'Oceania'};
-const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const aliases={'Liechtenstein':['Lichetein','Lichtenstein'],'Țările de Jos':['Olanda'],'Republica Moldova':['Moldova'],'Myanmar':['Birmania'],'Columbia':['Colombia'],'Cehia':['Republica Cehă'],'Statele Unite ale Americii':['SUA','USA'],'R.D. Congo':['RD Congo','Republica Democratică Congo'],'Cabo Verde':['Capul Verde']};
-const generated=[], signatures=new Set();
-function addSet(category,question,eligible,capital=false){const unique=new Map();eligible.forEach(r=>{let name=capital?r[1]:r[0];if(name)unique.set(clean(name),r)});if(unique.size<4||unique.size>35)return;const sig=[...unique.keys()].sort().join('|');if(signatures.has(sig))return;signatures.add(sig);let ranked=[...unique.values()].sort((a,b)=>b[4]-a[4]||a[0].localeCompare(b[0]));let rs=ranked.map((r,j)=>{let name=capital?r[1]:r[0],tier=[10,15,30,60,85,100][Math.min(5,Math.round(j*5/(ranked.length-1)))];return [name,tier,...(aliases[name]||[])]});generated.push({c:category,q:question,rows:rs})}
-const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-const groups=[['Toată lumea',geoData],...Object.entries(continentNames).map(([k,n])=>[n,geoData.filter(r=>r[2]===k)])];
-for(const [region,rs] of groups){let loc=region==='Toată lumea'?'din lume':'din '+region;
-for(let cap of [false,true]){let noun=cap?'o capitală':'un stat',cat=cap?'Capitale':'State',name=r=>clean(cap?r[1]||'':r[0]);let arr=rs.filter(r=>!cap||r[1]);
-for(let l of letters){let lower=l.toLowerCase();addSet(cat,'Numește '+noun+' '+loc+' al cărui nume începe cu litera '+l+'.',arr.filter(r=>name(r).startsWith(lower)),cap);addSet(cat,'Numește '+noun+' '+loc+' al cărui nume se termină cu litera '+l+'.',arr.filter(r=>name(r).endsWith(lower)),cap);addSet(cat,'Numește '+noun+' '+loc+' al cărui nume conține litera '+l+'.',arr.filter(r=>name(r).includes(lower)),cap)}
-for(let n=4;n<=18;n++){addSet(cat,'Numește '+noun+' '+loc+' cu exact '+n+' litere în nume (fără spații și semne).',arr.filter(r=>name(r).replace(/[^a-z]/g,'').length===n),cap)}
-}
-for(const [lo,hi] of [[0,1000],[1000,10000],[10000,50000],[50000,100000],[100000,250000],[250000,500000],[500000,1000000],[1000000,2500000],[2500000,10000000]]){addSet('Suprafață','Numește un stat '+loc+' cu suprafața între '+lo.toLocaleString('ro-RO')+' și '+hi.toLocaleString('ro-RO')+' km² (limita superioară exclusă).',rs.filter(r=>r[3]>=lo&&r[3]<hi))}
-}
-// Additional compound clues with geographically meaningful region and name constraints.
-for(const [region,rs] of groups){let loc=region==='Toată lumea'?'din lume':'din '+region;for(const cap of [false,true]){let noun=cap?'o capitală':'un stat',cat=cap?'Capitale':'State',name=r=>clean(cap?r[1]||'':r[0]),arr=rs.filter(r=>!cap||r[1]);for(let l of letters){let lower=l.toLowerCase();for(let min of [5,7,9,11]){addSet(cat,'Numește '+noun+' '+loc+' cu litera '+l+' în nume și cel puțin '+min+' litere (fără spații și semne).',arr.filter(r=>name(r).includes(lower)&&name(r).replace(/[^a-z]/g,'').length>=min),cap)}}}}
-const oldBankLength=bank.length;
-const buckets=new Map();generated.forEach(q=>{if(!buckets.has(q.c))buckets.set(q.c,[]);buckets.get(q.c).push(q)});
-const mixed=[];while([...buckets.values()].some(a=>a.length)){for(const a of buckets.values())if(a.length)mixed.push(a.shift())}
-bank.push(...mixed.slice(0,700-oldBankLength));
-const $=id=>document.getElementById(id);
-const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[-’']/g,' ').replace(/\s+/g,' ').trim();
-function distance(a,b){const d=Array.from({length:a.length+1},(_,i)=>Array.from({length:b.length+1},(_,j)=>i===0?j:j===0?i:0));for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[a.length][b.length]}
-const compact=s=>norm(s).replace(/[^a-z0-9]/g,'');
-// toate numele cunoscute (țări, capitale, răspunsurile tuturor întrebărilor): un nume exact care nu e răspuns la întrebarea curentă e respins, nu corectat
-let KNOWN=null;
-function known(){if(!KNOWN){KNOWN=new Set();window.HM_TARI.forEach(r=>{KNOWN.add(compact(r[0]));if(r[1])KNOWN.add(compact(r[1]))});bank.forEach(q=>q.rows.forEach(r=>[r[0],...r.slice(2)].forEach(n=>KNOWN.add(compact(n)))))}return KNOWN}
-function match(q,s){const a=compact(s);if(!a)return;const candidates=q.rows.map(r=>({r,names:[r[0],...r.slice(2)].map(compact)}));const exact=candidates.filter(x=>x.names.includes(a));if(exact.length===1)return exact[0].r;if(exact.length>1||a.length<4||known().has(a))return;const scored=candidates.map(x=>({r:x.r,d:Math.min(...x.names.map(b=>{let limit=b.length<=4?0:b.length<=7?1:b.length<=11?2:3;let n=distance(a,b);return n<=limit&&n/Math.max(a.length,b.length)<=.28?n:Infinity}))})).sort((x,y)=>x.d-y.d);if(scored.length&&Number.isFinite(scored[0].d)&&(!scored[1]||scored[0].d<scored[1].d))return scored[0].r}
+<div class="g2-preview" role="note">GeoExpediția are un nou format: răspunsuri multiple și 30 de secunde pe întrebare. Banca de întrebări crește în fiecare săptămână.</div>
 
-let order=[],i=0,total=0,history=[],locked=false,sound=true,ctx,practice=false,streak=0,hintUsed=false,prevV=0;
-$('sound').onclick=()=>{sound=!sound;$('sound').setAttribute('aria-pressed',String(sound));$('sound').textContent=sound?'♪ Sunet pornit':'♪ Sunet oprit';if(sound)tone(40)};
-function tone(p){if(!sound)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();let n=p?[440,550,660,p>=80?880:740]:[220,165];n.forEach((f,j)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+j*.09;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.055,t);g.gain.exponentialRampToValueAtTime(.001,t+.17);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.18)})}catch(e){}}
+<main class="g2-main">
 
-const REDUCED=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fxc=document.createElement('canvas');fxc.id='fxc';fxc.setAttribute('aria-hidden','true');document.body.append(fxc);
-let parts=[],fxRaf=0;
-function confetti(n,ox,oy,power){if(REDUCED)return;const W=fxc.width=innerWidth,H=fxc.height=innerHeight,cols=['#b4edff','#ffd799','#74dfc8','#c9a1f2','#ff8f8f','#fff'];for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,v=(power||8)*(.35+Math.random());parts.push({x:ox*W,y:oy*H,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(power||8)*.5,r:3+Math.random()*4,c:cols[k%cols.length],life:70+Math.random()*40,rot:Math.random()*6})}if(!fxRaf)fxRaf=requestAnimationFrame(fxLoop)}
-function fxLoop(){const c=fxc.getContext('2d');c.clearRect(0,0,fxc.width,fxc.height);parts=parts.filter(p=>p.life>0);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.28;p.vx*=.99;p.life--;p.rot+=.2;c.globalAlpha=Math.min(1,p.life/30);c.fillStyle=p.c;c.save();c.translate(p.x,p.y);c.rotate(p.rot);c.fillRect(-p.r,-p.r/2,p.r*2,p.r);c.restore()});c.globalAlpha=1;fxRaf=parts.length?requestAnimationFrame(fxLoop):0}
-function buzz(a){try{navigator.vibrate&&navigator.vibrate(a)}catch(e){}}
-function beep(f,d,v){if(!sound)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(v||.05,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
-function milestone(k){let l=document.createElement('div');l.className='boost-label milestone';l.textContent='⛺ Tabăra '+(k*1000).toLocaleString('ro-RO')+' m';document.querySelector('.scene').append(l);setTimeout(()=>l.remove(),2200);[784,988,1175,1568].forEach((f,j)=>setTimeout(()=>beep(f,.18,.04),j*70));confetti(26,.5,.3,6)}
-function bumpDays(){try{let d=JSON.parse(localStorage.getItem('hm-geo-days')||'null')||{n:0,last:''};if(d.last===day)return;let y=new Date(Date.parse(day+'T00:00:00Z')-864e5).toISOString().slice(0,10);d.n=d.last===y?d.n+1:1;d.last=day;localStorage.setItem('hm-geo-days',JSON.stringify(d))}catch(e){}}
-function dayStreak(){try{let d=JSON.parse(localStorage.getItem('hm-geo-days')||'null');if(!d)return 0;let y=new Date(Date.parse(day+'T00:00:00Z')-864e5).toISOString().slice(0,10);return d.last===day||d.last===y?d.n:0}catch(e){return 0}}
-const roDay=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Bucharest',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-const day=roDay(), key='hm-geo-daily-v1:'+day;
-const dayIndex=Math.floor(Date.parse(day+'T00:00:00Z')/86400000);
-let timer=0,deadline=0,preview=false;
-const tiers=[10,15,30,60,85,100];
-bank.forEach(q=>q.rows.forEach(r=>{r[1]=tiers.reduce((a,b)=>Math.abs(b-r[1])<Math.abs(a-r[1])?b:a)}));
-function dailyQuestions(){let a=bank.slice(),seed=17431;for(let j=a.length-1;j>0;j--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;let k=seed%(j+1);[a[j],a[k]]=[a[k],a[j]]}let offset=(dayIndex*7)%a.length;return Array.from({length:7},(_,j)=>a[(offset+j)%a.length])}
-function readDaily(){try{return JSON.parse(localStorage.getItem(key)||'null')}catch(e){return null}}
-function saveDaily(status){if(practice)return true;try{localStorage.setItem(key,JSON.stringify({status,total,history}));return true}catch(e){return false}}
-function showDaily(){let d=readDaily(),ds=dayStreak();$('dayStreak').hidden=!ds;$('dayStreak').textContent='🔥 Serie: '+ds+(ds===1?' zi':' zile')+' la rând';$('dailyInfo').textContent=day.split('-').reverse().join('.')+' · Aceleași întrebări pentru toți';if(d){$('beginDaily').disabled=true;$('dailyMessage').textContent=d.status==='done'?'Ai terminat provocarea: '+d.total+' / 700 P. Următoarea la miezul nopții (ora României).':'Ai început deja provocarea de azi. O nouă încercare nu este disponibilă.'}}
-function newGame(){if(readDaily()){showDaily();return}if(roDay()!==day){location.reload();return}order=dailyQuestions();i=0;total=0;history=[];if(!saveDaily('started')){$('dailyMessage').textContent='Activează stocarea locală pentru a începe.';return}$('welcome').hidden=true;$('end').hidden=true;$('game').hidden=false;render()}
-$('beginDaily').onclick=()=>{if(sound){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){}}newGame()};
-window.addEventListener('storage',e=>{if(e.key===key&&!$('welcome').hidden)showDaily()});
-function tick(){let ms=Math.max(0,deadline-Date.now()),left=Math.ceil(ms/1000),tot=preview?3000:25000;$('tfill').style.width=(preview?100:ms/tot*100)+'%';let low=!preview&&left<=5&&left>0;$('tbar').classList.toggle('low',low);if(low&&left!==tick.last){beep(1100,.05,.03)}tick.last=left;$('clock').textContent=preview?'Pregătește-te · '+left+' s':'Timp rămas · '+left+' s';if(left)return;if(preview){preview=false;deadline=Date.now()+25000;$('form').hidden=false;$('guess').focus();tick()}else finish(null,'',true)}
-let displayed=0,flight=0,lastPaint=-1;const numberFormat=new Intl.NumberFormat('ro-RO');
-function drawAltitude(v){let y=800-Math.min(700,v)*.9;const explorer=$('explorer');explorer.style.removeProperty('transform');explorer.setAttribute('transform','translate(500 '+y.toFixed(3)+')');$('trail').setAttribute('d','M500 800L500 '+y.toFixed(3));let rounded=Math.round(v*10);if(rounded!==lastPaint){$('score').textContent=Math.round(v)+' P';$('altitude').textContent=numberFormat.format(rounded)+' m';lastPaint=rounded}displayed=v}
-function mountain(){cancelAnimationFrame(flight);drawAltitude(total);prevV=Math.floor(total/100)}
-function flightSound(p,duration){if(!sound||!p)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();let t=ctx.currentTime,seconds=duration/1000,o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(165,t);o.frequency.exponentialRampToValueAtTime(400+p*5,t+seconds*.85);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.045,t+.09);g.gain.exponentialRampToValueAtTime(.001,t+seconds);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+seconds)}catch(e){}}
-function ascend(p){cancelAnimationFrame(flight);if(!p){drawAltitude(total);tone(0);$('next').disabled=false;$('next').focus();return}let from=total-p,start=performance.now(),duration=950+p*17,reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced)duration=100;drawAltitude(from);$('next').disabled=true;let label=document.createElement('div');label.className='boost-label';label.textContent='+'+(p*10).toLocaleString('ro-RO')+' m';document.querySelector('.scene').append(label);setTimeout(()=>label.remove(),duration+250);flightSound(p,duration);function frame(now){let t=Math.min(1,(now-start)/duration),e=t*t*(3-2*t);drawAltitude(from+p*e);{let k=Math.floor((from+p*e)/100);if(k>prevV&&k>=1&&k<=7)milestone(k);prevV=Math.max(prevV,k)}if(t<1){flight=requestAnimationFrame(frame)}else{drawAltitude(total);tone(p);$('next').disabled=false;$('next').focus()}}flight=requestAnimationFrame(frame)}
-function steps(){ $('steps').replaceChildren();for(let j=0;j<7;j++){let s=document.createElement('span');s.className=j<history.length?(history[j].pts?'done':'miss'):j===i?'active':'';$('steps').append(s)}}
-function render(){locked=false;$('round').textContent='ETAPA '+(i+1)+' / 7';$('category').textContent=order[i].c;$('question').textContent=order[i].q;$('form').hidden=true;$('guess').value='';$('feedback').hidden=true;hintUsed=false;$('hintline').hidden=true;$('hint').disabled=false;$('hint').textContent='💡 Indiciu −50%';$('tbar').classList.remove('low');$('reveal').hidden=true;$('reveal').open=false;$('next').hidden=true;steps();mountain();clearInterval(timer);preview=true;deadline=Date.now()+3000;tick();timer=setInterval(tick,100)}
-function finish(row,raw,skip){if(locked)return;locked=true;clearInterval(timer);$('clock').textContent='Etapă încheiată';let p=row?row[1]:0;if(row&&hintUsed)p=Math.max(5,Math.round(p/2));total+=p;if(p){streak++}else{streak=0}$('streak').textContent=streak?streak+' 🔥':'0';$('tbar').classList.remove('low');if(p){buzz(18);confetti(p>=60?60:28,.5,.55,p>=60?11:7);if(streak===3||streak===5||streak===7){setTimeout(()=>{confetti(70,.5,.4,12);[659,784,988,1319].forEach((f,j)=>setTimeout(()=>beep(f,.2,.05),j*80))},500)}}else{buzz([40,30,40]);let pn=document.querySelector('.panel');pn.classList.remove('shake');void pn.offsetWidth;pn.classList.add('shake')}if(i===6&&!practice)bumpDays();history.push({q:order[i].q,answer:row?row[0]:skip?'Pas':raw,pts:p});saveDaily(i===6?'done':'started');$('form').hidden=true;let f=$('feedback');f.hidden=false;f.className='result '+(p?'good':'bad');f.replaceChildren();let strong=document.createElement('strong');strong.textContent=p?'+'+p+' P · '+(p>=90?'Extraordinar de rar!':p>=60?'Răspuns rar!':p>=30?'Bună alegere!':'Corect!'):'0 P · '+(skip?'Ai trecut etapa':'Răspuns nerecunoscut');let line=document.createElement('p');line.textContent=row?row[0]+' · +'+p*10+' m'+(hintUsed?' · cu indiciu':'')+(streak>=3?' · serie '+streak+' 🔥':''): 'Consultă lista pentru a descoperi răspunsurile acceptate.';f.append(strong,line);void f.offsetWidth;f.classList.add('pop');$('answers').replaceChildren();order[i].rows.slice().sort((a,b)=>a[1]-b[1]).forEach(r=>{let li=document.createElement('li'),n=document.createElement('span'),b=document.createElement('b');n.textContent=r[0];b.textContent=r[1]+' P';li.append(n,b);$('answers').append(li)});$('reveal').hidden=false;$('next').hidden=false;$('next').textContent=i===6?'Vezi expediția finală →':'Următoarea etapă →';steps();ascend(p)}
-$('form').onsubmit=e=>{e.preventDefault();let raw=$('guess').value.trim();if(raw&&!preview){if(Date.now()>=deadline)finish(null,'',true);else finish(match(order[i],raw),raw,false)}};$('skip').onclick=()=>finish(null,'',true);$('next').onclick=()=>{if(!locked||$('next').disabled)return;if(i<6){i++;render();$('guess').focus();return}$('game').hidden=true;$('end').hidden=false;$('endTitle').textContent=practice?'Antrenament încheiat!':total>=560?'Expediție remarcabilă!':total>=280?'Explorare reușită!':'Expediție încheiată!';if(total>=280){confetti(120,.5,.35,13);setTimeout(()=>confetti(90,.3,.4,11),350);setTimeout(()=>confetti(90,.7,.4,11),600)}$('finalScore').textContent=total+' / 700 P';let best=total;try{best=Number(localStorage.getItem('hm-geoexp-best'))||0;if(!practice){best=Math.max(total,best);localStorage.setItem('hm-geoexp-best',String(best))}}catch(e){}$('best').textContent=practice?'Antrenament: nu se salvează în record. Record personal: '+best+' P':'Record personal: '+best+' P';$('review').replaceChildren();history.forEach(h=>{let li=document.createElement('li');li.textContent=h.q+' — '+h.answer+' · '+h.pts+' P';$('review').append(li)})};
-$('hint').onclick=()=>{if(locked||preview||hintUsed)return;hintUsed=true;let rows=order[i].rows,r=rows[Math.floor(Math.random()*rows.length)],name=r[0],len=name.replace(/[^\p{L}]/gu,'').length;$('hintline').textContent='💡 Un răspuns acceptat începe cu «'+name[0]+'» și are '+len+' litere. Punctele se înjumătățesc.';$('hintline').hidden=false;$('hint').disabled=true;$('hint').textContent='💡 Indiciu folosit';beep(880,.12,.04);$('guess').focus()};
-function startPractice(){let pool=bank.slice();for(let j=pool.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[pool[j],pool[k]]=[pool[k],pool[j]]}practice=true;order=pool.slice(0,7);i=0;total=0;history=[];streak=0;$('streak').textContent='0';$('welcome').hidden=true;$('end').hidden=true;$('game').hidden=false;if(sound){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){}}render()}
-$('beginPractice').onclick=startPractice;$('again').onclick=startPractice;
-$('share').onclick=async()=>{let sq=history.map(h=>h.pts===0?'⬛':h.pts<=15?'🟦':h.pts<=30?'🟩':h.pts<=60?'🟨':'🟧').join('');let txt='GeoExpediția '+day.split('-').reverse().join('.')+(practice?' (antrenament)':'')+'\n'+sq+'\n⛰️ '+numberFormat.format(total*10)+' m · '+total+' / 700 P\nPoți să mă întreci? '+location.href.split('#')[0];try{if(navigator.share){await navigator.share({text:txt});return}await navigator.clipboard.writeText(txt);$('share').textContent='Copiat ✓ Lipește-l unde vrei';setTimeout(()=>{$('share').textContent='Trimite rezultatul 📤'},2500)}catch(e){}};
-showDaily();
-</script></body></html>
+  <!-- ===== ECRAN: start ===== -->
+  <section class="g2-view" id="v-home" aria-labelledby="g2-h1">
+    <div class="g2-hero">
+      <div class="g2-hero-copy">
+        <p class="g2-eyebrow"><span class="g2-dot" aria-hidden="true"></span>Joc de geografie · 7 întrebări · 30 de secunde</p>
+        <h1 id="g2-h1">Câte locuri poți numi în <em>30 de secunde?</em></h1>
+        <p class="g2-lede">Primești o întrebare, de exemplu „Numește țări din Africa”, și scrii cât mai multe răspunsuri corecte. Răspunsurile la care se gândesc puțini aduc mai multe puncte.</p>
+        <ul class="g2-legend" aria-label="Punctaj după raritate">
+          <li class="r1"><b>10</b>foarte comun</li><li class="r2"><b>20</b>comun</li><li class="r3"><b>40</b>mai puțin comun</li><li class="r4"><b>70</b>rar</li><li class="r5"><b>100</b>foarte rar</li>
+        </ul>
+      </div>
+      <div class="g2-hero-art" aria-hidden="true">
+        <div class="g2-globe" id="g2-globe"><div class="g2-globe-strip"></div><div class="g2-globe-shade"></div></div>
+        <svg class="g2-orbit" viewBox="0 0 400 400"><circle cx="200" cy="200" r="190"/><path d="M60 270 Q200 40 340 150"/></svg>
+        <span class="g2-float f1">+100</span><span class="g2-float f2">Kenya</span><span class="g2-float f3">+40</span>
+      </div>
+    </div>
+
+    <div class="g2-modes">
+      <article class="g2-mode g2-mode-daily">
+        <p class="g2-mode-tag"><span class="g2-dot" aria-hidden="true"></span><span id="g2-date">Azi</span></p>
+        <h2>Expediția zilei</h2>
+        <p>Aceleași 7 întrebări pentru toți jucătorii. O singură încercare oficială pe zi.</p>
+        <p class="g2-mode-status" id="g2-daily-status">Încă nejucată azi.</p>
+        <div class="g2-mode-cta"><button class="g2-btn g2-btn-sun" id="g2-play-daily" type="button">Începe expediția <span aria-hidden="true">→</span></button><p class="g2-cd">Următoarea în <b id="g2-cd">--:--:--</b></p></div>
+      </article>
+      <article class="g2-mode">
+        <span class="g2-mode-ico" style="--c:var(--blue)" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 16c0-3 2-5 4.5-5 5 0 6 10 11 10 2.5 0 4.5-2 4.5-5s-2-5-4.5-5c-5 0-6 10-11 10C11 21 9 19 9 16z" transform="translate(-3 0)"/></svg></span>
+        <h2>Expediție liberă</h2>
+        <p>Oricâte expediții vrei, cu întrebări amestecate. Bun pentru antrenament.</p>
+        <button class="g2-btn g2-btn-ghost" id="g2-play-free" type="button">Joacă <span aria-hidden="true">→</span></button>
+      </article>
+      <article class="g2-mode">
+        <span class="g2-mode-ico" style="--c:var(--accent)" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="11" r="4"/><circle cx="22" cy="11" r="4"/><path d="M3 26c1-5 4-7 7-7s6 2 7 7M15 26c1-5 4-7 7-7s6 2 7 7"/></svg></span>
+        <h2>Duel</h2>
+        <p>Tu și un prieten, aceleași 7 întrebări în același timp. Câștigă scorul mai mare.</p>
+        <button class="g2-btn g2-btn-ghost" id="g2-play-duel" type="button">Creează un duel <span aria-hidden="true">→</span></button>
+      </article>
+    </div>
+
+    <ul class="g2-stats" id="g2-stats" aria-label="Progresul tău"></ul>
+
+    <div class="g2-home-grid">
+      <section class="g2-card" aria-labelledby="g2-hist-h">
+        <div class="g2-card-head"><h2 id="g2-hist-h">Expedițiile tale</h2><span class="g2-pill">pe acest dispozitiv</span></div>
+        <ol class="g2-board g2-hist" id="g2-hist-home"></ol>
+        <p class="g2-note">Clasamentul zilei, cu scoruri verificate, vine în curând.</p>
+      </section>
+      <section class="g2-card" aria-labelledby="g2-how-h">
+        <h2 id="g2-how-h">Cum se joacă</h2>
+        <ol class="g2-how">
+          <li><b>Citește întrebarea.</b> Ai 30 de secunde pentru fiecare dintre cele 7 etape.</li>
+          <li><b>Scrie un răspuns și apasă Enter.</b> Câmpul rămâne deschis: scrie imediat următorul.</li>
+          <li><b>Caută răspunsurile rare.</b> Un răspuns la care se gândesc puțini valorează până la 100 de puncte.</li>
+          <li><b>La final</b> vezi ce ai găsit și răspunsurile rare pe care le-ai ratat.</li>
+        </ol>
+        <p class="g2-note">Diacriticele nu contează: „Romania” e la fel de bun ca „România”. Raritatea este o estimare editorială Hartopia.</p>
+      </section>
+    </div>
+
+    <section class="g2-card g2-info" aria-labelledby="g2-info-h">
+      <h2 id="g2-info-h">Despre GeoExpediția</h2>
+      <p>GeoExpediția este jocul zilnic de geografie Hartopia. O expediție are <strong>7 etape</strong>. La fiecare primești o întrebare cu multe răspunsuri corecte, de exemplu „Numește țări din Africa” sau „Numește râuri din Europa”, și ai <strong>30 de secunde</strong> să scrii cât mai multe. Fiecare răspuns corect apare imediat pe ecran, cu punctele lui; același răspuns nu se punctează de două ori.</p>
+      <h3>Cum se calculează punctele</h3>
+      <p>Răspunsurile la care se gândește aproape oricine valorează 10 puncte. Cele mai puțin cunoscute valorează 20, 40 sau 70 de puncte, iar cele foarte rare 100. Raritatea este o <strong>estimare editorială Hartopia</strong>, nu o statistică a răspunsurilor jucătorilor. Scorul expediției este suma celor 7 etape.</p>
+      <h3>Trei moduri de joc</h3>
+      <ul>
+        <li><strong>Expediția zilei:</strong> aceleași 7 întrebări pentru toți jucătorii, o singură încercare pe zi. Se schimbă la miezul nopții, ora României.</li>
+        <li><strong>Expediție liberă:</strong> oricâte expediții vrei, cu întrebări amestecate, pentru antrenament.</li>
+        <li><strong>Duel:</strong> tu și un prieten, aceleași întrebări în același timp. Duelurile în timp real vin în curând; până atunci te poți antrena cu un adversar simulat.</li>
+      </ul>
+      <h3>Ce înveți</h3>
+      <p>Pentru că nu vezi variante de răspuns, trebuie să-ți amintești singur, cel mai eficient fel de a învăța. Iar căutarea răspunsurilor rare te face să parcurgi în minte o hartă întreagă, nu doar locurile cele mai cunoscute. La final vezi ce ai găsit, răspunsurile rare pe care le-ai ratat și o curiozitate despre fiecare temă.</p>
+      <h3>Sfaturi</h3>
+      <ul>
+        <li>Începe cu răspunsurile sigure, apoi caută-le pe cele rare: o țară mică sau un râu mai puțin cunoscut poate valora cât zece răspunsuri obișnuite.</li>
+        <li>Parcurge harta în minte pe regiuni (nord, sud, est, vest), ca să nu sari peste locuri.</li>
+        <li>Diacriticele nu contează: „Romania” e la fel de bun ca „România”.</li>
+      </ul>
+      <p>Vrei să te pregătești? Citește <a href="/ghiduri/">ghidurile de geografie</a>, de exemplu <a href="/ghiduri/capitalele-europei/">Capitalele Europei</a> sau <a href="/ghiduri/raurile-romaniei/">Râurile României</a>. Despre datele folosite: <a href="/surse.html">Surse și metodă</a>.</p>
+    </section>
+  </section>
+
+  <!-- ===== ECRAN: duel (camera) ===== -->
+  <section class="g2-view" id="v-lobby" hidden aria-labelledby="g2-lobby-h">
+    <button class="g2-link g2-backlink" type="button" data-home>← Înapoi</button>
+    <div class="g2-card g2-lobby">
+      <h2 id="g2-lobby-h">Duel</h2>
+      <p>Creezi o cameră, trimiți codul unui prieten, iar când intră amândoi începeți aceleași 7 întrebări în același timp.</p>
+      <div class="g2-room">
+        <div><p class="g2-small">Codul camerei</p><p class="g2-code" id="g2-code">-----</p></div>
+        <button class="g2-btn g2-btn-ghost g2-btn-sm" id="g2-copy" type="button">Copiază linkul</button>
+      </div>
+      <ul class="g2-players" id="g2-players"><li class="me">Tu <span>gazdă</span></li><li class="wait">Se așteaptă adversarul…</li></ul>
+      <button class="g2-btn g2-btn-primary" id="g2-duel-demo" type="button">Antrenament cu un adversar simulat <span aria-hidden="true">→</span></button>
+      <p class="g2-note">Duelurile cu prieteni, în timp real, vin în curând. Până atunci te poți antrena cu un adversar simulat de calculator.</p>
+      <form class="g2-join" id="g2-join"><label for="g2-join-code">Ai primit un cod?</label><div><input id="g2-join-code" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="ex. K7M2Q"><button class="g2-btn g2-btn-ghost g2-btn-sm" type="submit">Intră</button></div><p class="g2-small" id="g2-join-msg" role="status"></p></form>
+    </div>
+  </section>
+
+  <!-- ===== ECRAN: joc ===== -->
+  <section class="g2-view" id="v-play" hidden aria-label="Expediția">
+    <div class="g2-hud">
+      <div class="g2-hud-l"><span class="g2-modechip" id="g2-modechip">Expediția zilei</span><span class="g2-round" id="g2-round">Etapa 1 / 7</span></div>
+      <ol class="g2-route" id="g2-route" aria-hidden="true"></ol>
+      <div class="g2-hud-r"><span class="g2-small">Scor</span><b class="g2-score" id="g2-score">0</b></div>
+    </div>
+
+    <div class="g2-opp" id="g2-opp" hidden>
+      <span class="g2-opp-av" aria-hidden="true">A</span><span class="g2-opp-name" id="g2-opp-name">Adversar</span>
+      <span class="g2-opp-bar"><i id="g2-opp-fill"></i></span><b id="g2-opp-score">0</b>
+    </div>
+
+    <div class="g2-stage">
+      <div class="g2-qcard">
+        <p class="g2-cat" id="g2-cat">Categorie</p>
+        <h2 class="g2-q" id="g2-q">Întrebarea</h2>
+        <p class="g2-qmeta" id="g2-qmeta"></p>
+      </div>
+      <div class="g2-timer" id="g2-timer" role="timer" aria-label="Timp rămas">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="g2-t-bg" cx="60" cy="60" r="52"/><circle class="g2-t-fg" id="g2-t-fg" cx="60" cy="60" r="52"/></svg>
+        <b id="g2-sec">30</b><span>sec</span>
+      </div>
+    </div>
+
+    <div class="g2-found">
+      <div class="g2-found-head"><span id="g2-found-n">0 răspunsuri</span><span id="g2-found-pts">0 p în această etapă</span></div>
+      <ul class="g2-chips" id="g2-chips" aria-live="polite" aria-label="Răspunsuri acceptate"></ul>
+      <p class="g2-empty" id="g2-empty">Răspunsurile corecte apar aici.</p>
+    </div>
+
+    <form class="g2-inputbar" id="g2-form" autocomplete="off">
+      <label class="g2-vh" for="g2-input">Răspunsul tău</label>
+      <input id="g2-input" placeholder="Scrie un răspuns și apasă Enter…" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="send" disabled>
+      <button class="g2-btn g2-btn-primary" id="g2-send" type="submit" disabled>Adaugă</button>
+      <p class="g2-flash" id="g2-flash" aria-live="assertive"></p>
+    </form>
+  </section>
+
+  <!-- ===== ECRAN: rezultat ===== -->
+  <section class="g2-view" id="v-end" hidden aria-labelledby="g2-end-h">
+    <div class="g2-endhead">
+      <p class="g2-eyebrow" id="g2-end-mode">Expediția zilei</p>
+      <h2 id="g2-end-h">Expediție încheiată</h2>
+      <p class="g2-total"><b id="g2-total">0</b><span>puncte</span></p>
+      <p class="g2-rank" id="g2-rank"></p>
+      <div class="g2-duelres" id="g2-duelres" hidden></div>
+      <div class="g2-endcta">
+        <button class="g2-btn g2-btn-primary" id="g2-again" type="button">Joacă din nou <span aria-hidden="true">→</span></button>
+        <button class="g2-btn g2-btn-ghost" id="g2-share" type="button">Distribuie</button>
+        <button class="g2-btn g2-btn-ghost" type="button" data-home>Ecranul de start</button>
+      </div>
+    </div>
+    <ol class="g2-journal" id="g2-journal"></ol>
+    <section class="g2-card" aria-labelledby="g2-hist2-h">
+      <div class="g2-card-head"><h2 id="g2-hist2-h">Expedițiile tale</h2><span class="g2-pill">pe acest dispozitiv</span></div>
+      <ol class="g2-board g2-hist" id="g2-hist-end"></ol>
+    </section>
+  </section>
+</main>
+
+<!-- tranziția dintre etape -->
+<div class="g2-overlay" id="g2-overlay" hidden>
+  <div class="g2-ov-card" role="dialog" aria-modal="true" aria-labelledby="g2-ov-h">
+    <p class="g2-eyebrow" id="g2-ov-kicker">Etapa 1 / 7</p>
+    <h2 id="g2-ov-h">Pregătește-te</h2>
+    <div class="g2-ov-body" id="g2-ov-body"></div>
+    <ol class="g2-route g2-route-big" id="g2-ov-route" aria-hidden="true"></ol>
+    <button class="g2-btn g2-btn-primary" id="g2-ov-next" type="button">Continuă <span aria-hidden="true">→</span></button>
+  </div>
+</div>
+<p class="g2-vh" id="g2-live" aria-live="polite"></p>
+
+<script src="geoexpeditia-intrebari.js?v=2"></script>
+<script src="geoexpeditia.js?v=2"></script>
+</body>
+</html>

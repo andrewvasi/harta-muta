@@ -851,8 +851,8 @@
       <div class="h-daily-main" id="hp-mission">
         <p class="h-daily-date"><span class="h-dot" aria-hidden="true"></span><span id="h-date">Azi</span></p>
         <h2 id="h-daily-t">GeoExpediția zilei</h2>
-        <p class="h-daily-desc">Aceleași întrebări pentru toți jucătorii din țară. Ai o singură încercare: vezi cât de departe ajungi.</p>
-        <ul class="h-daily-facts"><li><b>7</b><span>întrebări</span></li><li><b>25 s</b><span>pe răspuns</span></li><li><b>1</b><span>încercare pe zi</span></li></ul>
+        <p class="h-daily-desc">Aceleași 7 întrebări pentru toți jucătorii din țară. La fiecare ai 30 de secunde să scrii cât mai multe răspunsuri corecte; cele rare valorează mai mult.</p>
+        <ul class="h-daily-facts"><li><b>7</b><span>întrebări</span></li><li><b>30 s</b><span>pe întrebare</span></li><li><b>1</b><span>încercare pe zi</span></li></ul>
         <p class="hm-status" id="hm-status"></p>
         <div class="h-daily-cta">
           <button class="h-btn h-btn-sun" id="hm-go" type="button">Începe expediția <span aria-hidden="true">→</span></button>
@@ -3123,8 +3123,8 @@
     drawFilters(); applyHomeFilters(); homeStats();
     $('ro-n1').textContent = COUNTIES.length + ' județe și orașele lor de reședință';
     $('ro-n2').textContent = MUNTI.length + ' masive din Carpați';
-    var d = getJSON('hm-geo-daily-v1:' + todayStr(), {});
-    $('hm-status').textContent = d.status === 'done' ? 'Scorul tău de azi: ' + d.total + '/700 P' : d.status === 'started' ? 'Ai început deja încercarea de azi.' : 'Încă nejucată azi.';
+    var d = getJSON('hm-geo2-zi:' + todayStr(), {});   // salvat de geoexpeditia.js
+    $('hm-status').textContent = d.status === 'done' ? 'Scorul tău de azi: ' + Number(d.total || 0).toLocaleString('ro-RO') + ' de puncte' : d.status === 'started' ? 'Ai început deja încercarea de azi.' : 'Încă nejucată azi.';
     if (!homeExtrasInit) {
       homeExtrasInit = true;
       $('hq-next').addEventListener('click', homeQuiz);
@@ -3310,13 +3310,13 @@
     host.textContent = '';
 
     var dailyDate = todayStr();
-    var daily = getJSON('hm-geo-daily-v1:'+dailyDate, {});
+    var daily = getJSON('hm-geo2-zi:'+dailyDate, {});
     var db = document.createElement('button');
     db.type = 'button'; db.className = 'tile daily';
     var dh = document.createElement('h2'); dh.textContent = 'GeoExpediția · Provocarea zilei';
-    var dp = document.createElement('p'); dp.textContent = '7 întrebări, răspunsuri rare și o singură încercare pe zi.';
+    var dp = document.createElement('p'); dp.textContent = '7 întrebări, 30 de secunde fiecare, cât mai multe răspunsuri.';
     var dr = document.createElement('p'); dr.className = 'record';
-    dr.textContent = daily.status === 'done' ? 'Scorul de azi: '+daily.total+'/700 P' : daily.status === 'started' ? 'Încercarea de azi a fost începută' : 'Expediția de azi este disponibilă';
+    dr.textContent = daily.status === 'done' ? 'Scorul de azi: '+Number(daily.total || 0).toLocaleString('ro-RO')+' p' : daily.status === 'started' ? 'Încercarea de azi a fost începută' : 'Expediția de azi este disponibilă';
     db.appendChild(dh); db.appendChild(dp); db.appendChild(dr);
     decorate(db, 'zilnic');
     db.addEventListener('click', startDaily);
