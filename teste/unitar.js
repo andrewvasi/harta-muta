@@ -3,44 +3,18 @@ module.exports = async (browser, base, ok) => {
   const ctx = await browser.newContext();
   const errs = [];
 
-  // ---------- GeoExpediția: potrivirea răspunsurilor ----------
-  const geo = await ctx.newPage();
-  geo.on('pageerror', e => errs.push('geo: ' + e.message));
-  await geo.goto(base + 'geoexpeditia.html', { waitUntil: 'domcontentloaded' });
-  const m = (rows, text) => geo.evaluate(([rows, text]) => { const r = match({ rows }, text); return r ? r[0] : null; }, [rows, text]);
-  ok('răspuns exact', await m([['Germania', 10], ['Franța', 10]], 'Germania') === 'Germania');
-  ok('fără diacritice și litere mici', await m([['Franța', 10], ['România', 10]], 'romania') === 'România');
-  ok('spații în plus', await m([['Republica Moldova', 30, 'Moldova']], '  republica   moldova ') === 'Republica Moldova');
-  ok('alias', await m([['Țările de Jos', 30, 'Olanda']], 'Olanda') === 'Țările de Jos');
-  ok('greșeală mică de tastare acceptată', await m([['Germania', 10]], 'Germnia') === 'Germania');
-  for (const [rows, typed] of [[['Australia', 'Japonia'], 'Austria'], [['Slovenia', 'Croația'], 'Slovacia'], [['Slovacia', 'Ungaria'], 'Slovenia'], [['Gambia', 'Mali'], 'Zambia'], [['Islanda', 'Norvegia'], 'Irlanda'], [['Australia'], 'Austria']]) {
-    ok(`„${typed}” NU e acceptat ca ${rows[0]}`, await m(rows.map(n => [n, 10]), typed) === null);
-  }
-  ok('răspuns greșit respins', await m([['Germania', 10]], 'Brazilia') === null);
-  ok('text gol respins', await m([['Germania', 10]], '   ') === null);
-  ok('răspuns ambiguu respins', await m([['Guineea', 10], ['Guineea-Bissau', 20]], 'Guineea Bisau') !== 'Guineea');
-
-  // ---------- GeoExpediția: datele și ziua ----------
-  ok('GeoExpediția folosește tari.js (186 de țări fără ambiguitate de continent)', await geo.evaluate(() => geoData.length === 186 && geoData.every(r => r.length === 5)));
-  ok('suprafețele corectate ajung în GeoExpediția', await geo.evaluate(() => geoData.find(r => r[0] === 'SUA')[3] === 9833517));
-  ok('provocarea zilei are 7 întrebări diferite', await geo.evaluate(() => { const q = dailyQuestions(); return q.length === 7 && new Set(q.map(x => x.q)).size === 7; }));
-  ok('ziua GeoExpediției = data din România', await geo.evaluate(() => day === new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Bucharest' }).format(new Date())));
-
-  // ziua la 00:30 ora României (22:30 UTC): trebuie să fie deja ziua nouă
+  // ---------- prima pagină citește rezultatul zilei din GeoExpediția (ora României) ----------
   const late = await browser.newContext();
   const lp = await late.newPage();
-  await lp.clock.install({ time: new Date('2026-12-12T22:30:00Z') });
-  await lp.goto(base + 'geoexpeditia.html', { waitUntil: 'domcontentloaded' });
-  ok('00:30 în România = ziua nouă la GeoExpediția', await lp.evaluate(() => day) === '2026-12-13');
+  await lp.clock.install({ time: new Date('2026-12-12T22:30:00Z') });   // 00:30 în România: deja ziua nouă
   await lp.goto(base, { waitUntil: 'domcontentloaded' }); await lp.waitForTimeout(300);
-  ok('00:30 în România: prima pagină citește aceeași zi', await lp.evaluate(() => {
-    localStorage.setItem('hm-geo-daily-v1:2026-12-13', JSON.stringify({ status: 'done', total: 420 }));
-    return true;
-  }));
+  await lp.evaluate(() => localStorage.setItem('hm-geo2-zi:2026-12-13', JSON.stringify({ status: 'done', total: 1420 })));
   await lp.reload({ waitUntil: 'domcontentloaded' }); await lp.waitForTimeout(500);
-  ok('prima pagină afișează scorul zilei noi', /420/.test(await lp.locator('#hm-status').textContent()));
+  ok('00:30 în România: prima pagină afișează scorul zilei noi', /1\.420/.test(await lp.locator('#hm-status').textContent()), await lp.locator('#hm-status').textContent());
   await late.close();
 
+  const geo = await ctx.newPage();
+  await geo.goto(base, { waitUntil: 'domcontentloaded' });   // tari.js e folosit de prima pagină
   // ---------- tari.js ----------
   const t = await geo.evaluate(() => window.HM_TARI);
   ok('tari.js: 194 de țări', t.length === 194);

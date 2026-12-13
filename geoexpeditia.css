@@ -275,3 +275,15 @@ body.g2 { margin: 0; min-height: 100vh; font: 500 17px/1.5 var(--f-body); color:
   .g2-dot, .g2-globe-strip, .g2-orbit path, .g2-float, .g2-view, .g2-chip, .g2-score.bump, .g2-count, .g2-ov-card, .g2-overlay, .g2-timer.low b, .g2-pop { animation: none !important; }
   .g2-btn, .g2-route li, .g2-opp-bar i { transition: none; }
 }
+
+/* secțiunea explicativă și istoricul personal */
+.g2-info { margin-top: 22px; gap: 10px; }
+.g2-info h3 { font-weight: 800; font-size: 1.12rem; margin-top: 6px; }
+.g2-info p, .g2-info li { color: var(--ink-soft); }
+.g2-info strong { color: var(--ink); }
+.g2-info ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 6px; }
+.g2-info a { color: var(--ink); font-weight: 700; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.g2-hist li { grid-template-columns: 1fr auto; }
+.g2-hist li::before { content: none; }
+.g2-hist small { display: block; color: var(--ink-soft); font-size: .82rem; }
+.g2-hist .empty { color: var(--ink-soft); font-weight: 600; }

@@ -1,6 +1,6 @@
-// GeoExpediția 2.0 (prototipul interfeței): verificarea răspunsurilor, datele, ziua, cronometrul, modurile de joc.
+// GeoExpediția: verificarea răspunsurilor, datele, ziua, cronometrul, modurile de joc, istoricul, pagina veche.
 module.exports = async (browser, base, ok) => {
-  const URL = base + 'geoexpeditia-2.html';
+  const URL = base + 'geoexpeditia.html';
   const errs = [];
   const ctx = await browser.newContext();
   const p = await ctx.newPage();
@@ -111,6 +111,25 @@ module.exports = async (browser, base, ok) => {
   ok('telefon: câmpul de răspuns e vizibil, jos', await m.evaluate(() => { const r = document.getElementById('g2-form').getBoundingClientRect(); return r.bottom <= innerHeight && r.top > innerHeight / 2; }));
   ok('telefon: textul din câmp are minimum 16px (fără zoom automat pe iPhone)', await m.evaluate(() => parseFloat(getComputedStyle(document.getElementById('g2-input')).fontSize) >= 16));
   await m.close();
+
+  // ---------- pe site: fără date demonstrative, istoric real, adresa veche redirecționează ----------
+  const h = await browser.newPage();
+  await h.goto(URL, { waitUntil: 'domcontentloaded' });
+  ok('fără clasament demonstrativ', await h.locator('text=Exploratoarea').count() === 0);
+  ok('istoric gol: mesaj de început', /Încă nu ai jucat/.test(await h.textContent('#g2-hist-home')));
+  ok('pagina are text explicativ pentru Google (secțiunea Despre)', (await h.textContent('.g2-info')).split(/\s+/).length > 250);
+  ok('pagina se poate indexa și are canonical', await h.evaluate(() => !document.querySelector('meta[name=robots]') && document.querySelector('link[rel=canonical]').href === 'https://hartopia.ro/geoexpeditia.html'));
+  await h.click('#g2-play-free'); await h.waitForFunction(() => !document.getElementById('g2-input').disabled, null, { timeout: 8000 });
+  for (let i = 0; i < 7; i++) {
+    if (i > 0) await h.waitForFunction(() => !document.getElementById('g2-input').disabled, null, { timeout: 8000 });
+    await h.evaluate(() => { const d = Date.now; Date.now = () => d() + 31000; setTimeout(() => { Date.now = d; }, 400); });
+    await h.waitForSelector('#g2-overlay:not([hidden]) #g2-ov-next:not([hidden])', { timeout: 6000 }); await h.click('#g2-ov-next');
+  }
+  await h.waitForSelector('#v-end:not([hidden])');
+  ok('după o expediție apare în istoric', await h.locator('#g2-hist-end li').count() === 1 && /Expediție liberă/.test(await h.textContent('#g2-hist-end')));
+  await h.goto(base + 'geoexpeditia-2.html', { waitUntil: 'load' }); await h.waitForTimeout(500);
+  ok('adresa veche geoexpeditia-2.html duce la geoexpeditia.html', /\/geoexpeditia\.html$/.test(h.url()));
+  await h.close();
 
   ok('fără erori JavaScript', errs.length === 0, errs.join(' | '));
 };

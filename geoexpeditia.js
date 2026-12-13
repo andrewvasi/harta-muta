@@ -1,5 +1,5 @@
-// GeoExpediția 2.0: interfața (Etapa 4, prototip).
-// „Motor” verifică răspunsurile în browser DOAR în prototip; în Etapa 3 este înlocuit de funcțiile de pe server,
+// GeoExpediția 2.0: interfața.
+// „Motor” verifică răspunsurile în browser deocamdată; în Etapa 3 este înlocuit de funcțiile de pe server,
 // iar lista de răspunsuri nu mai ajunge în browser. Restul interfeței rămâne la fel.
 (function () {
   'use strict';
@@ -18,9 +18,9 @@
   function setJ(k, v) { store.set(k, JSON.stringify(v)); }
   function roDay(d) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Bucharest', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d || new Date()); }
   function dayBefore(s) { var d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); }
-  var KEY_DAILY = 'hm-geo2-zi:', KEY_STATS = 'hm-geo2-stats';
+  var KEY_DAILY = 'hm-geo2-zi:', KEY_STATS = 'hm-geo2-stats', KEY_HIST = 'hm-geo2-istoric';
 
-  // ---------- motorul (prototip) ----------
+  // ---------- motorul (în browser până la verificarea pe server) ----------
   var Motor = {
     norm: function (s) {
       return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -91,15 +91,16 @@
   var RO_MONTHS = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
   function stats() { return getJ(KEY_STATS, { exp: 0, ans: 0, bestDaily: 0, bestFree: 0, streak: { last: '', n: 0 } }); }
   function streakNow(s) { var t = roDay(); return s.streak && (s.streak.last === t || s.streak.last === dayBefore(t)) ? s.streak.n : 0; }
-  var DEMO_BOARD = [['Exploratoarea', 1840], ['Busola99', 1610], ['HartaMuta', 1495], ['GeoMihai', 1320], ['Ana.M', 1210], ['Cartograful', 1105], ['DeltaDunării', 980], ['Atlas7', 905]];
-  function board(host, mine) {
+  function history(host) {
     host.textContent = '';
-    var rows = DEMO_BOARD.slice(), placed = false;
-    rows.forEach(function (r) {
-      if (!placed && mine && mine >= r[1]) { var me = el('li', 'me'); me.append(el('span', '', 'Tu'), el('b', '', fmt(mine))); host.append(me); placed = true; }
-      var li = el('li'); li.append(el('span', '', r[0]), el('b', '', fmt(r[1]))); host.append(li);
+    var h = getJ(KEY_HIST, []);
+    if (!h.length) { host.append(el('li', 'empty', 'Încă nu ai jucat. Prima expediție te așteaptă!')); return; }
+    var best = Math.max.apply(null, h.map(function (x) { return x.t; }));
+    h.slice(0, 8).forEach(function (x) {
+      var li = el('li', x.t === best ? 'me' : ''), left = el('span', '', MODE_LABEL[x.m] || 'Expediție');
+      left.append(el('small', '', x.d.split('-').reverse().join('.') + (x.t === best ? ' · recordul tău' : '')));
+      li.append(left, el('b', '', fmt(x.t))); host.append(li);
     });
-    if (mine && !placed) { var me2 = el('li', 'me'); me2.append(el('span', '', 'Tu'), el('b', '', fmt(mine))); host.append(me2); }
   }
   function renderHome() {
     // data din România (ziua săptămânii, ziua, luna), indiferent de fusul orar al dispozitivului
@@ -112,7 +113,7 @@
     else { $('g2-daily-status').textContent = 'Încă nejucată azi.'; btn.innerHTML = 'Începe expediția <span aria-hidden="true">→</span>'; }
     var s = stats(), ul = $('g2-stats'); ul.textContent = '';
     [[s.bestDaily, 'record zilnic'], [streakNow(s), 'zile la rând'], [s.ans, 'răspunsuri corecte'], [s.exp, 'expediții']].forEach(function (x) { var li = el('li'); li.append(el('b', '', fmt(x[0])), el('span', '', x[1])); ul.append(li); });
-    board($('g2-board-home'), today && today.total);
+    history($('g2-hist-home'));
   }
   function countdown() {
     var t = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Bucharest', hourCycle: 'h23', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date()).split(':');
@@ -134,10 +135,10 @@
 
   // ---------- jocul ----------
   var G = null, tickTimer = 0, botTimer = 0;
-  var MODE_LABEL = { daily: 'Expediția zilei', free: 'Expediție liberă', duel: 'Duel' };
+  var MODE_LABEL = { daily: 'Expediția zilei', free: 'Expediție liberă', duel: 'Duel (antrenament)' };
   function start(mode) {
     var qs = mode === 'daily' ? dailyQs(roDay()) : randomQs();
-    G = { mode: mode, day: roDay(), qs: qs, r: 0, total: 0, rounds: [], deadline: 0, open: false, opp: mode === 'duel' ? { name: 'Adversar simulat', total: 0, rounds: [] } : null };
+    G = { mode: mode, day: roDay(), qs: qs, r: 0, total: 0, rounds: [], deadline: 0, open: false, opp: mode === 'duel' ? { name: 'Adversar simulat (calculator)', total: 0, rounds: [] } : null };
     if (mode === 'daily') setJ(KEY_DAILY + G.day, { status: 'started', total: 0, rounds: [] });   // o singură încercare oficială: se consumă la început
     $('g2-modechip').textContent = MODE_LABEL[mode];
     $('g2-score').textContent = '0';
@@ -253,7 +254,7 @@
   }
   function slim(R) { return R ? { found: R.found, pts: R.pts } : null; }
 
-  // adversar simulat (doar în previzualizare): găsește răspunsuri la intervale aleatoare
+  // adversar simulat de calculator (antrenament, până la duelurile în timp real)
   function botRound() {
     var q = G.qs[G.r], left = q.ans.map(function (a, i) { return i; }), got = 0;
     G.opp.rounds[G.r] = 0;
@@ -282,6 +283,7 @@
       setJ(KEY_DAILY + G.day, { status: 'done', total: G.total, rounds: G.rounds.map(slim), qs: G.qs.map(function (q) { return q.id; }) });
     } else if (G.mode === 'free') s.bestFree = Math.max(s.bestFree, G.total);
     setJ(KEY_STATS, s);
+    setJ(KEY_HIST, [{ d: roDay(), m: G.mode, t: G.total }].concat(getJ(KEY_HIST, [])).slice(0, 30));
     renderEnd(G.mode, G.qs, G.rounds, G.total, G.opp);
   }
   function renderEnd(mode, qs, rounds, total, opp) {
@@ -309,7 +311,7 @@
       if (q.info) li.append(el('p', 'g2-jinfo', q.info));
       j.append(li);
     });
-    board($('g2-board-end'), mode === 'daily' ? total : null);
+    history($('g2-hist-end'));
     $('g2-share').onclick = function () {
       var sq = rounds.map(function (R) { var p = R ? R.pts : 0; return p === 0 ? '⬛' : p < 100 ? '🟫' : p < 200 ? '🟩' : p < 350 ? '🟦' : p < 500 ? '🟪' : '🟨'; }).join('');
       var txt = 'GeoExpediția ' + (mode === 'daily' ? roDay().split('-').reverse().join('.') : '(liberă)') + '\n' + sq + '\n' + fmt(total) + ' puncte · ' + rankOf(total) + '\nhartopia.ro/geoexpeditia.html';
@@ -352,12 +354,11 @@
     var link = location.origin + location.pathname + '?duel=' + $('g2-code').textContent;
     try { navigator.clipboard.writeText(link).then(function () { $('g2-copy').textContent = 'Copiat ✓'; setTimeout(function () { $('g2-copy').textContent = 'Copiază linkul'; }, 1800); }); } catch (e) {}
   });
-  $('g2-join').addEventListener('submit', function (e) { e.preventDefault(); $('g2-join-msg').textContent = 'În previzualizare camerele nu sunt încă conectate. Încearcă duelul de probă.'; });
+  $('g2-join').addEventListener('submit', function (e) { e.preventDefault(); $('g2-join-msg').textContent = 'Duelurile cu prieteni vin în curând. Până atunci, încearcă antrenamentul cu adversarul simulat.'; });
   $('g2-form').addEventListener('submit', function (e) { e.preventDefault(); submit($('g2-input').value); });
   document.querySelectorAll('[data-home]').forEach(function (b) { b.addEventListener('click', goHome); });
   $('g2-logo').addEventListener('click', function (e) { e.preventDefault(); goHome(); });
   $('g2-sound').addEventListener('click', function () { muted = !muted; store.set('hm-muted', muted ? '1' : '0'); renderSound(); if (!muted) beep(660, .1, .04); });
-  $('g2-reset').addEventListener('click', function () { store.del(KEY_DAILY + roDay()); renderHome(); });
 
   renderSound(); renderHome(); globe(); keyboard(); countdown(); setInterval(countdown, 1000);
 })();
