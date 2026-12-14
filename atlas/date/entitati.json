@@ -1,0 +1,846 @@
+{
+ "_despre": "Fișele entităților politice. „nume” = denumirile exacte din sursele cartografice (historical-basemaps, OpenHistoricalMap, Natural Earth). Datele sunt cele larg acceptate în lucrările de sinteză (Encyclopaedia Britannica, manualele de istorie); anii vechi sunt aproximativi și sunt scriși „c.”. Câmpurile necunoscute lipsesc, nu sunt ghicite.",
+ "egipt-antic": {
+  "ro": "Egiptul antic",
+  "tip": "regat",
+  "nume": [
+   "Egypt"
+  ],
+  "pana": 1000,
+  "perioada": "c. 3100 î.Hr. – 30 î.Hr. (până la cucerirea romană)",
+  "capitala": "Memfis; mai târziu Teba, Alexandria",
+  "conducatori": [
+   "Narmer (Menes)",
+   "Keops",
+   "Hatșepsut",
+   "Ramses al II-lea",
+   "Cleopatra a VII-a"
+  ],
+  "regiune": "Valea Nilului, nord-estul Africii",
+  "aparitie": "Unificarea Egiptului de Sus cu Egiptul de Jos, în jurul anului 3100 î.Hr.",
+  "disparitie": "Anexarea la Imperiul Roman în 30 î.Hr., după moartea Cleopatrei a VII-a.",
+  "succesori": [
+   "Imperiul Roman"
+  ]
+ },
+ "sumer-ur": {
+  "ro": "Ur (orașele-stat sumeriene)",
+  "tip": "oras-stat",
+  "nume": [
+   "Ur"
+  ],
+  "perioada": "c. 3800 – c. 1900 î.Hr. (perioada de înflorire)",
+  "capitala": "Ur",
+  "conducatori": [
+   "Ur-Nammu"
+  ],
+  "regiune": "Mesopotamia de Sud",
+  "aparitie": "Unul dintre primele orașe-stat ale Sumerului, unde au apărut scrierea cuneiformă și primele legi scrise (Codul lui Ur-Nammu).",
+  "disparitie": "Integrat în statele babiloniene la începutul mileniului al II-lea î.Hr."
+ },
+ "babilonia": {
+  "ro": "Babilonia",
+  "tip": "regat",
+  "nume": [
+   "Babylonia"
+  ],
+  "perioada": "c. 1894 – 539 î.Hr.",
+  "capitala": "Babilon",
+  "conducatori": [
+   "Hammurabi",
+   "Nabucodonosor al II-lea"
+  ],
+  "regiune": "Mesopotamia",
+  "aparitie": "Regat condus din Babilon; sub Hammurabi a primit un cod de legi celebru.",
+  "disparitie": "Cucerită de perșii lui Cirus cel Mare în 539 î.Hr.",
+  "succesori": [
+   "Imperiul Ahemenid"
+  ]
+ },
+ "ahemenid": {
+  "ro": "Imperiul Ahemenid (persan)",
+  "tip": "imperiu",
+  "nume": [
+   "Achaemenid Empire"
+  ],
+  "perioada": "c. 550 – 330 î.Hr.",
+  "capitala": "Pasargade, Persepolis, Susa",
+  "conducatori": [
+   "Cirus cel Mare",
+   "Darius I",
+   "Xerxes I"
+  ],
+  "regiune": "Iranul, Mesopotamia, Asia Mică, Egipt",
+  "aparitie": "Întemeiat de Cirus cel Mare în jurul anului 550 î.Hr.",
+  "disparitie": "Cucerit de Alexandru cel Mare (330 î.Hr.).",
+  "succesori": [
+   "Imperiul lui Alexandru cel Mare"
+  ]
+ },
+ "grecia-orase": {
+  "ro": "Orașele-stat grecești",
+  "tip": "oras-stat",
+  "nume": [
+   "Greek city-states"
+  ],
+  "perioada": "c. 800 – 338 î.Hr. (perioada independenței)",
+  "capitala": "fiecare polis avea propriul centru: Atena, Sparta, Corint, Teba",
+  "regiune": "Grecia, insulele Mării Egee, coloniile din Mediterana și de la Marea Neagră",
+  "aparitie": "Comunități independente (poleis), unele cu instituții democratice, ca Atena.",
+  "disparitie": "După bătălia de la Cheroneea (338 î.Hr.), sub dominația Macedoniei."
+ },
+ "alexandru": {
+  "ro": "Imperiul lui Alexandru cel Mare",
+  "tip": "imperiu",
+  "nume": [
+   "Empire of Alexander"
+  ],
+  "perioada": "336 – 323 î.Hr.",
+  "capitala": "Pella; Babilon",
+  "conducatori": [
+   "Alexandru cel Mare"
+  ],
+  "regiune": "De la Grecia și Egipt până la Indus",
+  "aparitie": "Cuceririle lui Alexandru cel Mare după 334 î.Hr.",
+  "disparitie": "La moartea lui Alexandru (323 î.Hr.) imperiul s-a împărțit între generalii săi (diadohii).",
+  "succesori": [
+   "Regatul Ptolemaic",
+   "Regatul Seleucid",
+   "Macedonia"
+  ]
+ },
+ "ptolemaic": {
+  "ro": "Regatul Ptolemaic",
+  "tip": "regat",
+  "nume": [
+   "Ptolemaic Kingdom"
+  ],
+  "perioada": "305 – 30 î.Hr.",
+  "capitala": "Alexandria",
+  "conducatori": [
+   "Ptolemeu I",
+   "Cleopatra a VII-a"
+  ],
+  "regiune": "Egipt",
+  "aparitie": "Unul dintre regatele elenistice formate după moartea lui Alexandru cel Mare.",
+  "disparitie": "Anexat de Roma în 30 î.Hr.",
+  "succesori": [
+   "Imperiul Roman"
+  ]
+ },
+ "seleucid": {
+  "ro": "Regatul Seleucid",
+  "tip": "regat",
+  "nume": [
+   "Seleucid Kingdom"
+  ],
+  "perioada": "312 – 63 î.Hr.",
+  "capitala": "Seleucia pe Tigru, Antiohia",
+  "conducatori": [
+   "Seleucos I",
+   "Antiohos al III-lea"
+  ],
+  "regiune": "Siria, Mesopotamia, Iran",
+  "aparitie": "Regat elenistic întemeiat de generalul Seleucos.",
+  "disparitie": "Restul regatului a fost anexat de Roma în 63 î.Hr."
+ },
+ "cartagina": {
+  "ro": "Cartagina",
+  "tip": "republica",
+  "nume": [
+   "Carthaginian Empire",
+   "Carthage"
+  ],
+  "perioada": "c. 814 î.Hr. (după tradiție) – 146 î.Hr.",
+  "capitala": "Cartagina",
+  "conducatori": [
+   "Hamilcar Barca",
+   "Hannibal"
+  ],
+  "regiune": "Nordul Africii, sudul Spaniei, insulele Mediteranei de Vest",
+  "aparitie": "Colonie feniciană devenită putere maritimă.",
+  "disparitie": "Distrusă de romani în 146 î.Hr., la sfârșitul celui de-al Treilea Război Punic.",
+  "succesori": [
+   "Republica Romană"
+  ]
+ },
+ "republica-romana": {
+  "ro": "Republica Romană",
+  "tip": "republica",
+  "nume": [
+   "Roman Republic",
+   "Rome"
+  ],
+  "perioada": "509 – 27 î.Hr.",
+  "capitala": "Roma",
+  "conducatori": [
+   "Scipio Africanul",
+   "Iulius Caesar"
+  ],
+  "regiune": "Italia, apoi bazinul Mediteranei",
+  "aparitie": "După alungarea ultimului rege al Romei (după tradiție, 509 î.Hr.).",
+  "disparitie": "Octavian primește titlul de Augustus în 27 î.Hr.: începe Imperiul.",
+  "succesori": [
+   "Imperiul Roman"
+  ]
+ },
+ "imperiul-roman": {
+  "ro": "Imperiul Roman",
+  "tip": "imperiu",
+  "nume": [
+   "Roman Empire",
+   "Rome (Maximian)",
+   "Rome (Diocletianus)",
+   "Rome (Galerius)",
+   "Rome (Constantinus)"
+  ],
+  "perioada": "27 î.Hr. – 395 (unitar); Apusul până în 476, Răsăritul până în 1453",
+  "capitala": "Roma; Constantinopol din 330",
+  "conducatori": [
+   "Augustus",
+   "Traian",
+   "Dioclețian",
+   "Constantin cel Mare",
+   "Teodosie I"
+  ],
+  "regiune": "Bazinul Mării Mediterane",
+  "aparitie": "Octavian Augustus devine primul împărat (27 î.Hr.).",
+  "disparitie": "La moartea lui Teodosie I (395) imperiul este împărțit definitiv între fiii săi.",
+  "succesori": [
+   "Imperiul Roman de Apus",
+   "Imperiul Roman de Răsărit (Bizantin)"
+  ]
+ },
+ "roman-apus": {
+  "ro": "Imperiul Roman de Apus",
+  "tip": "imperiu",
+  "nume": [
+   "Western Roman Empire"
+  ],
+  "perioada": "395 – 476",
+  "capitala": "Mediolanum (Milano), apoi Ravenna",
+  "conducatori": [
+   "Honorius",
+   "Romulus Augustulus"
+  ],
+  "regiune": "Italia, Galia, Hispania, nordul Africii",
+  "aparitie": "Împărțirea Imperiului Roman în 395.",
+  "disparitie": "În 476, Odoacru îl înlătură pe Romulus Augustulus, ultimul împărat din Apus.",
+  "succesori": [
+   "Regatele germanice (ostrogoți, vizigoți, franci)"
+  ]
+ },
+ "bizant": {
+  "ro": "Imperiul Bizantin (Roman de Răsărit)",
+  "tip": "imperiu",
+  "nume": [
+   "Eastern Roman Empire",
+   "Byzantine Empire"
+  ],
+  "perioada": "395 – 1453",
+  "capitala": "Constantinopol",
+  "conducatori": [
+   "Iustinian I",
+   "Heraclius",
+   "Vasile al II-lea",
+   "Constantin al XI-lea"
+  ],
+  "regiune": "Balcanii, Asia Mică, Mediterana Orientală",
+  "aparitie": "Partea răsăriteană a Imperiului Roman după 395.",
+  "disparitie": "Constantinopolul este cucerit de otomani la 29 mai 1453.",
+  "succesori": [
+   "Imperiul Otoman"
+  ]
+ },
+ "maurya": {
+  "ro": "Imperiul Maurya",
+  "tip": "imperiu",
+  "nume": [
+   "Mauryan Empire"
+  ],
+  "perioada": "c. 322 – 185 î.Hr.",
+  "capitala": "Pataliputra",
+  "conducatori": [
+   "Chandragupta Maurya",
+   "Ashoka"
+  ],
+  "regiune": "Subcontinentul indian",
+  "aparitie": "Întemeiat de Chandragupta Maurya.",
+  "disparitie": "Ultimul împărat a fost ucis în jurul anului 185 î.Hr."
+ },
+ "han": {
+  "ro": "Imperiul Han",
+  "tip": "imperiu",
+  "nume": [
+   "Han",
+   "Han Empire"
+  ],
+  "perioada": "206 î.Hr. – 220 d.Hr.",
+  "capitala": "Chang'an, apoi Luoyang",
+  "conducatori": [
+   "Liu Bang (Gaozu)",
+   "Wudi"
+  ],
+  "regiune": "China",
+  "aparitie": "După căderea dinastiei Qin.",
+  "disparitie": "Împărțirea Chinei în Trei Regate (220)."
+ },
+ "carolingian": {
+  "ro": "Imperiul Carolingian",
+  "tip": "imperiu",
+  "nume": [
+   "Carolingian Empire"
+  ],
+  "perioada": "800 – 843 (unitar)",
+  "capitala": "Aachen",
+  "conducatori": [
+   "Carol cel Mare",
+   "Ludovic cel Pios"
+  ],
+  "regiune": "Europa de Vest și Centrală",
+  "aparitie": "Carol cel Mare este încoronat împărat la Roma, la 25 decembrie 800.",
+  "disparitie": "Tratatul de la Verdun (843) împarte imperiul între nepoții lui Carol cel Mare.",
+  "succesori": [
+   "Francia Occidentală",
+   "Francia Orientală",
+   "Francia Mediană"
+  ]
+ },
+ "omeyad": {
+  "ro": "Califatul Omeyad",
+  "tip": "imperiu",
+  "nume": [
+   "Umayyad Caliphate"
+  ],
+  "perioada": "661 – 750",
+  "capitala": "Damasc",
+  "regiune": "Din Peninsula Iberică până în Asia Centrală",
+  "disparitie": "Înlăturat de Abbasizi în 750.",
+  "succesori": [
+   "Califatul Abbasid"
+  ]
+ },
+ "abbasid": {
+  "ro": "Califatul Abbasid",
+  "tip": "imperiu",
+  "nume": [
+   "Abbasid Caliphate"
+  ],
+  "perioada": "750 – 1258",
+  "capitala": "Bagdad (din 762)",
+  "conducatori": [
+   "Harun al-Rașid",
+   "al-Mamun"
+  ],
+  "regiune": "Orientul Mijlociu, nordul Africii, Iranul",
+  "disparitie": "Bagdadul este cucerit de mongoli în 1258."
+ },
+ "sfantul-imperiu": {
+  "ro": "Sfântul Imperiu Roman",
+  "tip": "imperiu",
+  "nume": [
+   "Holy Roman Empire"
+  ],
+  "perioada": "962 – 1806 (după alți autori, de la 800)",
+  "capitala": "fără capitală fixă; Viena a fost reședința împăraților Habsburgi",
+  "conducatori": [
+   "Otto I",
+   "Frederic I Barbarossa",
+   "Carol al V-lea"
+  ],
+  "regiune": "Europa Centrală",
+  "aparitie": "Otto I este încoronat împărat în 962.",
+  "disparitie": "Dizolvat în 1806, după înfrângerile din războaiele napoleoniene.",
+  "succesori": [
+   "Confederația Rinului",
+   "Imperiul Austriac"
+  ]
+ },
+ "mongol": {
+  "ro": "Imperiul Mongol",
+  "tip": "imperiu",
+  "nume": [
+   "Mongol Empire",
+   "Great Khanate"
+  ],
+  "perioada": "1206 – 1368",
+  "capitala": "Karakorum; apoi Khanbaliq (Beijing)",
+  "conducatori": [
+   "Ginghis Han",
+   "Ögedei",
+   "Kubilai Han"
+  ],
+  "regiune": "Din Coreea până în Europa de Est",
+  "aparitie": "Temujin este proclamat Ginghis Han în 1206.",
+  "disparitie": "După 1260 imperiul se împarte în hanate; dinastia Yuan cade în 1368.",
+  "succesori": [
+   "Hoarda de Aur",
+   "Ilhanatul",
+   "Hanatul Ciagatai",
+   "Dinastia Yuan"
+  ],
+  "pana": 1368
+ },
+ "hoarda-de-aur": {
+  "ro": "Hoarda de Aur",
+  "tip": "regat",
+  "nume": [
+   "Khanate of the Golden Horde",
+   "Golden Horde"
+  ],
+  "perioada": "c. 1242 – 1502",
+  "capitala": "Sarai",
+  "conducatori": [
+   "Batu Han",
+   "Özbeg"
+  ],
+  "regiune": "Stepa pontică și de la Volga",
+  "aparitie": "Partea de vest a Imperiului Mongol."
+ },
+ "otoman": {
+  "ro": "Imperiul Otoman",
+  "tip": "imperiu",
+  "nume": [
+   "Ottoman Empire"
+  ],
+  "perioada": "c. 1299 – 1922",
+  "capitala": "Bursa, Edirne, apoi Istanbul (din 1453)",
+  "conducatori": [
+   "Osman I",
+   "Mehmed al II-lea",
+   "Suleiman Magnificul"
+  ],
+  "regiune": "Balcanii, Anatolia, Orientul Mijlociu, nordul Africii",
+  "aparitie": "Beilic turc în nord-vestul Anatoliei, condus de Osman I.",
+  "disparitie": "Sultanatul este abolit în 1922; Republica Turcia este proclamată în 1923.",
+  "succesori": [
+   "Turcia",
+   "statele balcanice",
+   "statele arabe din Orientul Mijlociu"
+  ]
+ },
+ "inca": {
+  "ro": "Imperiul Inca",
+  "tip": "imperiu",
+  "nume": [
+   "Inca Empire"
+  ],
+  "perioada": "c. 1438 – 1533",
+  "capitala": "Cusco",
+  "conducatori": [
+   "Pachacútec",
+   "Huayna Cápac",
+   "Atahualpa"
+  ],
+  "regiune": "Munții Anzi",
+  "disparitie": "Cucerit de spaniolii lui Francisco Pizarro (1532–1533).",
+  "succesori": [
+   "Viceregatul Peru"
+  ]
+ },
+ "aztec": {
+  "ro": "Imperiul Aztec (Tripla Alianță)",
+  "tip": "imperiu",
+  "nume": [
+   "Aztec Empire",
+   "Mexihcah (Triple Alliance)"
+  ],
+  "perioada": "1428 – 1521",
+  "capitala": "Tenochtitlan",
+  "conducatori": [
+   "Moctezuma al II-lea"
+  ],
+  "regiune": "Centrul Mexicului",
+  "disparitie": "Tenochtitlan este cucerit de spanioli și aliații lor în 1521.",
+  "succesori": [
+   "Viceregatul Noii Spanii"
+  ]
+ },
+ "mogul": {
+  "ro": "Imperiul Mogul",
+  "tip": "imperiu",
+  "nume": [
+   "Mughal Empire"
+  ],
+  "perioada": "1526 – 1857",
+  "capitala": "Agra, Delhi",
+  "conducatori": [
+   "Babur",
+   "Akbar",
+   "Shah Jahan"
+  ],
+  "regiune": "Subcontinentul indian",
+  "disparitie": "Ultimul împărat este înlăturat de britanici în 1857.",
+  "succesori": [
+   "India Britanică"
+  ]
+ },
+ "ming": {
+  "ro": "Imperiul Ming",
+  "tip": "imperiu",
+  "nume": [
+   "Ming Empire",
+   "Ming Chinese Empire"
+  ],
+  "perioada": "1368 – 1644",
+  "capitala": "Nanjing, apoi Beijing",
+  "conducatori": [
+   "Hongwu",
+   "Yongle"
+  ],
+  "regiune": "China",
+  "disparitie": "Beijingul cade în 1644; urmează dinastia Qing.",
+  "succesori": [
+   "Imperiul Qing"
+  ]
+ },
+ "qing": {
+  "ro": "Imperiul Qing",
+  "tip": "imperiu",
+  "nume": [
+   "Qing Empire",
+   "Manchu Empire"
+  ],
+  "perioada": "1644 – 1912",
+  "capitala": "Beijing",
+  "conducatori": [
+   "Kangxi",
+   "Qianlong"
+  ],
+  "regiune": "China, Mongolia, Tibet",
+  "disparitie": "Revoluția din 1911 duce la proclamarea Republicii Chineze (1912).",
+  "succesori": [
+   "Republica Chineză"
+  ],
+  "pana": 1912
+ },
+ "imperiul-rus": {
+  "ro": "Imperiul Rus",
+  "tip": "imperiu",
+  "nume": [
+   "Russian Empire"
+  ],
+  "perioada": "1721 – 1917",
+  "capitala": "Sankt Petersburg",
+  "conducatori": [
+   "Petru cel Mare",
+   "Ecaterina a II-a",
+   "Nicolae al II-lea"
+  ],
+  "regiune": "Europa de Est, Asia de Nord și Centrală",
+  "aparitie": "Petru cel Mare ia titlul de împărat în 1721.",
+  "disparitie": "Revoluțiile din 1917.",
+  "succesori": [
+   "Rusia Sovietică / URSS",
+   "Finlanda",
+   "Polonia",
+   "statele baltice"
+  ]
+ },
+ "austria": {
+  "ro": "Imperiul Austriac",
+  "tip": "imperiu",
+  "nume": [
+   "Austrian Empire"
+  ],
+  "perioada": "1804 – 1867",
+  "capitala": "Viena",
+  "conducatori": [
+   "Francisc I",
+   "Franz Joseph"
+  ],
+  "regiune": "Europa Centrală",
+  "disparitie": "Compromisul austro-ungar din 1867.",
+  "succesori": [
+   "Austro-Ungaria"
+  ]
+ },
+ "austro-ungaria": {
+  "ro": "Austro-Ungaria",
+  "tip": "uniune",
+  "nume": [
+   "Austria Hungary",
+   "Austro-Hungarian Empire"
+  ],
+  "perioada": "1867 – 1918",
+  "capitala": "Viena și Budapesta",
+  "conducatori": [
+   "Franz Joseph",
+   "Carol I"
+  ],
+  "regiune": "Europa Centrală",
+  "aparitie": "Compromisul austro-ungar (1867) creează o monarhie dualistă.",
+  "disparitie": "Destrămarea din toamna anului 1918, la sfârșitul Primului Război Mondial.",
+  "succesori": [
+   "Austria",
+   "Ungaria",
+   "Cehoslovacia",
+   "Regatul Sârbilor, Croaților și Slovenilor",
+   "România (Transilvania, Bucovina)",
+   "Polonia (Galiția)"
+  ]
+ },
+ "imperiul-german": {
+  "ro": "Imperiul German",
+  "tip": "imperiu",
+  "nume": [
+   "German Empire"
+  ],
+  "perioada": "1871 – 1918",
+  "capitala": "Berlin",
+  "conducatori": [
+   "Wilhelm I",
+   "Otto von Bismarck (cancelar)",
+   "Wilhelm al II-lea"
+  ],
+  "regiune": "Europa Centrală",
+  "aparitie": "Proclamat la Versailles, la 18 ianuarie 1871.",
+  "disparitie": "Abdicarea lui Wilhelm al II-lea (noiembrie 1918).",
+  "succesori": [
+   "Republica de la Weimar"
+  ]
+ },
+ "urss": {
+  "ro": "URSS (Uniunea Sovietică)",
+  "tip": "federatie",
+  "nume": [
+   "USSR",
+   "Soviet Union"
+  ],
+  "perioada": "1922 – 1991",
+  "capitala": "Moscova",
+  "conducatori": [
+   "Lenin",
+   "Stalin",
+   "Hrușciov",
+   "Gorbaciov"
+  ],
+  "regiune": "Europa de Est și nordul Asiei",
+  "aparitie": "Tratatul de constituire a URSS, decembrie 1922.",
+  "disparitie": "Dizolvată oficial la 26 decembrie 1991.",
+  "succesori": [
+   "Rusia",
+   "Ucraina",
+   "Belarus",
+   "Republica Moldova",
+   "Estonia",
+   "Letonia",
+   "Lituania",
+   "Georgia",
+   "Armenia",
+   "Azerbaidjan",
+   "Kazahstan",
+   "Uzbekistan",
+   "Turkmenistan",
+   "Kârgâzstan",
+   "Tadjikistan"
+  ]
+ },
+ "iugoslavia": {
+  "ro": "Iugoslavia",
+  "tip": "federatie",
+  "nume": [
+   "Yugoslavia",
+   "Kingdom of Serbs, Croats and Slovenes"
+  ],
+  "perioada": "1918 – 1992 (federația socialistă: 1945 – 1992)",
+  "capitala": "Belgrad",
+  "conducatori": [
+   "Alexandru I",
+   "Iosip Broz Tito"
+  ],
+  "regiune": "Peninsula Balcanică",
+  "aparitie": "Regatul Sârbilor, Croaților și Slovenilor (1918), numit Iugoslavia din 1929.",
+  "disparitie": "Destrămare între 1991 și 1992.",
+  "succesori": [
+   "Slovenia",
+   "Croația",
+   "Bosnia și Herțegovina",
+   "Macedonia de Nord",
+   "Serbia",
+   "Muntenegru"
+  ]
+ },
+ "cehoslovacia": {
+  "ro": "Cehoslovacia",
+  "tip": "republica",
+  "nume": [
+   "Czechoslovakia"
+  ],
+  "perioada": "1918 – 1992",
+  "capitala": "Praga",
+  "conducatori": [
+   "Tomáš Masaryk",
+   "Václav Havel"
+  ],
+  "regiune": "Europa Centrală",
+  "aparitie": "Proclamată la 28 octombrie 1918.",
+  "disparitie": "Separare pașnică la 1 ianuarie 1993.",
+  "succesori": [
+   "Cehia",
+   "Slovacia"
+  ]
+ },
+ "tara-romaneasca": {
+  "ro": "Țara Românească",
+  "tip": "regat",
+  "nume": [
+   "Principality of Wallachia",
+   "Wallachia"
+  ],
+  "perioada": "c. 1330 – 1859",
+  "capitala": "Câmpulung, Curtea de Argeș, Târgoviște, București",
+  "conducatori": [
+   "Basarab I",
+   "Mircea cel Bătrân",
+   "Vlad Țepeș",
+   "Mihai Viteazul",
+   "Constantin Brâncoveanu"
+  ],
+  "regiune": "Între Carpații Meridionali și Dunăre",
+  "aparitie": "Basarab I obține independența față de Ungaria după bătălia de la Posada (1330).",
+  "disparitie": "Unirea cu Moldova prin alegerea lui Alexandru Ioan Cuza (24 ianuarie 1859).",
+  "succesori": [
+   "Principatele Unite (România)"
+  ]
+ },
+ "moldova-medievala": {
+  "ro": "Moldova (principatul)",
+  "tip": "regat",
+  "nume": [
+   "Moldova",
+   "Moldavia",
+   "Principality of Moldavia"
+  ],
+  "pana": 1990,
+  "perioada": "c. 1359 – 1859",
+  "capitala": "Baia, Siret, Suceava, Iași",
+  "conducatori": [
+   "Bogdan I",
+   "Alexandru cel Bun",
+   "Ștefan cel Mare",
+   "Dimitrie Cantemir"
+  ],
+  "regiune": "Între Carpații Orientali și Nistru",
+  "aparitie": "Bogdan I obține independența față de Ungaria (c. 1359).",
+  "disparitie": "Unirea cu Țara Românească (1859). Partea dintre Prut și Nistru (Basarabia) a fost anexată de Imperiul Rus în 1812.",
+  "succesori": [
+   "Principatele Unite (România)"
+  ]
+ },
+ "romania": {
+  "ro": "România",
+  "tip": "stat",
+  "nume": [
+   "Romania",
+   "Kingdom of Romania",
+   "United Romanian Principalities"
+  ],
+  "perioada": "din 1859 (Principatele Unite); regat 1881 – 1947; republică din 1947",
+  "capitala": "București",
+  "conducatori": [
+   "Alexandru Ioan Cuza",
+   "Carol I",
+   "Ferdinand I",
+   "Mihai I"
+  ],
+  "regiune": "Europa de Sud-Est",
+  "aparitie": "Unirea Moldovei cu Țara Românească (1859); independență proclamată în 1877 și recunoscută în 1878; Marea Unire (1918).",
+  "succesori": []
+ },
+ "dacia": {
+  "ro": "Dacia",
+  "tip": "antic",
+  "nume": [
+   "Dacia",
+   "Dacians"
+  ],
+  "perioada": "regatul dac: sec. I î.Hr. – 106 d.Hr.",
+  "capitala": "Sarmizegetusa Regia",
+  "conducatori": [
+   "Burebista",
+   "Decebal"
+  ],
+  "regiune": "Carpații și Dunărea de Jos",
+  "aparitie": "Burebista unifică triburile dacice (c. 82–44 î.Hr.).",
+  "disparitie": "Cucerită de Traian în 106; provincia romană Dacia a fost părăsită în timpul lui Aurelian (c. 271–275).",
+  "succesori": [
+   "Provincia romană Dacia"
+  ]
+ },
+ "ungaria-regat": {
+  "ro": "Regatul Ungariei",
+  "tip": "regat",
+  "nume": [
+   "Hungary",
+   "Kingdom of Hungary",
+   "Imperial Hungary"
+  ],
+  "pana": 1918,
+  "perioada": "1000 – 1918 (cu întreruperi și împărțiri)",
+  "capitala": "Esztergom, Buda, Pozsony (Bratislava)",
+  "conducatori": [
+   "Ștefan I",
+   "Matei Corvin"
+  ],
+  "regiune": "Bazinul Panonic și Transilvania",
+  "aparitie": "Încoronarea lui Ștefan I în anul 1000.",
+  "disparitie": "După bătălia de la Mohács (1526) regatul este împărțit; din 1867 face parte din Austro-Ungaria."
+ },
+ "polonia-lituania": {
+  "ro": "Uniunea polono-lituaniană",
+  "tip": "uniune",
+  "nume": [
+   "Poland-Lithuania",
+   "Polish–Lithuanian Commonwealth"
+  ],
+  "perioada": "1569 – 1795 (uniune personală din 1386)",
+  "capitala": "Cracovia, apoi Varșovia",
+  "conducatori": [
+   "Sigismund al II-lea August",
+   "Ștefan Báthory",
+   "Ioan al III-lea Sobieski"
+  ],
+  "regiune": "Europa Centrală și de Est",
+  "aparitie": "Uniunea de la Lublin (1569).",
+  "disparitie": "Împărțirile Poloniei între Rusia, Prusia și Austria (1772, 1793, 1795)."
+ },
+ "venetia": {
+  "ro": "Republica Veneția",
+  "tip": "republica",
+  "nume": [
+   "Venice"
+  ],
+  "perioada": "c. 697 – 1797",
+  "capitala": "Veneția",
+  "regiune": "Nord-estul Italiei și țărmurile Mării Adriatice",
+  "disparitie": "Cucerită de Napoleon în 1797."
+ },
+ "statul-papal": {
+  "ro": "Statul Papal",
+  "tip": "regat",
+  "nume": [
+   "Papal States"
+  ],
+  "perioada": "756 – 1870",
+  "capitala": "Roma",
+  "regiune": "Centrul Italiei",
+  "disparitie": "Roma este inclusă în Regatul Italiei în 1870.",
+  "succesori": [
+   "Regatul Italiei",
+   "Vatican (din 1929)"
+  ]
+ },
+ "elvetia": {
+  "ro": "Confederația Elvețiană",
+  "tip": "uniune",
+  "nume": [
+   "Swiss Confederation",
+   "Switzerland"
+  ],
+  "perioada": "din 1291 (alianța cantoanelor)",
+  "capitala": "Berna (oraș federal din 1848)",
+  "regiune": "Alpii",
+  "aparitie": "Pactul federal al cantoanelor Uri, Schwyz și Unterwalden (1291)."
+ }
+}
