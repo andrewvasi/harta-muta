@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atlasul Timpului: harta politică interactivă a lumii, din 3000 î.Hr. până azi | Hartopia</title>
+<meta name="description" content="Harta politică a lumii de-a lungul istoriei: alege un an, vezi imperiile și statele de atunci, compară două momente și urmărește evoluția spațiului românesc. Granițe din surse deschise, cu nivelul de precizie marcat.">
+<link rel="canonical" href="https://hartopia.ro/atlasul-timpului/harta/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0B1626">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hartopia">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:title" content="Atlasul Timpului | Hartopia">
+<meta property="og:description" content="O planetă. Mii de ani de istorie. Granițe care s-au schimbat.">
+<meta property="og:url" content="https://hartopia.ro/atlasul-timpului/harta/">
+<meta property="og:image" content="https://hartopia.ro/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/karla-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/colaj.css?v=1796481927">
+<link rel="stylesheet" href="/atlas/atlas.css?v=20261215">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Hartopia – Atlasul Timpului","url":"https://hartopia.ro/atlasul-timpului/harta/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"ro","isAccessibleForFree":true,"description":"Harta politică interactivă a lumii de-a lungul istoriei, cu axă temporală, comparații și evoluția spațiului românesc.","offers":{"@type":"Offer","price":"0","priceCurrency":"RON"}}</script>
+</head>
+<body class="at at-app">
+<header class="at-top">
+  <a class="at-logo" href="/atlasul-timpului/"><span aria-hidden="true">◷</span> Atlasul Timpului</a>
+  <nav class="at-modes" aria-label="Moduri">
+    <button type="button" data-mod="exploreaza" aria-pressed="true">Explorează</button>
+    <button type="button" data-mod="compara" aria-pressed="false">Compară istoria</button>
+    <button type="button" data-mod="romania" aria-pressed="false">Evoluția României</button>
+    <button type="button" data-mod="quiz" aria-pressed="false">Quiz</button>
+  </nav>
+  <a class="at-home" href="/">Hartopia</a>
+</header>
+
+<main class="at-main">
+  <section class="at-stage" aria-label="Harta">
+    <div id="at-map" class="at-map"></div>
+    <div id="at-cmp" class="at-cmp" hidden>
+      <div id="at-cmp-a" class="at-map"></div>
+      <div id="at-cmp-b" class="at-map at-cmp-b"></div>
+      <div class="at-split" id="at-split" role="slider" tabindex="0" aria-label="Separatorul dintre cele două hărți" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
+      <p class="at-cmp-tag a" id="at-cmp-la"></p><p class="at-cmp-tag b" id="at-cmp-lb"></p>
+    </div>
+    <div class="at-head" aria-live="polite">
+      <p class="at-kicker" id="at-per"></p>
+      <h1 id="at-an">Atlasul Timpului</h1>
+      <p class="at-nota" id="at-nota"></p>
+      <button class="at-warn" id="at-erori-btn" type="button" hidden></button>
+      <ul class="at-erori" id="at-erori" hidden></ul>
+    </div>
+    <div class="at-filters" id="at-filtre" role="group" aria-label="Filtre după tipul entității"></div>
+    <div class="at-legend" id="at-legend">
+      <span><i class="lg-b3"></i>graniță precisă</span><span><i class="lg-b1"></i>graniță aproximativă</span><span><i class="lg-pop"></i>popor sau cultură</span><span id="at-lg-dis" hidden><i class="lg-dis"></i>teritoriu disputat</span>
+    </div>
+  </section>
+
+  <aside class="at-side" id="at-side" aria-live="polite" hidden>
+    <button class="at-close" id="at-side-x" type="button" aria-label="Închide panoul">×</button>
+    <div id="at-side-c"></div>
+  </aside>
+</main>
+
+<footer class="at-tl" id="at-tl">
+  <div class="at-tl-row">
+    <button class="at-ib" id="at-prev" type="button" aria-label="Momentul anterior">‹</button>
+    <div class="at-track" id="at-track">
+      <div class="at-bands" id="at-bands"></div>
+      <div class="at-ticks" id="at-ticks"></div>
+      <div class="at-thumb" id="at-thumb" role="slider" tabindex="0" aria-label="Anul" aria-valuemin="-3500" aria-valuemax="2026"><span id="at-thumb-l"></span></div>
+    </div>
+    <button class="at-ib" id="at-next" type="button" aria-label="Momentul următor">›</button>
+  </div>
+  <div class="at-tl-row at-tl-ctrl">
+    <form class="at-go" id="at-go">
+      <label for="at-inp">Anul</label><input id="at-inp" type="number" min="1" max="3500" inputmode="numeric">
+      <select id="at-era" aria-label="Era"><option value="1">d.Hr.</option><option value="-1">î.Hr.</option></select>
+      <button type="submit">Mergi</button>
+    </form>
+    <div class="at-jumps" id="at-jumps" aria-label="Momente importante"></div>
+    <button class="at-ib at-fav" id="at-fav" type="button" aria-pressed="false" aria-label="Salvează momentul la favorite">☆</button>
+  </div>
+</footer>
+
+<script src="/hidro/harta.js?v=20261215"></script>
+<script src="/atlas/js/date.js?v=20261215"></script>
+<script src="/atlas/js/harta.js?v=20261215"></script>
+<script src="/atlas/js/atlas.js?v=20261215"></script>
+<script src="/atlas/js/quiz.js?v=20261215"></script>
+<script src="/cont.js?v=20261204a"></script>
+</body>
+</html>
