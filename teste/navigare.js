@@ -9,7 +9,7 @@ module.exports = async (browser, BASE, okAll) => {
   const home = async () => { await p.goto(BASE, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(700); };
   await home();
   ok('home visible', await vis('#home'));
-  const nTiles = await p.locator('#tiles > .tile').count(); ok('16 tiles rendered', nTiles === 16, String(nTiles));
+  const nTiles = await p.locator('#tiles > .tile').count(); ok('15 tiles rendered', nTiles === 15, String(nTiles));
   ok('filters rendered', await p.locator('#game-filters > *').count() === 5);
   await p.locator('#game-filters [data-f="ro"]').click();
   const visRo = await p.locator('#tiles > .tile:not([hidden])').count(); ok('filter România', visRo > 0 && visRo < 15, String(visRo));
@@ -35,7 +35,7 @@ module.exports = async (browser, BASE, okAll) => {
   await p.locator('#back').click(); await p.waitForTimeout(400);
   ok('back to home', await vis('#home'));
   // tile direct start (judete is non-zoned)
-  const keys = ['zilnic','duel','colectie','drum','capitale','judete','compara','continente','viata','steaguri','vecini','romania','harta','harta-judete','munti','hidro'];
+  const keys = ['zilnic','duel','colectie','drum','capitale','judete','compara','continente','viata','steaguri','vecini','romania','harta','harta-judete','munti'];
   await p.locator('#tiles > .tile').nth(keys.indexOf('judete')).click(); await p.waitForTimeout(600);
   ok('judete tile starts game', await vis('#play'));
   await p.locator('#back').click(); await p.waitForTimeout(300);
@@ -52,20 +52,8 @@ module.exports = async (browser, BASE, okAll) => {
   await p.locator('.ro-card[data-play="munti"]').click(); await p.waitForTimeout(1500);
   ok('ro-card munti starts', await vis('#play'));
   await p.locator('#back').click(); await p.waitForTimeout(300);
-  // hidrografia Europei: picătura cade în harta vizibilă, 4 variante, la răspuns apare numele
-  await p.locator('#tiles > .tile').nth(keys.indexOf('hidro')).click(); await p.waitForTimeout(1500);
-  ok('hidro tile starts game', await vis('#play') && await vis('#mapbox'));
-  const pin = await p.evaluate(() => {
-    const g = document.querySelector('#map .pinbody.drop'); if (!g) return null;
-    const vb = document.getElementById('map').getAttribute('viewBox').split(' ').map(Number);
-    const m = /translate\(([-\d.]+) ([-\d.]+)\)/.exec(g.parentNode.getAttribute('transform'));
-    return { x: +m[1], y: +m[2], vb };
-  });
-  ok('hidro drop pin inside view', !!pin && pin.x > pin.vb[0] && pin.x < pin.vb[0] + pin.vb[2] && pin.y > pin.vb[1] && pin.y < pin.vb[1] + pin.vb[3], JSON.stringify(pin));
-  ok('hidro has 4 options', (await p.locator('#opts .opt').count()) === 4);
-  await p.locator('#opts .opt').first().click(); await p.waitForTimeout(500);
-  ok('hidro reveal labels the pin', (await p.locator('#map text.mlab').count()) === 1);
-  await p.locator('#back').click(); await p.waitForTimeout(300);
+  // hidrografia Europei: trei carduri care duc la paginile jocurilor
+  ok('hidrografia: 3 carduri spre jocuri', (await p.locator('#hidrografia a.ro-card').count()) === 3);
   // settings chips toggle
   for (const id of ['tmr','mus','snd']) {
     const before = await p.locator('#' + id).getAttribute('aria-pressed');

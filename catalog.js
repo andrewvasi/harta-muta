@@ -20,7 +20,9 @@
     { id: 'p-harta', name: '10 din 10 pe hartă', desc: 'Scor perfect la Găsește pe hartă' },
     { id: 'p-harta-judete', name: '10 din 10 la Județe pe hartă', desc: 'Scor perfect la Județele pe hartă' },
     { id: 'p-munti', name: '10 din 10 la Munți', desc: 'Scor perfect la Munții României' },
-    { id: 'p-hidro', name: '10 din 10 la Hidrografie', desc: 'Scor perfect la Hidrografia Europei' }
+    { id: 'p-fluvii', name: 'Fluviile Europei', desc: 'Scor perfect la Fluviile Europei' },
+    { id: 'p-lacuri', name: 'Lacurile Europei', desc: 'Scor perfect la Lacurile Europei' },
+    { id: 'p-mari', name: 'Mările Europei', desc: 'Scor perfect la Mările Europei' }
   ];
   var LEVELS = [[0, 'Turist'], [100, 'Explorator'], [250, 'Navigator'], [500, 'Cartograf'], [900, 'Geograf'], [1500, 'Profesor'], [2500, 'Maestru'], [4000, 'Legendă']];
   window.HM_CATALOG = { badges: BADGES, levels: LEVELS };
