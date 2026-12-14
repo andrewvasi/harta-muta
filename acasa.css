@@ -262,6 +262,7 @@ html body #home .hf-text { font: 800 clamp(1.08rem, 1.8vw, 1.3rem)/1.35 var(--f-
 #home .ro-card:hover, #home .ro-card:focus-visible { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
 #home .ro-card .h-ci { color: #fff; width: 42px; height: 42px; margin-bottom: 8px; }
 #home .ro-card strong { font: 800 1.12rem/1.2 var(--f-display); }
+#home a.ro-card { color: inherit; text-decoration: none; }
 #home .ro-card > span:not(.h-ci) { font-size: .9rem; color: var(--ink-soft); }
 #home .hp-links { font-weight: 600; color: var(--ink-soft); }
 #home .hp-links a { color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
@@ -399,3 +400,7 @@ html body .to-top { border-radius: 14px; box-shadow: var(--h-sh); }
   .h-btn, .h-btn span, .h-fc, .h-fc-art svg, .h-fc-flags img, .h-cat, .h-paths a, .h-guide, #home .tiles .tile, #home .ro-card, .h-burger path { transition: none; }
   .h-btn:hover, .h-fc:hover, .h-cat:hover, .h-paths a:hover, .h-guide:hover, #home .tiles .tile:hover:not(:disabled), #home .ro-card:hover { transform: none; }
 }
+
+/* Hidrografia Europei: trei carduri */
+#home .hx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 720px) { #home .hx-grid { grid-template-columns: 1fr; } }

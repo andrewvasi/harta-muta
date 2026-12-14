@@ -548,8 +548,6 @@
   :root[data-theme="dark"] .relimg { filter: brightness(0.78) saturate(1.05); }
   .pinbody { fill: var(--orange, #FF9600); stroke: #fff; stroke-width: 3px; stroke-linejoin: round; paint-order: stroke; }
   .pincap { fill: #fff; }
-  .pinbody.drop { fill: #2F6F94; }
-  .pincap.drop { fill: none; stroke: #fff; stroke-width: 2.5px; stroke-linecap: round; }
   .pinring { fill: none; stroke: var(--orange, #FF9600); stroke-width: 3px; transform-box: fill-box; transform-origin: center; animation: pinring 1.5s ease-out infinite; }
   .pin.ok .pinbody { fill: var(--btn); }
   .pin .pinring { }
@@ -691,7 +689,7 @@
 <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/karla-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="colaj.css?v=1796481927">
-<link rel="stylesheet" href="acasa.css?v=20261212">
+<link rel="stylesheet" href="acasa.css?v=20261214">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3270533371549072"
      crossorigin="anonymous"></script>
 </head>
@@ -843,7 +841,7 @@
           <div class="hp-filters" id="game-filters" role="group" aria-label="Filtrează jocurile"></div>
         </div>
         <div class="tiles" id="tiles"></div>
-        <p class="h-rules">Fiecare joc are o pagină cu regulile, exemple de întrebări cu răspuns și greșelile frecvente: <a href="jocuri/">vezi toate cele 14 jocuri</a>.</p>
+        <p class="h-rules">Fiecare joc are o pagină cu regulile, exemple de întrebări cu răspuns și greșelile frecvente: <a href="jocuri/">vezi toate cele 17 jocuri</a>.</p>
         <div><button class="h-btn h-btn-ghost h-btn-sm" id="show-boards" type="button" hidden>Vezi clasamentele</button></div>
       </div>
     </section>
@@ -897,6 +895,18 @@
         <button class="ro-card" type="button" data-play="harta-judete" style="--c:#1F5F87"><span class="h-ci" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 28S6 18 6 12a10 10 0 0 1 20 0c0 6-10 16-10 16z"/><circle cx="16" cy="12" r="3.5"/></svg></span><strong>Județele pe hartă</strong><span>Găsește județul pe harta României</span></button>
         <button class="ro-card" type="button" data-play="munti" style="--c:#8A4F7D"><span class="h-ci" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 26L12 8l6 10 3-5 9 13z"/></svg></span><strong>Munții României</strong><span id="ro-n2"></span></button>
         <button class="ro-card" type="button" data-play="romania" style="--c:#C4432B"><span class="h-ci" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v24"/><path d="M7 6c5-3 8 3 14 0v11c-6 3-9-3-14 0z"/></svg></span><strong>Cunoaște România</strong><span>Munți, râuri, orașe și locuri celebre</span></button>
+      </div>
+    </section>
+
+    <section class="h-sec rv" id="hidrografia" aria-labelledby="hp-hx-h">
+      <div class="h-head">
+        <div><p class="h-kicker">Nou · Pe hartă</p><h2 id="hp-hx-h">Hidrografia Europei</h2><p class="h-sub">Explorează, identifică și învață principalele fluvii, lacuri și mări ale Europei prin jocuri geografice interactive.</p></div>
+        <p class="hp-links">Pentru învățat: <a href="ghiduri/hidrografia-europei/">ghidul Hidrografia Europei</a></p>
+      </div>
+      <div class="ro-grid hx-grid">
+        <a class="ro-card" href="jocuri/fluviile-europei/" style="--c:#1F6E8C"><span class="h-ci" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6c6 0 4 7 10 7s3 7 9 7 4 6 5 6"/><path d="M9 5c4 1 2 5 6 6" opacity=".6"/></svg></span><strong>Fluviile Europei</strong><span>24 de cursuri de apă, de la Volga la Tamisa</span></a>
+        <a class="ro-card" href="jocuri/lacurile-europei/" style="--c:#2E7D6B"><span class="h-ci" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17c0-5 5-8 10-8 6 0 10 3 10 7s-4 8-10 8C10 24 6 21 6 17z"/><path d="M11 17h3M17 19h4"/></svg></span><strong>Lacurile Europei</strong><span>22 de lacuri, după forma și locul lor</span></a>
+        <a class="ro-card" href="jocuri/marile-europei/" style="--c:#24487A"><span class="h-ci" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-2 5-2 8 0s5 2 8 0 5-2 8 0"/><path d="M3 19c3-2 5-2 8 0s5 2 8 0 5-2 8 0"/><path d="M3 26c3-2 5-2 8 0s5 2 8 0 5-2 8 0"/></svg></span><strong>Mările Europei</strong><span>17 mări cu granițele lor de pe hartă</span></a>
       </div>
     </section>
 
@@ -1135,7 +1145,7 @@
 
 <button class="to-top" id="to-top" type="button" aria-label="Înapoi sus" hidden>↑</button>
 
-<script src="catalog.js?v=1796600000"></script>
+<script src="catalog.js?v=1796700000"></script>
 <script src="tari.js?v=20261212"></script>
 <script src="cont.js?v=20261204a"></script>
 <script>
@@ -1874,55 +1884,6 @@
       };
     });
   }
-  // [nume, tip (f = fluviu/râu, l = lac, m = mare), lat, lon, curiozitate]; punctele de mare sunt verificate să cadă pe apă
-  var HIDRO = [
-    ['Volga', 'f', 53.2, 50.1, 'Este cel mai lung fluviu din Europa, cu aproximativ 3.530 km, și se varsă în Marea Caspică.'],
-    ['Dunărea', 'f', 47.5, 19.05, 'Trece prin zece țări și patru capitale, apoi se varsă în Marea Neagră prin Delta Dunării.'],
-    ['Rinul', 'f', 50.94, 6.96, 'Izvorăște din Alpii elvețieni, trece prin Köln și se varsă în Marea Nordului, în Țările de Jos.'],
-    ['Elba', 'f', 51.05, 13.74, 'Izvorăște din Cehia, trece prin Dresda și Hamburg și se varsă în Marea Nordului.'],
-    ['Vistula', 'f', 52.23, 21.01, 'Cel mai lung râu din Polonia: trece prin Cracovia și Varșovia și se varsă în Marea Baltică.'],
-    ['Odra', 'f', 52.35, 14.55, 'Formează o parte din granița dintre Germania și Polonia și se varsă în Marea Baltică.'],
-    ['Nipru', 'f', 50.45, 30.52, 'Trece prin Kiev și se varsă în Marea Neagră. Este unul dintre cele mai lungi fluvii din Europa.'],
-    ['Donul', 'f', 47.23, 39.7, 'Trece prin Rostov și se varsă în Marea Azov.'],
-    ['Nistru', 'f', 46.84, 29.63, 'Curge prin Ucraina și Republica Moldova și se varsă în Marea Neagră, lângă Odesa.'],
-    ['Sena', 'f', 48.86, 2.35, 'Trece prin Paris și se varsă în Canalul Mânecii.'],
-    ['Loara', 'f', 47.39, 0.69, 'Cel mai lung râu din Franța, cu castele celebre pe maluri. Se varsă în Oceanul Atlantic.'],
-    ['Ronul', 'f', 45.76, 4.83, 'Izvorăște dintr-un ghețar din Elveția, trece prin Lacul Geneva și Lyon și se varsă în Marea Mediterană.'],
-    ['Tamisa', 'f', 51.51, -0.12, 'Trece prin Londra și se varsă în Marea Nordului.'],
-    ['Padul', 'f', 45.05, 9.69, 'Cel mai lung râu din Italia. Străbate Câmpia Padului și se varsă în Marea Adriatică.'],
-    ['Tajo', 'f', 39.86, -4.02, 'Cel mai lung râu din Peninsula Iberică. Trece prin Toledo și se varsă în Atlantic, la Lisabona.'],
-    ['Tibru', 'f', 41.9, 12.48, 'Trece prin Roma și se varsă în Marea Tireniană.'],
-    ['Ladoga', 'l', 61.0, 31.5, 'Cel mai mare lac din Europa, în Rusia, lângă Sankt Petersburg.'],
-    ['Onega', 'l', 61.8, 35.4, 'Al doilea lac ca mărime din Europa, tot în nord-vestul Rusiei.'],
-    ['Vänern', 'l', 58.9, 13.2, 'Cel mai mare lac din Suedia și din Uniunea Europeană.'],
-    ['Peipus', 'l', 58.7, 27.5, 'Se află pe granița dintre Estonia și Rusia.'],
-    ['Geneva', 'l', 46.45, 6.55, 'Se mai numește Lacul Leman și este împărțit între Elveția și Franța. Ronul trece prin el.'],
-    ['Constanța', 'l', 47.6, 9.4, 'Este împărțit între Germania, Austria și Elveția. Rinul trece prin el.'],
-    ['Balaton', 'l', 46.85, 17.75, 'Cel mai mare lac din Europa Centrală, în Ungaria.'],
-    ['Garda', 'l', 45.65, 10.68, 'Cel mai mare lac din Italia, la poalele Alpilor.'],
-    ['Ohrid', 'l', 41.0, 20.75, 'Unul dintre cele mai vechi lacuri din Europa, pe granița dintre Macedonia de Nord și Albania.'],
-    ['Marea Neagră', 'm', 43.5, 34.0, 'Aici se varsă Dunărea, Nistrul și Niprul. România are ieșire la ea.'],
-    ['Marea Baltică', 'm', 56.0, 18.5, 'Are apă puțin sărată, pentru că primește multe râuri și este aproape închisă.'],
-    ['Marea Nordului', 'm', 56.0, 3.0, 'Se află între Marea Britanie, Norvegia și Danemarca. Aici se varsă Rinul, Elba și Tamisa.'],
-    ['Marea Mediterană', 'm', 38.5, 5.0, 'Comunică cu Oceanul Atlantic prin Strâmtoarea Gibraltar.'],
-    ['Marea Adriatică', 'm', 43.0, 15.5, 'Se află între Italia și Peninsula Balcanică. Aici se varsă Padul.'],
-    ['Marea Egee', 'm', 38.3, 25.0, 'Se află între Grecia și Turcia și are mii de insule.'],
-    ['Marea Caspică', 'm', 42.0, 50.5, 'Este cel mai mare lac de pe Pământ, deși i se spune mare. Aici se varsă Volga.'],
-    ['Marea Azov', 'm', 46.0, 36.5, 'Este cea mai puțin adâncă mare din lume și comunică cu Marea Neagră prin Strâmtoarea Kerci.'],
-    ['Marea Tireniană', 'm', 40.0, 12.0, 'Se află între Italia, Corsica, Sardinia și Sicilia.']
-  ];
-  var HIDRO_T = { f: ['Ce fluviu sau râu este marcat?', 'Fluviul / râul '], l: ['Ce lac este marcat?', 'Lacul '], m: ['Ce mare este marcată?', ''] };
-  function buildHidro() {
-    return shuffle(HIDRO).slice(0, ROUNDS).map(function (x) {
-      var opts = shuffle([x].concat(shuffle(HIDRO.filter(function (y) { return y !== x && y[1] === x[1]; })).slice(0, 3)));
-      return {
-        kicker: 'Hidrografia Europei', prompt: HIDRO_T[x[1]][0], ask: 'Privește harta Europei: unde se află picătura?',
-        map: { src: 'lume', cont: 'E', view: [430, 30, 210, 131], mode: 'pin', shape: 'drop', lat: x[2], lon: x[3], name: x[0] },
-        options: opts.map(function (o) { return { label: o[0] }; }), correct: opts.indexOf(x),
-        reveal: HIDRO_T[x[1]][1] + x[0] + '.', short: 'Marcat: ' + x[0], fact: x[4]
-      };
-    });
-  }
   function buildHartaJudete() {
     return planMap(COUNTIES, function (x) { return x.j; }).map(function (it) {
       var x = it.x, map = { src: 'judete', target: x.j, mode: it.mode };
@@ -1955,12 +1916,6 @@
 
   // ---------- relief stilizat al României (generat în browser, fără date externe) ----------
   function proj(lat, lon) { return [23.7 + (lon - 20.26) * 79.8, 6 + (48.27 - lat) * 113.5]; }
-  // harta-lume.json e desenată în proiecția Natural Earth (scara 182,7, centrul în 500,260)
-  function projLume(lat, lon) {
-    var l = lon * Math.PI / 180, p = lat * Math.PI / 180, p2 = p * p, p4 = p2 * p2;
-    return [500 + 182.7 * l * (0.8707 - 0.131979 * p2 + p4 * (-0.013791 + p4 * (0.003971 * p2 - 0.001529 * p4))),
-      260 - 182.7 * p * (1.007226 + p2 * (0.015085 + p4 * (-0.044475 + 0.028874 * p2 - 0.005916 * p4)))];
-  }
   var RIDGES = [
     { s: 24, p: [[47.9, 24.3, 0.5], [47.65, 24.55, 0.85], [47.55, 24.95, 0.95], [47.45, 25.4, 0.62], [47.15, 25.3, 0.72], [46.95, 25.85, 0.6], [46.6, 25.7, 0.55], [46.2, 26.0, 0.55], [45.95, 26.35, 0.6], [45.65, 26.5, 0.66], [45.5, 26.1, 0.62], [45.5, 25.7, 0.76], [45.45, 25.4, 0.9], [45.55, 25.2, 0.82], [45.6, 24.8, 1.0], [45.6, 24.4, 0.95], [45.35, 23.8, 0.82], [45.35, 23.55, 0.95], [45.38, 23.0, 0.96], [45.3, 22.6, 0.82], [45.2, 22.3, 0.72], [45.15, 22.0, 0.5], [45.0, 21.6, 0.4]] },
     { s: 22, p: [[46.9, 22.6, 0.45], [46.77, 22.82, 0.6], [46.5, 22.75, 0.68], [46.45, 23.2, 0.5], [46.2, 23.0, 0.45], [45.95, 22.8, 0.35]] },
@@ -2094,18 +2049,13 @@
     pg.setAttribute('pointer-events', 'none');
     svg.appendChild(pg); M.pg = pg;
   }
-  function makePin(m) {
-    var p = (M.src === 'lume' ? projLume : proj)(m.lat, m.lon), g = document.createElementNS(NS, 'g');
+  function makePin(lat, lon) {
+    var p = proj(lat, lon), g = document.createElementNS(NS, 'g');
     g.__x = p[0]; g.__y = p[1];
     function el(t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); return e; }
     g.appendChild(el('circle', { r: 16, class: 'pinring' }));
-    if (m.shape === 'drop') {
-      g.appendChild(el('path', { d: 'M0,-15 C5,-7 10,-2 10,4 A10,10 0 0 1 -10,4 C-10,-2 -5,-7 0,-15 Z', class: 'pinbody drop' }));
-      g.appendChild(el('path', { d: 'M-5,3 A5,5 0 0 0 -1,8', class: 'pincap drop' }));
-    } else {
-      g.appendChild(el('path', { d: 'M-12,8 L0,-14 L12,8 Z', class: 'pinbody' }));
-      g.appendChild(el('path', { d: 'M-4.2,-6 L0,-14 L4.2,-6 L1.6,-4.4 L0,-6.4 L-1.6,-4.4 Z', class: 'pincap' }));
-    }
+    g.appendChild(el('path', { d: 'M-12,8 L0,-14 L12,8 Z', class: 'pinbody' }));
+    g.appendChild(el('path', { d: 'M-4.2,-6 L0,-14 L4.2,-6 L1.6,-4.4 L0,-6.4 L-1.6,-4.4 Z', class: 'pincap' }));
     M.pg.appendChild(g); M.pin = g;
   }
   function styleMap(r) {
@@ -2123,7 +2073,7 @@
     M.lg.textContent = ''; M.pg.textContent = ''; M.pin = null;
     M.bb = {};
     if (m.mode === 'pick') M.by[m.target].setAttribute('class', 'mp mark');
-    if (m.mode === 'pin') makePin(m);
+    if (m.mode === 'pin') makePin(m.lat, m.lon);
     var box = $('mapbox');
     box.classList.toggle('pick', m.mode === 'pick' || m.mode === 'pin');
     box.classList.toggle('relief', m.src === 'judete' && !!reliefCache);
@@ -2225,7 +2175,7 @@
         tx.textContent = m.name; M.lg.appendChild(tx); setView(M.vb);
       }
       M.pin.setAttribute('class', ok ? 'pin ok' : 'pin');
-      var w = M.src === 'lume' ? M.base[2] * 0.6 : 360, h = w * M.base[3] / M.base[2];
+      var w = 360, h = w * M.base[3] / M.base[2];
       flyTo([M.pin.__x - w / 2, M.pin.__y - h / 2, w, h]);
       return;
     }
@@ -2313,7 +2263,7 @@
   function prepareMapRound(r) {
     if (!M || M.src !== r.map.src) buildMap(r.map.src);
     styleMap(r);
-    M.base = r.map.view ? r.map.view.slice() : r.map.src === 'lume' ? M.data.views[r.map.cont].slice() : [0, 0, M.data.w, M.data.h];
+    M.base = r.map.src === 'lume' ? M.data.views[r.map.cont].slice() : [0, 0, M.data.w, M.data.h];
     if (M.anim) { cancelAnimationFrame(M.anim); M.anim = 0; }
     M.noClick = 0;
     setView(M.base.slice());
@@ -2334,11 +2284,10 @@
     romania: { name: 'Cunoaște România', blurb: 'Munți, râuri, orașe și locuri celebre din România.', sample: 'Moldoveanu → ?', build: buildRomania },
     viata: { name: '3 vieți', endless: true, sub: zsub, blurb: 'Fără sfârșit: răspunzi până faci 3 greșeli. Câte poți nimeri la rând?', sample: '♥ ♥ ♥', build: buildViata },
     harta: { name: 'Găsește pe hartă', sub: function () { return CONT[mapCont]; }, blurb: 'Atinge țara pe hartă sau recunoaște-o după formă. Alegi continentul când intri.', sample: 'Unde este Peru?', build: buildHarta },
-    hidro: { name: 'Hidrografia Europei', blurb: 'Fluvii, lacuri și mări pe harta Europei.', sample: 'Unde e Rinul?', build: buildHidro },
     munti: { name: 'Munții României', blurb: 'Harta cu relief: recunoaște masivele după locul lor în Carpați.', sample: 'Unde e Retezat?', build: buildMunti },
     'harta-judete': { name: 'Județele pe hartă', blurb: 'Cele 41 de județe, direct pe harta României.', sample: 'Unde este Dolj?', build: buildHartaJudete }
   };
-  var GAME_IDS = ['capitale', 'judete', 'compara', 'continente', 'viata', 'steaguri', 'vecini', 'romania', 'harta', 'harta-judete', 'munti', 'hidro'];
+  var GAME_IDS = ['capitale', 'judete', 'compara', 'continente', 'viata', 'steaguri', 'vecini', 'romania', 'harta', 'harta-judete', 'munti'];
   var zone = (store.get('hm-zone') === 'W' || CONT[store.get('hm-zone')]) ? store.get('hm-zone') : 'E';
 
   // ---------- puncte (XP) și niveluri ----------
@@ -2494,7 +2443,6 @@
     harta: ['<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 28S6 18 6 12a10 10 0 0 1 20 0c0 6-10 16-10 16z" fill="var(--tc)" fill-opacity=".85"/><circle cx="16" cy="12" r="3.5" fill="var(--paper)"/></svg>', '#C4432B', '#8E2E1C'],
     'harta-judete': ['<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l8-3 10 3 8-3v19l-8 3-10-3-8 3z" fill="var(--tc)" fill-opacity=".85"/><path d="M11 5v19M21 8v19M7 14h4M14 18h5"/></svg>', '#2F6F94', '#1E4C69'],
     munti: ['<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 26L12 8l6 10 3-5 9 13z" fill="var(--tc)" fill-opacity=".85"/><path d="M9.3 12.5l2.7 3 2-2M20 15l1.8 2.6 2-1"/></svg>', '#8A4F7D', '#5E3254'],
-    hidro: ['<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4c4 6 7 9.5 7 13a7 7 0 0 1-14 0c0-3.5 3-7 7-13z" fill="var(--tc)" fill-opacity=".85"/><path d="M3 27c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 7 0 4.5 2 5 1"/></svg>', '#2F6F94', '#1E4C69'],
     drum: ['<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 25c0-8 7-3 10-9s-2-8 5-9" stroke-dasharray="3 3"/><circle cx="6" cy="25" r="2.5" fill="var(--tc)" fill-opacity=".85"/><path d="M22 4l5 3-5 3z" fill="currentColor"/><path d="M22 4v9"/></svg>', '#2F8F83', '#1F6259']
   };
   function decorate(b, key) {
@@ -2589,7 +2537,7 @@
 
   // ---------- obiectiv zilnic și „ce urmează" ----------
   var GOAL_N = 20;
-  var NEXT_GAME = { capitale: 'steaguri', steaguri: 'continente', continente: 'vecini', vecini: 'compara', compara: 'viata', viata: 'capitale', judete: 'harta-judete', 'harta-judete': 'munti', munti: 'romania', romania: 'judete', harta: 'hidro', hidro: 'capitale' };
+  var NEXT_GAME = { capitale: 'steaguri', steaguri: 'continente', continente: 'vecini', vecini: 'compara', compara: 'viata', viata: 'capitale', judete: 'harta-judete', 'harta-judete': 'munti', munti: 'romania', romania: 'judete', harta: 'capitale' };
   function goalDay() { return todayStr(); }
   function goalGet() { var g = getJSON('hm-goal', {}); return g && g.date === goalDay() ? (g.n || 0) : 0; }
   function goalAdd(k) { setJSON('hm-goal', { date: goalDay(), n: goalGet() + k }); }
@@ -2658,8 +2606,7 @@
   }
 
   // ---------- clasamente (Supabase) ----------
-  // shortcut: fără clasament pentru hidro până când constrângerea scoruri.joc din Supabase îl acceptă
-  function boardId(id) { if (id === 'hidro') return null; return id === 'capitale' ? (zone === 'W' ? 'capitale-lume' : zone === 'E' ? 'capitale-europa' : null) : ZONED[id] && zone !== 'W' ? null : id === 'harta' ? 'harta-' + CONT_SLUG[mapCont] : id; }
+  function boardId(id) { return id === 'capitale' ? (zone === 'W' ? 'capitale-lume' : zone === 'E' ? 'capitale-europa' : null) : ZONED[id] && zone !== 'W' ? null : id === 'harta' ? 'harta-' + CONT_SLUG[mapCont] : id; }
   function boardList() {
     return [
       ['zilnic-' + todayStr(), 'Provocarea zilei'],
@@ -3124,7 +3071,7 @@
     'Vârful Moldoveanu, din Munții Făgăraș, are 2.544 m și este cel mai înalt vârf din România.',
     'Delta Dunării este înscrisă în patrimoniul UNESCO.'
   ];
-  var HOME_CATS = { zilnic: 'lume', duel: 'multi', colectie: 'lume', drum: 'harta lume', capitale: 'lume', judete: 'ro', compara: 'lume', continente: 'lume', viata: 'lume', steaguri: 'lume', vecini: 'lume', romania: 'ro', harta: 'harta lume', 'harta-judete': 'ro harta', munti: 'ro harta', hidro: 'harta lume' };
+  var HOME_CATS = { zilnic: 'lume', duel: 'multi', colectie: 'lume', drum: 'harta lume', capitale: 'lume', judete: 'ro', compara: 'lume', continente: 'lume', viata: 'lume', steaguri: 'lume', vecini: 'lume', romania: 'ro', harta: 'harta lume', 'harta-judete': 'ro harta', munti: 'ro harta' };
   var HOME_FILTERS = [['all', 'Toate'], ['lume', 'Lumea'], ['ro', 'România'], ['harta', 'Pe hartă'], ['multi', 'Cu prietenii']];
   var HOME_REC = { zilnic: 1, capitale: 1, drum: 1 };
   var factIdx = -1, hqAns = false, homeExtrasInit = false;
@@ -3198,7 +3145,7 @@
       $('hf-next').addEventListener('click', function () { homeFact(true); });
       $('hm-go').addEventListener('click', startDaily);
       $('hero-start').addEventListener('click', function () { openCont('capitale'); });
-      Array.prototype.forEach.call(document.querySelectorAll('.ro-card'), function (c) {
+      Array.prototype.forEach.call(document.querySelectorAll('.ro-card[data-play]'), function (c) {
         c.addEventListener('click', function () { startGame(c.getAttribute('data-play')); });
       });
       var tt = $('to-top');
@@ -3698,7 +3645,7 @@
     { k: 'judete', id: 'judete', label: 'Reședințe de județ' }
   ].concat(CONT_ORDER.map(function (k) {
     return { k: 'harta-' + k, id: 'harta', cont: k, label: 'Găsește pe hartă · ' + CONT[k] };
-  })).concat([{ k: 'harta-judete', id: 'harta-judete', label: 'Județele pe hartă' }, { k: 'munti', id: 'munti', label: 'Munții României' }, { k: 'hidro', id: 'hidro', label: 'Hidrografia Europei' }]);
+  })).concat([{ k: 'harta-judete', id: 'harta-judete', label: 'Județele pe hartă' }, { k: 'munti', id: 'munti', label: 'Munții României' }]);
   var D = null, helloTimer = 0, countdownTimer = 0;
   var CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
@@ -4003,6 +3950,7 @@
     if (j && !q) {
       try { history.replaceState(null, '', location.pathname); } catch (e) {}
       if (j[1] === 'duel') duelOpen('');
+      else if (j[1] === 'hidro') location.replace('/jocuri/hidrografia-europei/');   // jocul vechi, înlocuit de trei jocuri
       else if (GAMES[j[1]]) { if (j[1] === 'harta' || ZONED[j[1]]) openCont(j[1]); else startGame(j[1]); }
     }
   })();
