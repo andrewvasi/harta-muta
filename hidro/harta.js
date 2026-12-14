@@ -228,7 +228,11 @@
       }
     } else return null;
     if (!out.length) return null;
-    out.sort(function (a, b) { return a.d - b.d; });
+    var objs = this.mode === 'country' ? this.countries : this.shapes;
+    var size = function (o) { var bb = objs[o.id].bb; return (bb[2] - bb[0]) * (bb[3] - bb[1]); };
+    // forme incluse una în alta (un principat într-un imperiu): câștigă cea mai mică
+    out.sort(function (a, b) { return a.d - b.d || (a.d === 0 ? size(a) - size(b) : 0); });
+    if (out.length > 1 && out[0].d === 0 && out[1].d === 0) return { id: out[0].id };
     if (out.length > 1) {
       var gap = out[1].d - out[0].d, zoomed = this.vb[2] < this.full[2] / (MAX_ZOOM * 0.8);
       // două forme la fel de aproape de deget: nu ghicim, mărim harta (în afară de cazul în care ești deja în interiorul uneia)

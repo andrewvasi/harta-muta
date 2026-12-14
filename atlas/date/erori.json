@@ -1,0 +1,55 @@
+{
+ "_despre": "Erori găsite de noi în sursa historical-basemaps, comparând cu fapte istorice bine stabilite. Nu corectăm geometria (ar însemna să inventăm granițe); le afișăm lângă hartă. Fiecare eroare a fost verificată cu un punct aflat departe de frontieră, ca să nu confundăm o eroare cu imprecizia normală a granițelor.",
+ "lista": {
+  "1100": [
+   "Praga apare în Polonia; Boemia făcea parte din Sfântul Imperiu Roman."
+  ],
+  "1200": [
+   "Praga apare în Polonia; Boemia făcea parte din Sfântul Imperiu Roman.",
+   "Bagdadul apare la „Emiratele buyide”, care dispăruseră în 1062."
+  ],
+  "1279": [
+   "Kievul apare în cnezatul Riazan.",
+   "„Bulgar Khanate” este denumirea din sursă; după 1185 statul bulgar era al Doilea Țarat Bulgar."
+  ],
+  "1400": [
+   "Moscova apare în „Hoarda Albastră”; orașul era centrul Marelui Cnezat al Moscovei.",
+   "Dobrogea apare la „Hanatul Bulgar”; în jurul anului 1400 era stăpânită de Mircea cel Bătrân."
+  ],
+  "1700": [
+   "Moldova apare ca parte a Imperiului Austriac; era un principat sub suzeranitate otomană."
+  ],
+  "1715": [
+   "Transilvania apare la Imperiul Otoman; din 1699 era sub stăpânire habsburgică.",
+   "Nordul Moldovei apare la Uniunea polono-lituaniană."
+  ],
+  "1783": [
+   "Transilvania și Bucovina apar la Imperiul Otoman; erau habsburgice (Bucovina din 1775)."
+  ],
+  "1800": [
+   "Transilvania și Bucovina apar la Imperiul Otoman; erau habsburgice."
+  ],
+  "1815": [
+   "Transilvania și Bucovina apar la Imperiul Otoman; erau habsburgice.",
+   "Basarabia apare la Imperiul Otoman; din 1812 aparținea Imperiului Rus."
+  ],
+  "1878": [
+   "Conturul României include Transilvania, Bucovina și Basarabia; acestea aparțineau Austro-Ungariei, respectiv Imperiului Rus."
+  ],
+  "1880": [
+   "Conturul României include Transilvania, Bucovina și Basarabia; acestea aparțineau Austro-Ungariei, respectiv Imperiului Rus."
+  ],
+  "1900": [
+   "Conturul României include Transilvania, Bucovina și Basarabia; acestea aparțineau Austro-Ungariei, respectiv Imperiului Rus."
+  ],
+  "1914": [
+   "Conturul României include sudul Transilvaniei și Basarabia; acestea aparțineau Austro-Ungariei, respectiv Imperiului Rus."
+  ],
+  "1930": [
+   "Moscova și Kievul apar în „Rusia Albă”; erau în URSS."
+  ],
+  "1300": [
+   "„Bulgar Khanate” este denumirea din sursă; după 1185 statul bulgar era al Doilea Țarat Bulgar."
+  ]
+ }
+}

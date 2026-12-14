@@ -404,3 +404,11 @@ html body .to-top { border-radius: 14px; box-shadow: var(--h-sh); }
 /* Hidrografia Europei: trei carduri */
 #home .hx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 720px) { #home .hx-grid { grid-template-columns: 1fr; } }
+
+/* Atlasul Timpului: banner pe prima pagină */
+#home .hp-atlas { display: grid; gap: 6px; padding: clamp(22px, 4vw, 40px); border: var(--h-bw) solid var(--ink); border-radius: var(--h-r); box-shadow: 4px 4px 0 var(--ink); text-decoration: none; color: #E9E3D3; background: radial-gradient(ellipse at 80% 20%, #1F3A63 0%, #0B1626 70%); transition: transform .15s var(--h-ease), box-shadow .15s var(--h-ease); }
+#home .hp-atlas:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+#home .hp-atlas-k { font: 700 .76rem var(--f-body); letter-spacing: .16em; text-transform: uppercase; color: #D6B370; }
+#home .hp-atlas strong { font: 800 clamp(2rem, 6vw, 3.6rem)/1 var(--f-display); color: #F0D9A0; letter-spacing: .02em; }
+#home .hp-atlas-s { font: italic 500 1.15rem var(--f-display); color: #F1E7CE; }
+#home .hp-atlas-b { justify-self: start; margin-top: 10px; padding: 10px 18px; border-radius: 999px; background: #D6B370; color: #1A1406; font-weight: 800; }

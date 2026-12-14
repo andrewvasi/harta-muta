@@ -1,0 +1,165 @@
+{
+ "_despre": "Momentele modului „Evoluția României”. „data” = ziua pentru care se construiește harta din OpenHistoricalMap (granițe datate, CC0). Pentru antichitate și Evul Mediu timpuriu, unde OpenHistoricalMap nu are date, folosim historical-basemaps (aproximativ) și o spunem. „lipsa” = ce nu se vede pe hartă din cauza surselor.",
+ "lista": [
+  {
+   "k": "dacia",
+   "titlu": "Dacia înainte de cucerirea romană",
+   "eticheta": "sec. I",
+   "sursa": "hb",
+   "an": 100,
+   "text": "Burebista (c. 82–44 î.Hr.) a unit triburile dacice într-un regat puternic. Ultimul rege, Decebal, a fost învins de Traian în războaiele din 101–102 și 105–106. Centrul regatului se afla în Munții Orăștiei, la Sarmizegetusa Regia.",
+   "harta": "Harta arată aproximativ zona stăpânită de daci în jurul anului 100 d.Hr. (sursa nu are o hartă separată pentru epoca lui Burebista).",
+   "lipsa": "Întinderea exactă a regatului dac nu este cunoscută; conturul este aproximativ."
+  },
+  {
+   "k": "dacia-romana",
+   "titlu": "Dacia romană",
+   "eticheta": "110",
+   "sursa": "ohm",
+   "data": "0110-06-01",
+   "text": "După 106, o parte a Daciei a devenit provincie romană, cu capitala la Ulpia Traiana Sarmizegetusa. Provincia a fost părăsită în timpul împăratului Aurelian (c. 271–275), iar armata și administrația s-au retras la sud de Dunăre.",
+   "harta": "Imperiul Roman și provincia Dacia, așa cum sunt cartografiate în OpenHistoricalMap pentru anul 110.",
+   "lipsa": "Teritoriile dacilor liberi din afara provinciei nu sunt cartografiate."
+  },
+  {
+   "k": "migratii",
+   "titlu": "Epoca migrațiilor",
+   "eticheta": "600",
+   "sursa": "hb",
+   "an": 600,
+   "text": "După retragerea romană, pe teritoriul de azi al României au trecut sau s-au așezat goți, huni, gepizi, avari și slavi. Populația romanizată a continuat să trăiască aici, iar limba română s-a format în aceste secole.",
+   "harta": "Harta aproximativă a anului 600: stăpânirea avarilor în Câmpia Panonică și în Transilvania.",
+   "lipsa": "Comunitățile locale și formațiunile mici nu apar în nicio sursă cartografică."
+  },
+  {
+   "k": "1300",
+   "titlu": "Primele formațiuni politice medievale",
+   "eticheta": "1300",
+   "sursa": "hb",
+   "an": 1300,
+   "text": "În secolul al XIII-lea, Transilvania făcea parte din Regatul Ungariei, iar la sud și est de Carpați se aflau cnezate și voievodate românești (Diploma Cavalerilor Ioaniți din 1247 îi pomenește pe Litovoi și Seneslau), sub presiunea Hoardei de Aur.",
+   "harta": "Harta aproximativă a anului 1300: Regatul Ungariei și Hoarda de Aur.",
+   "lipsa": "Cnezatele și voievodatele românești de la sud și est de Carpați nu apar pe hartă: sunt prea mici și slab documentate pentru sursa folosită."
+  },
+  {
+   "k": "1400",
+   "titlu": "Țara Românească și Moldova",
+   "eticheta": "1400",
+   "sursa": "hb",
+   "an": 1400,
+   "text": "Țara Românească a devenit independentă după bătălia de la Posada (1330), sub Basarab I. Moldova a devenit independentă în jurul anului 1359, sub Bogdan I. În jurul anului 1400 domneau Mircea cel Bătrân, în Țara Românească, și Alexandru cel Bun, în Moldova. Transilvania era voievodat în Regatul Ungariei.",
+   "harta": "Harta aproximativă a anului 1400: Țara Românească, Moldova și Regatul Ungariei.",
+   "lipsa": "Granițele sunt aproximative (sursa le marchează cu precizie 1 din 3). Sursa arată Dobrogea la „Hanatul Bulgar”; în jurul anului 1400 Dobrogea era stăpânită de Mircea cel Bătrân, iar Țaratul Bulgar fusese cucerit de otomani (1393–1396)."
+  },
+  {
+   "k": "1600",
+   "titlu": "Mihai Viteazul și suzeranitatea otomană",
+   "eticheta": "1600",
+   "sursa": "ohm",
+   "data": "1600-06-01",
+   "text": "În secolul al XVI-lea, Țara Românească, Moldova și Principatul Transilvaniei erau autonome, dar plăteau tribut Imperiului Otoman. În 1599–1600, Mihai Viteazul a condus pentru scurt timp toate cele trei țări.",
+   "harta": "Imperiul Otoman, Polonia-Lituania și Țara Românească (ca principat vasal), după OpenHistoricalMap.",
+   "lipsa": "OpenHistoricalMap nu are încă conturul Moldovei și al Principatului Transilvaniei pentru acest an: zonele lor apar în interiorul Imperiului Otoman, al cărui vasal erau."
+  },
+  {
+   "k": "1815",
+   "titlu": "După anexarea Basarabiei",
+   "eticheta": "1815",
+   "sursa": "ohm",
+   "data": "1815-01-01",
+   "text": "Prin pacea de la București (1812), partea Moldovei dintre Prut și Nistru, numită apoi Basarabia, a fost anexată de Imperiul Rus. Transilvania și Bucovina (anexată în 1775) aparțineau Imperiului Habsburgic. Țara Românească și Moldova erau principate sub suzeranitate otomană.",
+   "harta": "Imperiul Rus, Imperiul Austriac, Imperiul Otoman și principatele Moldova și Țara Românească, după OpenHistoricalMap.",
+   "lipsa": ""
+  },
+  {
+   "k": "1858",
+   "titlu": "În ajunul Unirii Principatelor",
+   "eticheta": "1858",
+   "sursa": "ohm",
+   "data": "1858-06-01",
+   "text": "După Războiul Crimeii, Tratatul de la Paris (1856) a redat Moldovei sudul Basarabiei. La 5 și 24 ianuarie 1859, Alexandru Ioan Cuza a fost ales domn în ambele principate: s-au născut Principatele Unite, numite România din 1862.",
+   "harta": "Moldova și Țara Românească, cu un an înainte de Unire, după OpenHistoricalMap.",
+   "lipsa": "OpenHistoricalMap nu are încă un contur separat pentru Principatele Unite între 1859 și 1878; de aceea arătăm harta din 1858."
+  },
+  {
+   "k": "1880",
+   "titlu": "România independentă",
+   "eticheta": "1880",
+   "sursa": "ohm",
+   "data": "1880-01-01",
+   "text": "Independența României a fost proclamată la 9 mai 1877 și câștigată în războiul din 1877–1878. Congresul de la Berlin (1878) a recunoscut-o: România a primit Dobrogea, iar Rusia a luat sudul Basarabiei. În 1881, România a devenit regat.",
+   "harta": "Principatele Unite (România) după Congresul de la Berlin, după OpenHistoricalMap.",
+   "lipsa": ""
+  },
+  {
+   "k": "1914",
+   "titlu": "România în 1914",
+   "eticheta": "1914",
+   "sursa": "ohm",
+   "data": "1914-06-01",
+   "text": "După al Doilea Război Balcanic (Pacea de la București, 1913), România a primit sudul Dobrogei (Cadrilaterul). Transilvania și Bucovina erau în Austro-Ungaria, iar Basarabia în Imperiul Rus.",
+   "harta": "Regatul României, Austro-Ungaria, Imperiul Rus, Serbia și Bulgaria, după OpenHistoricalMap.",
+   "lipsa": ""
+  },
+  {
+   "k": "1920",
+   "titlu": "România după Primul Război Mondial",
+   "eticheta": "1921",
+   "sursa": "ohm",
+   "data": "1921-12-01",
+   "text": "În 1918, Basarabia (27 martie), Bucovina (28 noiembrie) și Transilvania (1 decembrie) s-au unit cu România. Tratatele de pace de la Paris (Saint-Germain 1919, Trianon 1920) au recunoscut noile granițe.",
+   "harta": "România Mare și vecinii ei în decembrie 1921, după OpenHistoricalMap (prima dată pentru care sursa are conturul tuturor vecinilor).",
+   "lipsa": ""
+  },
+  {
+   "k": "1930",
+   "titlu": "România interbelică",
+   "eticheta": "1930",
+   "sursa": "ohm",
+   "data": "1930-01-01",
+   "text": "În perioada interbelică, România avea cea mai mare întindere din istoria ei, aproximativ 295.000 km². Vecinii erau Polonia, Cehoslovacia, Ungaria, Iugoslavia, Bulgaria și URSS.",
+   "harta": "Regatul României între cele două războaie mondiale, după OpenHistoricalMap.",
+   "lipsa": ""
+  },
+  {
+   "k": "1940",
+   "titlu": "Pierderile teritoriale din 1940",
+   "eticheta": "1940",
+   "sursa": "ohm",
+   "data": "1940-10-01",
+   "text": "În iunie 1940, URSS a ocupat Basarabia, nordul Bucovinei și ținutul Herța. Prin Dictatul de la Viena (30 august), nordul Transilvaniei a fost cedat Ungariei, iar prin Tratatul de la Craiova (7 septembrie), Cadrilaterul a revenit Bulgariei.",
+   "harta": "Granițele din toamna anului 1940, după OpenHistoricalMap.",
+   "lipsa": ""
+  },
+  {
+   "k": "1948",
+   "titlu": "România după Al Doilea Război Mondial",
+   "eticheta": "1948",
+   "sursa": "ohm",
+   "data": "1948-06-01",
+   "text": "Tratatul de pace de la Paris (10 februarie 1947) a readus nordul Transilvaniei la România; Basarabia, nordul Bucovinei și ținutul Herța au rămas în URSS, iar Cadrilaterul în Bulgaria. La 30 decembrie 1947 a fost proclamată Republica Populară Română.",
+   "harta": "Republica Populară Română și vecinii ei, după OpenHistoricalMap.",
+   "lipsa": ""
+  },
+  {
+   "k": "1989",
+   "titlu": "România în 1989",
+   "eticheta": "1989",
+   "sursa": "ohm",
+   "data": "1989-06-01",
+   "text": "Granițele României nu s-au mai schimbat după 1947. În decembrie 1989, Revoluția a înlăturat regimul comunist. Vecinii erau încă URSS, Iugoslavia și Cehoslovacia, state care s-au destrămat în anii următori.",
+   "harta": "Republica Socialistă România și vecinii ei în vara lui 1989, după OpenHistoricalMap.",
+   "lipsa": ""
+  },
+  {
+   "k": "2026",
+   "titlu": "România azi",
+   "eticheta": "2026",
+   "sursa": "ohm",
+   "data": "2026-01-01",
+   "text": "România are 238.397 km² și se învecinează cu Ucraina, Republica Moldova, Bulgaria, Serbia și Ungaria. Este membră NATO din 2004 și a Uniunii Europene din 2007.",
+   "harta": "Granițele actuale, după OpenHistoricalMap.",
+   "lipsa": ""
+  }
+ ]
+}
