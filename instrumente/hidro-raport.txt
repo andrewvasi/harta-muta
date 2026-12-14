@@ -1,0 +1,63 @@
+lac ladoga: declarat [RUS] · pe mal [RUS] · arie 268.5 px²
+lac onega: declarat [RUS] · pe mal [RUS] · arie 153.1 px²
+lac vanern: declarat [SWE] · pe mal [SWE] · arie 88.5 px²
+lac vattern: declarat [SWE] · pe mal [SWE] · arie 29.5 px²
+lac saimaa: declarat [FIN] · pe mal [FIN] · arie 168.2 px²
+lac peipus: declarat [EST,RUS] · pe mal [RUS,EST] · arie 41.5 px²
+lac leman: declarat [CHE,FRA] · pe mal [CHE,FRA] · arie 7.9 px²
+lac constanta: declarat [DEU,AUT,CHE] · pe mal [DEU,AUT,CHE] · arie 6.9 px²
+lac balaton: declarat [HUN] · pe mal [HUN] · arie 8.2 px²
+lac como: declarat [ITA] · pe mal [ITA,CHE] · în plus CHE · arie 2.2 px²
+lac garda: declarat [ITA] · pe mal [ITA] · arie 5.4 px²
+lac maggiore: declarat [ITA,CHE] · pe mal [CHE,ITA] · arie 3.1 px²
+lac ohrid: declarat [MKD,ALB] · pe mal [MKD,ALB] · arie 5.5 px²
+lac skadar: declarat [MNE,ALB] · pe mal [ALB,MNE] · arie 5.7 px²
+lac prespa: declarat [MKD,ALB,GRC] · pe mal [MKD,ALB,GRC] · arie 4.1 px²
+lac malaren: declarat [SWE] · pe mal [SWE] · arie 27.4 px²
+lac mjosa: declarat [NOR] · pe mal [NOR] · arie 5.9 px²
+lac inari: declarat [FIN] · pe mal [FIN,RUS] · în plus RUS · arie 24.3 px²
+lac paijanne: declarat [FIN] · pe mal [FIN] · arie 63.4 px²
+lac neusiedl: declarat [AUT,HUN] · pe mal [AUT,HUN] · arie 2 px²
+lac neagh: declarat [GBR] · pe mal [GBR] · arie 5.8 px²
+lac caspica: declarat [RUS,KAZ,TKM,IRN,AZE] · pe mal [TKM,IRN,AZE,RUS,KAZ] · arie 5730 px²
+fluviu volga: declarat [RUS] · geometrie [RUS:720]
+fluviu dunarea: declarat [DEU,AUT,SVK,HUN,HRV,SRB,ROU,BGR,MDA,UKR] · geometrie [ROU:208,DEU:142,SRB:137,BGR:92,HUN:90,AUT:76,SVK:37,HRV:35,UKR:14,MDA:3]
+fluviu rin: declarat [CHE,LIE,AUT,DEU,FRA,NLD] · geometrie [DEU:216,CHE:79,FRA:41,NLD:23,AUT:11,LIE:9]
+fluviu sena: declarat [FRA] · geometrie [FRA:186]
+fluviu loara: declarat [FRA] · geometrie [FRA:183]
+fluviu ron: declarat [CHE,FRA] · geometrie [FRA:121,CHE:36]
+fluviu elba: declarat [CZE,DEU] · geometrie [DEU:165,CZE:88]
+fluviu odra: declarat [CZE,POL,DEU] · geometrie [POL:187,DEU:43,CZE:21]
+fluviu vistula: declarat [POL] · geometrie [POL:245,CZE:2] · în plus CZE
+fluviu nipru: declarat [RUS,BLR,UKR] · geometrie [UKR:216,BLR:182,RUS:59]
+fluviu don: declarat [RUS] · geometrie [RUS:415]
+fluviu ural: declarat [RUS,KAZ] · geometrie [KAZ:293,RUS:257]
+fluviu pad: declarat [ITA] · geometrie [ITA:157]
+fluviu ebru: declarat [ESP] · geometrie [ESP:168]
+fluviu tajo: declarat [ESP,PRT] · geometrie [ESP:139,PRT:38]
+fluviu tamisa: declarat [GBR] · geometrie [GBR:80]
+fluviu nistru: declarat [UKR,MDA] · geometrie [UKR:267,MDA:162]
+fluviu tibru: declarat [ITA] · geometrie [ITA:115]
+fluviu garona: declarat [ESP,FRA] · geometrie [FRA:88,ESP:10]
+fluviu main: declarat [DEU] · geometrie [DEU:134]
+fluviu weser: declarat [DEU] · geometrie [DEU:209]
+fluviu neva: declarat [RUS] · geometrie [RUS:19]
+fluviu mezen: declarat [RUS] · geometrie [RUS:178]
+fluviu peciora: declarat [RUS] · geometrie [RUS:400]
+mare mediterana: declarat [ESP,FRA,MCO,ITA,MLT,SVN,HRV,BIH,MNE,ALB,GRC,TUR,CYP,SYR,LBN,ISR,PSX,EGY,LBY,TUN,DZA,MAR] · țărm [FRA,MCO,ITA,TUN,DZA,ESP,GRC,TUR,SYR,LBN,ISR,EGY,LBY,MLT,CYP] · LIPSĂ SVN,HRV,BIH,MNE,ALB,MAR
+mare neagra: declarat [ROU,BGR,TUR,GEO,RUS,UKR] · țărm [UKR,RUS,GEO,TUR,BGR,ROU,MDA] · în plus MDA
+mare baltica: declarat [SWE,FIN,RUS,EST,LVA,LTU,POL,DEU,DNK] · țărm [LVA,LTU,RUS,POL,DEU,DNK,SWE,FIN,EST]
+mare nordului: declarat [GBR,NOR,DNK,DEU,NLD,BEL,FRA] · țărm [NOR,DNK,DEU,NLD,BEL,FRA,GBR]
+mare norvegiei: declarat [NOR,ISL,FRO] · țărm [NOR]
+mare barents: declarat [NOR,RUS] · țărm [RUS,NOR]
+mare alba: declarat [RUS] · țărm [RUS]
+mare azov: declarat [RUS,UKR] · țărm [RUS,UKR]
+mare adriatica: declarat [ITA,SVN,HRV,BIH,MNE,ALB] · țărm [ITA,SVN,HRV,BIH,MNE,ALB,GRC] · în plus GRC
+mare ionica: declarat [ITA,GRC,ALB] · țărm [ITA,GRC,ALB]
+mare egee: declarat [GRC,TUR] · țărm [GRC,TUR]
+mare tireniana: declarat [ITA,FRA] · țărm [FRA,ITA]
+mare ligurica: declarat [ITA,FRA,MCO] · țărm [ITA,FRA]
+mare balearelor: declarat [ESP] · țărm [ESP]
+mare irlandei: declarat [GBR,IRL,IMN] · țărm [GBR,IRL,IMN]
+mare celtica: declarat [IRL,GBR,FRA] · țărm [IRL,GBR,FRA]
+mare groenlandei: declarat [GRL,NOR,ISL] · țărm [NOR,ISL,GRL]
