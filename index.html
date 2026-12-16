@@ -2,6 +2,7 @@
 <html lang="ro">
 <head>
 <meta charset="utf-8">
+<script>try{if(localStorage.getItem('h-tema')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="canonical" href="https://hartopia.ro/">
 <title>Hartopia – Jocuri educative de geografie</title>
@@ -9,7 +10,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#1899D6">
+<meta name="theme-color" content="#17120F">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hartopia">
 <meta property="og:locale" content="ro_RO">
@@ -47,7 +48,7 @@
     --f-body: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --f-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
   }
-  @media (prefers-color-scheme: dark) {
+  @media screen {
     :root:not([data-theme="light"]) {
       --sea: #0A1B26;
       --paper: #11293A;
@@ -325,7 +326,7 @@
     --blue: #1CB0F6; --blue-d: #1899D6; --orange: #FF9600; --red: #FF4B4B; --red-d: #EA2B2B; --sun: #FFC800;
     --sheet-ok: #D7FFB8; --sheet-bad: #FFDFE0;
   }
-  @media (prefers-color-scheme: dark) {
+  @media screen {
     :root:not([data-theme="light"]) {
       --sea: #131F24; --paper: #1F2C34; --ink: #EAF2F5; --ink-soft: #9FB3BD;
       --rule: #37464F; --rule-strong: #4D606B;
@@ -544,7 +545,7 @@
   .mapbox.relief .mp.on:hover { fill: var(--blue); fill-opacity: 0.28; }
   .mapbox.relief .mp.mark, .mapbox.relief .mp.right, .mapbox.relief .mp.wrong { fill-opacity: 0.55; stroke: #fff; stroke-width: 1.6px; }
   .relimg { filter: saturate(1.08); }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .relimg { filter: brightness(0.78) saturate(1.05); } }
+  @media screen { :root:not([data-theme="light"]) .relimg { filter: brightness(0.78) saturate(1.05); } }
   :root[data-theme="dark"] .relimg { filter: brightness(0.78) saturate(1.05); }
   .pinbody { fill: var(--orange, #FF9600); stroke: #fff; stroke-width: 3px; stroke-linejoin: round; paint-order: stroke; }
   .pincap { fill: #fff; }
@@ -556,7 +557,7 @@
 
   /* Banner de pe prima pagină */
   :root { --sky1: #6FD0FF; --sky2: #DDF5FF; --sunc: #FFD84D; --cloud: #fff; --mt1: #B9A8F5; --mt2: #8E7BE0; --mt3: #58CC02; --snowc: #fff; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sky1: #1B2B52; --sky2: #3C4F86; --sunc: #F6E7A8; --cloud: #5A6C9C; --mt1: #4A4E8F; --mt2: #343A78; --mt3: #3C8A1C; --snowc: #C9D3F0; } }
+  @media screen { :root:not([data-theme="light"]) { --sky1: #1B2B52; --sky2: #3C4F86; --sunc: #F6E7A8; --cloud: #5A6C9C; --mt1: #4A4E8F; --mt2: #343A78; --mt3: #3C8A1C; --snowc: #C9D3F0; } }
   :root[data-theme="dark"] { --sky1: #1B2B52; --sky2: #3C4F86; --sunc: #F6E7A8; --cloud: #5A6C9C; --mt1: #4A4E8F; --mt2: #343A78; --mt3: #3C8A1C; --snowc: #C9D3F0; }
   .scene { position: relative; height: clamp(120px, 26vw, 190px); border-radius: 24px; overflow: hidden; background: linear-gradient(var(--sky1), var(--sky2)); border: 2px solid var(--rule); border-bottom-width: 5px; }
   .scene svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -688,8 +689,9 @@
 </style>
 <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/karla-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="colaj.css?v=1796481927">
-<link rel="stylesheet" href="acasa.css?v=20261215">
+<link rel="stylesheet" href="colaj.css?v=20261216">
+<link rel="stylesheet" href="acasa.css?v=20261216">
+<link rel="stylesheet" href="atlas-viu.css?v=20261216">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3270533371549072"
      crossorigin="anonymous"></script>
 </head>
@@ -708,10 +710,12 @@
       <a href="educatie.html">La clasă</a>
     </nav>
     <div class="tools">
+      <button class="h-icon h-search" type="button" data-av-search aria-label="Caută în Hartopia (Ctrl+K)" title="Caută (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><kbd aria-hidden="true">Ctrl K</kbd></button>
       <div class="h-setwrap">
         <button class="h-icon" id="h-set" type="button" aria-label="Setări de joc" aria-haspopup="true" aria-expanded="false" aria-controls="h-setmenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
         <div class="h-setmenu" id="h-setmenu" hidden>
-          <p class="h-setmenu-h">Setări de joc</p>
+          <p class="h-setmenu-h">Setări</p>
+          <button class="chip" type="button" data-av-theme aria-pressed="false">Temă: noapte</button>
           <button class="chip" id="tmr" type="button" aria-pressed="false" title="Cronometru de 10 secunde pe întrebare, cu puncte de viteză">Cronometru: oprit</button>
           <button class="chip" id="mus" type="button" aria-pressed="false">Muzică: oprită</button>
           <button class="chip" id="snd" type="button" aria-pressed="true">Sunet: pornit</button>
@@ -743,23 +747,31 @@
         </ul>
       </div>
       <div class="h-hero-stage">
-        <svg class="h-globe" viewBox="0 0 400 400" aria-hidden="true"><defs><clipPath id="hg-c"><circle cx="200" cy="200" r="150"/></clipPath></defs><circle cx="200" cy="200" r="186" class="hg-orbit"/><circle cx="200" cy="200" r="150" class="hg-sea"/><g clip-path="url(#hg-c)"><g class="hg-land"><path d="M70 120l50-28 58 16 16 30-32 30-20 44-34-6-12-38-34-16z"/><path d="M142 218l42 12 20 40-32 62-22 26-10-48-22-44z"/><path d="M216 98l56-8 64 48-14 34-46-6-16 34-42-16-20-46z"/><path d="M218 200l50 6 22 36-30 64-28-16-20-50z"/><path d="M296 290l40-10 22 24-14 28-46-6z"/></g><g class="hg-grid"><ellipse cx="200" cy="200" rx="70" ry="150"/><ellipse cx="200" cy="200" rx="122" ry="150"/><path d="M50 200h300M62 130h276M62 270h276"/></g></g><circle cx="200" cy="200" r="150" class="hg-rim"/><path class="hg-route" d="M118 252Q190 60 300 176"/><circle class="hg-pin" cx="118" cy="252" r="8"/><circle class="hg-pin" cx="300" cy="176" r="8"/></svg>
-        <img class="h-float f1" src="steaguri/rou.svg" alt="" width="60" height="40">
-        <img class="h-float f2" src="steaguri/jpn.svg" alt="" width="60" height="40">
-        <img class="h-float f3" src="steaguri/bra.svg" alt="" width="60" height="40">
+        <div class="av-globe" id="av-globe"><svg class="h-globe" viewBox="0 0 400 400" aria-hidden="true"><defs><clipPath id="hg-c"><circle cx="200" cy="200" r="150"/></clipPath></defs><circle cx="200" cy="200" r="186" class="hg-orbit"/><circle cx="200" cy="200" r="150" class="hg-sea"/><g clip-path="url(#hg-c)"><g class="hg-land"><path d="M70 120l50-28 58 16 16 30-32 30-20 44-34-6-12-38-34-16z"/><path d="M142 218l42 12 20 40-32 62-22 26-10-48-22-44z"/><path d="M216 98l56-8 64 48-14 34-46-6-16 34-42-16-20-46z"/><path d="M218 200l50 6 22 36-30 64-28-16-20-50z"/><path d="M296 290l40-10 22 24-14 28-46-6z"/></g><g class="hg-grid"><ellipse cx="200" cy="200" rx="70" ry="150"/><ellipse cx="200" cy="200" rx="122" ry="150"/><path d="M50 200h300M62 130h276M62 270h276"/></g></g><circle cx="200" cy="200" r="150" class="hg-rim"/><path class="hg-route" d="M118 252Q190 60 300 176"/><circle class="hg-pin" cx="118" cy="252" r="8"/><circle class="hg-pin" cx="300" cy="176" r="8"/></svg></div>
+        <p class="av-globe-hint av-label" aria-hidden="true">Atinge un continent · trage globul</p>
+        <div class="av-gpanel" id="av-gpanel" role="region" aria-labelledby="av-gp-t" hidden>
+          <button class="av-gp-x" type="button" aria-label="Închide panoul continentului">×</button>
+          <p class="h-kicker">Explorează</p>
+          <h2 class="av-gp-t" id="av-gp-t"></h2>
+          <ul class="av-gp-f"></ul>
+          <div class="av-gp-a"><button class="h-btn h-btn-primary h-btn-sm" type="button" data-gp="harta">Găsește pe hartă</button><button class="h-btn h-btn-ghost h-btn-sm" type="button" data-gp="capitale">Capitale</button><button class="h-btn h-btn-ghost h-btn-sm" type="button" data-gp="steaguri">Steaguri</button></div>
+        </div>
         <div class="h-quiz" id="hp-quiz">
           <div class="hello" id="hello-box" title="Atinge ca să schimbi mesajul"><span class="mascot-slot" data-size="54"></span><p id="hello"></p></div>
-          <p class="h-kicker">Încearcă acum</p>
-          <h2 id="hq-q">Se încarcă…</h2>
-          <div class="hq-opts" id="hq-opts"></div>
+          <div class="hq-top"><p class="h-kicker">Mini-expediție · 5 întrebări</p><ol class="hq-prog" id="hq-prog" aria-label="Progresul mini-expediției"></ol><span class="hq-score" id="hq-score" aria-label="Scor">0/5</span></div>
+          <div class="hq-stage" id="hq-stage">
+            <img class="hq-flag" id="hq-flag" alt="" width="120" height="80" hidden>
+            <h2 id="hq-q">Se încarcă…</h2>
+            <div class="hq-opts" id="hq-opts"></div>
+          </div>
+          <div class="hq-end" id="hq-end" hidden><p class="hq-end-n" id="hq-end-n"></p><p id="hq-end-m"></p><div class="hq-end-a"><button class="h-btn h-btn-primary h-btn-sm" type="button" data-game="capitale">Joacă o rundă întreagă <span aria-hidden="true">→</span></button><button class="h-btn h-btn-ghost h-btn-sm" type="button" id="hq-again">Încă o mini-expediție</button></div></div>
           <p class="hq-fb" id="hq-fb" aria-live="polite"></p>
-          <button class="h-btn h-btn-ghost h-btn-sm" id="hq-next" type="button">Altă întrebare</button>
+          <button class="h-btn h-btn-ghost h-btn-sm" id="hq-next" type="button">Sari peste</button>
         </div>
       </div>
     </section>
 
     <div class="h-under">
-    <div class="flagband" aria-hidden="true"><div class="flagtrack"><img src="steaguri/rou.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/fra.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/deu.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/ita.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/esp.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/gbr.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/usa.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/bra.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/jpn.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/can.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/aus.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/egy.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/ind.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/chn.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/mex.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/tur.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/zaf.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/arg.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/nor.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/grc.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/kor.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/ken.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/per.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/rou.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/fra.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/deu.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/ita.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/esp.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/gbr.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/usa.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/bra.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/jpn.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/can.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/aus.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/egy.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/ind.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/chn.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/mex.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/tur.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/zaf.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/arg.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/nor.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/grc.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/kor.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/ken.svg" alt="" width="54" height="36" loading="lazy"><img src="steaguri/per.svg" alt="" width="54" height="36" loading="lazy"></div></div>
 
     <nav class="h-paths" id="atlas-paths" aria-label="Pentru cine este Hartopia">
       <a href="#jocuri" data-go="jocuri"><span class="h-pi" style="--c:var(--blue)" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><path d="M20.5 11.5l-3 7-6 2 3-7z" fill="currentColor"/></svg></span><span><strong>Copii și elevi</strong><small>Jocuri scurte cu puncte, insigne și serii zilnice</small></span></a>
@@ -823,29 +835,6 @@
       </div>
     </section>
 
-    <!-- 4. Categorii + catalogul complet -->
-    <section class="h-sec rv" id="categorii" aria-labelledby="h-cat-t">
-      <div class="h-head">
-        <div><p class="h-kicker">Categorii</p><h2 id="h-cat-t">Alege ce vrei să explorezi</h2></div>
-      </div>
-      <div class="h-cats">
-        <button class="h-cat" type="button" data-cat="lume" style="--c:#1F5F87"><span class="h-ci" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="16" r="11"/><ellipse cx="16" cy="16" rx="4.5" ry="11"/><path d="M5 16h22M7 10h18M7 22h18"/></svg></span><strong>Lumea</strong><small>Capitale, steaguri, vecini, continente</small><span class="h-count" data-count="lume"></span></button>
-        <button class="h-cat" type="button" data-cat="ro" style="--c:#C4432B"><span class="h-ci" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22l5-7 5 3 4-6 5 5 4-2 3 7z"/><path d="M3 27h26"/></svg></span><strong>România</strong><small>Județe, reședințe, munți și locuri celebre</small><span class="h-count" data-count="ro"></span></button>
-        <button class="h-cat" type="button" data-cat="harta" style="--c:#2E6F4E"><span class="h-ci" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l8-3 10 3 8-3v19l-8 3-10-3-8 3z"/><path d="M11 5v19M21 8v19"/></svg></span><strong>Pe hartă</strong><small>Atingi locul direct pe hartă</small><span class="h-count" data-count="harta"></span></button>
-        <button class="h-cat" type="button" data-cat="multi" style="--c:#8A4F7D"><span class="h-ci" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="12" r="4"/><circle cx="22" cy="12" r="4"/><path d="M4 26c1-5 4-7 7-7s6 2 7 7M15 26c1-5 4-7 7-7s6 2 7 7"/></svg></span><strong>Cu prietenii</strong><small>Duel în timp real, cu un link</small><span class="h-count" data-count="multi"></span></button>
-      </div>
-
-      <div class="h-catalog" id="toate">
-        <div class="h-head h-head-sm">
-          <h3>Toate jocurile</h3>
-          <div class="hp-filters" id="game-filters" role="group" aria-label="Filtrează jocurile"></div>
-        </div>
-        <div class="tiles" id="tiles"></div>
-        <p class="h-rules">Fiecare joc are o pagină cu regulile, exemple de întrebări cu răspuns și greșelile frecvente: <a href="jocuri/">vezi toate cele 17 jocuri</a>.</p>
-        <div><button class="h-btn h-btn-ghost h-btn-sm" id="show-boards" type="button" hidden>Vezi clasamentele</button></div>
-      </div>
-    </section>
-
     <!-- 5. Provocarea zilei -->
     <section class="h-daily rv" id="provocare" aria-labelledby="h-daily-t">
       <div class="h-daily-main" id="hp-mission">
@@ -861,9 +850,23 @@
       </div>
       <div class="h-daily-side">
         <div class="h-goal"><p class="h-kicker">Obiectivul tău de azi</p><div id="h-goal"></div></div>
-        <div class="h-fact" id="hp-fact"><p class="h-kicker" id="hp-fact-h">Știai că…?</p><p class="hf-text" id="hf-text" aria-live="polite"></p><button class="h-link" id="hf-next" type="button">Altă curiozitate <span aria-hidden="true">↻</span></button></div>
       </div>
     </section>
+
+    <!-- 4. Categorii + catalogul complet -->
+    <section class="h-sec rv" id="categorii" aria-labelledby="h-cat-t">
+      <div class="h-head">
+        <div><p class="h-kicker">Explorează</p><h2 id="h-cat-t">Alege ce vrei să explorezi</h2><p class="h-sub">Patru drumuri prin atlas. Alege unul și vezi jocurile lui.</p></div>
+      </div>
+      <div class="h-cats">
+        <button class="h-cat" type="button" data-cat="lume" style="--c:#1F5F87"><span class="h-cat-art" aria-hidden="true"><svg viewBox="0 0 120 80"><circle cx="60" cy="40" r="32" class="ca-sea"/><path class="ca-land" d="M38 26l9-6 11 3 3 7-7 6-4 8-7-1-3-7-5-4zM63 48l8 1 4 6-4 9-6-2-2-8zM66 22l11-2 12 9-3 7-9-1-3 6-8-3-3-9z"/><g class="ca-grid"><ellipse cx="60" cy="40" rx="13" ry="32"/><ellipse cx="60" cy="40" rx="25" ry="32"/><path d="M28 40h64M31 25h58M31 55h58"/></g><circle cx="60" cy="40" r="32" class="ca-rim"/><circle class="ca-pin" cx="49" cy="30" r="3"/><circle class="ca-pin" cx="78" cy="34" r="3"/><circle class="ca-pin" cx="68" cy="55" r="3"/></svg></span><strong>Lumea</strong><small>Capitale, steaguri, vecini, continente</small><span class="h-count" data-count="lume"></span></button>
+        <button class="h-cat" type="button" data-cat="ro" style="--c:#C4432B"><span class="h-cat-art" aria-hidden="true"><svg viewBox="0 0 120 80"><path class="ca-land" d="M97.4,44.7L104.4,47.9L109.5,45.6L115.0,47.4L114.1,53.5L108.5,54.8L107.1,51.6L104.4,61.8L104.8,69.6L98.4,68.7L96.1,66.4L86.8,63.6L76.6,65.9L68.8,71.0L42.0,67.8L35.5,62.7L32.7,55.8L28.1,58.1L19.3,53.5L19.8,48.4L11.9,44.2L11.5,40.5L5.0,35.0L13.8,33.1L26.3,11.4L35.0,6.3L47.5,9.1L51.7,8.6L55.8,11.9L61.8,9.1L69.7,7.7L74.3,4.0L78.9,5.4L83.6,12.8L93.3,22.5L96.1,27.6L95.6,37.3Z"/><path class="ca-relief" d="M40 18c8 6 12 12 14 22s10 12 18 10M30 52c10-4 22-4 34-2"/><circle class="ca-pin" cx="74.8" cy="59.7" r="3.2"/></svg></span><strong>România</strong><small>Județe, reședințe, munți și locuri celebre</small><span class="h-count" data-count="ro"></span></button>
+        <button class="h-cat" type="button" data-cat="harta" style="--c:#2E6F4E"><span class="h-cat-art" aria-hidden="true"><svg viewBox="0 0 120 80"><path class="ca-paper" d="M14 16l30-8 32 8 30-8v56l-30 8-32-8-30 8z"/><path class="ca-fold" d="M44 8v56M76 16v56"/><g class="ca-topo"><path d="M22 46c6-10 18-12 24-4s16 8 18 0"/><path d="M28 50c4-6 12-8 16-3s12 6 14 0"/><path d="M80 36c6-6 14-4 16 2"/></g><path class="ca-pinb" d="M90 44s-9-9-9-15a9 9 0 0 1 18 0c0 6-9 15-9 15z"/><circle cx="90" cy="29" r="3" class="ca-dot"/></svg></span><strong>Pe hartă</strong><small>Atingi locul direct pe hartă</small><span class="h-count" data-count="harta"></span></button>
+        <button class="h-cat" type="button" data-cat="multi" style="--c:#8A4F7D"><span class="h-cat-art" aria-hidden="true"><svg viewBox="0 0 120 80"><path class="ca-route" d="M24 56Q60 4 96 50"/><path class="ca-pinb" d="M24 64s-8-8-8-13a8 8 0 0 1 16 0c0 5-8 13-8 13z"/><path class="ca-pina" d="M96 58s-8-8-8-13a8 8 0 0 1 16 0c0 5-8 13-8 13z"/><path class="ca-bolt" d="M62 22l-7 14h7l-5 13 13-17h-8l5-10z"/></svg></span><strong>Cu prietenii</strong><small>Duel în timp real, cu un link</small><span class="h-count" data-count="multi"></span></button>
+      </div>
+
+    </section>
+
 
     <!-- 6. Explorare interactivă -->
     <section class="h-sec rv" id="exploreaza" aria-labelledby="hp-world-h">
@@ -919,6 +922,34 @@
       </a>
     </section>
 
+    <!-- Descoperă ceva nou: un loc, un fenomen sau un fapt istoric, cu locul lui pe hartă -->
+    <section class="h-sec rv" id="descopera" aria-labelledby="h-dis-t">
+      <div class="h-head">
+        <div><p class="h-kicker">Descoperă</p><h2 id="h-dis-t">Descoperă ceva nou</h2><p class="h-sub">Un loc, un fenomen al naturii sau o pagină de istorie, fiecare cu locul lui pe hartă și cu sursa. În fiecare zi altă descoperire.</p></div>
+      </div>
+      <div class="av-dis" id="hp-fact">
+        <article class="av-dis-card">
+          <p class="av-dis-meta"><span class="av-dis-tip" id="dis-tip"></span><span class="av-label" id="dis-coord"></span></p>
+          <div aria-live="polite"><h3 id="dis-t"></h3><p class="hf-text" id="hf-text"></p></div>
+          <p class="av-dis-src" id="dis-src"></p>
+          <div class="av-dis-a"><button class="h-btn h-btn-primary h-btn-sm" id="dis-go" type="button">Vezi țara pe hartă</button><button class="h-link" id="hf-next" type="button">Altă descoperire <span aria-hidden="true">↻</span></button><span class="av-label" id="dis-n"></span></div>
+        </article>
+        <div class="av-dis-map" id="dis-map"><p class="wm-load">Se încarcă harta…</p></div>
+      </div>
+    </section>
+
+    <section class="h-sec rv" id="catalog" aria-labelledby="h-all-t">
+      <div class="h-catalog" id="toate">
+        <div class="h-head h-head-sm">
+          <div><p class="h-kicker">Catalog</p><h2 id="h-all-t">Toate jocurile</h2></div>
+          <div class="hp-filters" id="game-filters" role="group" aria-label="Filtrează jocurile"></div>
+        </div>
+        <div class="tiles" id="tiles"></div>
+        <p class="h-rules">Fiecare joc are o pagină cu regulile, exemple de întrebări cu răspuns și greșelile frecvente: <a href="jocuri/">vezi toate cele 17 jocuri</a>.</p>
+        <div><button class="h-btn h-btn-ghost h-btn-sm" id="show-boards" type="button" hidden>Vezi clasamentele</button></div>
+      </div>
+    </section>
+
     <!-- 7. Resurse educaționale -->
     <section class="h-sec rv" id="resurse" aria-labelledby="h-res-t">
       <div class="h-head">
@@ -959,6 +990,7 @@
   <section id="play" class="play" hidden aria-live="polite">
     <div class="bar">
       <button class="link" id="back" type="button">← Toate jocurile</button>
+      <button class="av-focus-btn" type="button" data-av-focus aria-pressed="false" title="Mod concentrare (Esc pentru ieșire)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Concentrare</span></button>
       <div class="stats">
         <span id="st-q">Întrebarea <b id="st-round">1</b>/<span id="st-total">10</span></span>
         <span id="st-lives" hidden>Vieți <b id="st-lives-v">♥♥♥</b></span>
@@ -1155,6 +1187,9 @@
 
 <button class="to-top" id="to-top" type="button" aria-label="Înapoi sus" hidden>↑</button>
 
+<script src="geo-proiectii.js?v=20261216"></script>
+<script src="atlas-viu.js?v=20261216" defer></script>
+<script src="glob.js?v=20261216" defer></script>
 <script src="catalog.js?v=1796700000"></script>
 <script src="tari.js?v=20261212"></script>
 <script src="cont.js?v=20261204a"></script>
@@ -1915,12 +1950,14 @@
   var REDUCED = false;
   try { REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
+  var MAPPROM = {};
   function loadMap(name) {
     if (MAPDATA[name]) return Promise.resolve(MAPDATA[name]);
-    return fetch(MAPFILES[name]).then(function (r) {
+    // o singură descărcare pe hartă, chiar dacă mai multe secțiuni o cer deodată
+    return MAPPROM[name] || (MAPPROM[name] = fetch(MAPFILES[name]).then(function (r) {
       if (!r.ok) throw new Error('http ' + r.status);
       return r.json();
-    }).then(function (d) { MAPDATA[name] = d; return d; });
+    }).then(function (d) { MAPDATA[name] = d; return d; }, function (e) { delete MAPPROM[name]; throw e; }));
   }
   function shapeName(src, key) { return src === 'lume' ? BYC[key].n : key; }
 
@@ -2012,6 +2049,7 @@
   function buildMap(src) {
     var data = MAPDATA[src], svg = $('map');
     svg.textContent = '';
+    svg.setAttribute('data-proj', src);
     if (src === 'judete') {
       var url = reliefURL(data.w, data.h);
       if (url) {
@@ -2875,9 +2913,24 @@
         if (zoned) { zone = k; store.set('hm-zone', k); startGame(game); }
         else { mapCont = k; store.set('hm-mapcont', k); startGame('harta'); }
       });
+      b.setAttribute('data-zone', k);
       host.appendChild(b);
     });
+    contThumbs(host);
     show('cont');
+  }
+
+  function contThumbs(host) {
+    loadMap('lume').then(function (d) {
+      var NS = 'http://www.w3.org/2000/svg';
+      Array.prototype.forEach.call(host.querySelectorAll('.tile[data-zone]'), function (b) {
+        if (b.querySelector('.av-cont-map')) return;
+        var k = b.getAttribute('data-zone'), v = k === 'W' ? [0, 0, d.w, d.h] : d.views[k]; if (!v) return;
+        var svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'av-cont-map'); svg.setAttribute('viewBox', v.join(' ')); svg.setAttribute('aria-hidden', 'true');
+        d.shapes.forEach(function (sh) { if (k !== 'W' && sh.k !== k) return; var p = document.createElementNS(NS, 'path'); p.setAttribute('d', sh.d); svg.appendChild(p); });
+        b.insertBefore(svg, b.firstChild);
+      });
+    }).catch(function () {});
   }
 
   // ---- cont de jucător ----
@@ -3041,7 +3094,7 @@
   $('acct-back').addEventListener('click', function () { show('home'); });
 
   function show(which) {
-    if (which !== 'play') stopTimer();
+    if (which !== 'play') { stopTimer(); if (window.HartopiaAV && HartopiaAV.focus) HartopiaAV.focus(false); }
     var prev = null;
     ['home', 'play', 'end', 'boards', 'cont', 'duel', 'col', 'acct'].forEach(function (id) { if (!$(id).hidden) prev = id; });
     if (prev === 'home' && which !== 'home') homeScrollY = window.pageYOffset || 0;
@@ -3066,20 +3119,35 @@
 
 
   // ---------- pagina principală 2.0 ----------
-  var HOME_FACTS = [
-    'Rusia se întinde pe 11 fusuri orare, de la Marea Baltică până în Pacific.',
-    'Bolivia are două capitale: Sucre, capitala constituțională, și La Paz, sediul guvernului.',
-    'Africa de Sud are trei capitale: Pretoria, Cape Town și Bloemfontein.',
-    'Lesotho e înconjurată în întregime de teritoriul Africii de Sud.',
-    'Dunărea trece prin zece țări, mai multe decât orice alt râu din lume.',
-    'Kazahstanul este cea mai mare țară din lume fără ieșire la mare.',
-    'Steagul Nepalului este singurul steag național care nu e dreptunghiular.',
-    'Chile are peste 4.000 de km lungime, dar e foarte îngustă.',
-    'Brazilia are frontieră cu toate țările din America de Sud, cu excepția Chile și Ecuadorului: 9 țări, plus Guyana Franceză, care este teritoriu al Franței.',
-    'Canada are cea mai lungă linie de coastă din lume.',
-    'Marea Moartă e cel mai jos loc de pe uscat, la aproximativ 430 m sub nivelul mării.',
-    'Vârful Moldoveanu, din Munții Făgăraș, are 2.544 m și este cel mai înalt vârf din România.',
-    'Delta Dunării este înscrisă în patrimoniul UNESCO.'
+  // Descoperă ceva nou: fiecare intrare are tipul, locul (lat, lon), țara (cod ISO, dacă e una singură) și sursa.
+  var DISCOVER = [
+    { t: 'Curiozitate', h: 'Unsprezece fusuri orare', x: 'Rusia se întinde pe 11 fusuri orare, de la Marea Baltică până în Oceanul Pacific: când la Kaliningrad e dimineață, în Kamceatka e deja seară.', ll: [61.5, 105], c: 'RUS', s: 'timeanddate.com, „Time Zones in Russia”' },
+    { t: 'Curiozitate', h: 'O țară, două capitale', x: 'Bolivia are două capitale: Sucre, capitala constituțională, unde se află Curtea Supremă, și La Paz, sediul guvernului și al parlamentului.', ll: [-19.04, -65.26], c: 'BOL', s: 'CIA World Factbook, Bolivia' },
+    { t: 'Curiozitate', h: 'Trei capitale pentru o singură țară', x: 'Africa de Sud își împarte puterile între trei orașe: Pretoria (guvernul), Cape Town (parlamentul) și Bloemfontein (justiția).', ll: [-25.75, 28.19], c: 'ZAF', s: 'CIA World Factbook, South Africa' },
+    { t: 'Loc', h: 'Țara din interiorul altei țări', x: 'Lesotho e înconjurată în întregime de Africa de Sud. Tot teritoriul ei e la peste 1.000 m altitudine, așa că e numită „regatul din cer”.', ll: [-29.6, 28.23], c: 'LSO', s: 'CIA World Factbook, Lesotho' },
+    { t: 'Fenomen natural', h: 'Fluviul celor zece țări', x: 'Dunărea trece prin zece țări, mai multe decât orice alt fluviu: Germania, Austria, Slovacia, Ungaria, Croația, Serbia, România, Bulgaria, Republica Moldova și Ucraina.', ll: [45.2, 29.6], c: 'ROU', s: 'Comisia Internațională pentru Protecția Fluviului Dunărea (ICPDR)' },
+    { t: 'Curiozitate', h: 'Cea mai mare țară fără mare', x: 'Kazahstanul este cea mai mare țară din lume fără ieșire la oceanul planetar. Marea Caspică, la care are țărm, e de fapt un lac închis.', ll: [48, 67], c: 'KAZ', s: 'CIA World Factbook, Kazakhstan' },
+    { t: 'Curiozitate', h: 'Singurul steag care nu e dreptunghi', x: 'Steagul Nepalului e format din două triunghiuri suprapuse. Este singurul steag național care nu are formă dreptunghiulară.', ll: [28.39, 84.12], c: 'NPL', s: 'Constituția Nepalului (2015), anexa 1' },
+    { t: 'Loc', h: 'Țara cea mai lungă și îngustă', x: 'Chile are peste 4.000 de km de la nord la sud, dar în medie doar aproximativ 175 km lățime, între Anzi și Oceanul Pacific.', ll: [-30, -71], c: 'CHL', s: 'CIA World Factbook, Chile' },
+    { t: 'Curiozitate', h: 'Cea mai lungă linie de coastă', x: 'Canada are cea mai lungă linie de coastă din lume, de peste 200.000 km, mai ales din cauza miilor de insule din Arctica.', ll: [62, -95], c: 'CAN', s: 'CIA World Factbook, Canada (coastline)' },
+    { t: 'Fenomen natural', h: 'Cel mai jos loc de pe uscat', x: 'Țărmul Mării Moarte se află la aproximativ 430 m sub nivelul mării. Apa e atât de sărată încât omul plutește fără efort.', ll: [31.5, 35.5], c: 'JOR', s: 'CIA World Factbook, Jordan (lowest point)' },
+    { t: 'Loc', h: 'Acoperișul României', x: 'Vârful Moldoveanu, din Munții Făgăraș, are 2.544 m și este cel mai înalt vârf din România.', ll: [45.6, 24.74], c: 'ROU', s: 'Institutul Național de Statistică, Anuarul statistic' },
+    { t: 'Loc', h: 'Delta Dunării', x: 'Delta Dunării, unde fluviul se varsă în Marea Neagră, a fost înscrisă în 1991 în patrimoniul mondial UNESCO. E una dintre cele mai mari zone umede din Europa.', ll: [45.1, 29.3], c: 'ROU', s: 'UNESCO World Heritage List, nr. 588' },
+    { t: 'Fenomen natural', h: 'Cel mai adânc lac', x: 'Lacul Baikal, din Siberia, are o adâncime de aproximativ 1.640 m: este cel mai adânc lac de pe Pământ și unul dintre cele mai vechi.', ll: [53.5, 108.2], c: 'RUS', s: 'UNESCO World Heritage List, nr. 754' },
+    { t: 'Fenomen natural', h: 'Cel mai adânc punct al oceanelor', x: 'În Groapa Marianelor, din Oceanul Pacific, adâncul Challenger coboară la aproape 11 km sub nivelul mării.', ll: [11.35, 142.2], c: null, s: 'NOAA, Ocean Exploration' },
+    { t: 'Loc', h: 'Cel mai înalt vârf', x: 'Everestul, la granița dintre Nepal și China, are 8.848,86 m, după măsurătoarea comună a celor două țări din 2020.', ll: [27.99, 86.93], c: 'NPL', s: 'Anunțul comun Nepal–China, decembrie 2020' },
+    { t: 'Fenomen natural', h: 'Cel mai mare deșert cald', x: 'Sahara acoperă aproximativ 9 milioane de km², cam cât Statele Unite, și se întinde peste o mare parte din nordul Africii.', ll: [23, 12], c: null, s: 'Encyclopaedia Britannica, „Sahara”' },
+    { t: 'Fenomen natural', h: 'Fluviul cu cea mai multă apă', x: 'Amazonul duce spre ocean mai multă apă decât oricare alt fluviu: în medie peste 200.000 m³ pe secundă.', ll: [-3.4, -60], c: 'BRA', s: 'Encyclopaedia Britannica, „Amazon River”' },
+    { t: 'Loc', h: 'Cea mai mică țară', x: 'Vaticanul are mai puțin de jumătate de kilometru pătrat. E cel mai mic stat independent din lume, înconjurat în întregime de orașul Roma.', ll: [41.9, 12.45], c: 'VAT', s: 'CIA World Factbook, Holy See' },
+    { t: 'Fenomen natural', h: 'O insulă care se desparte', x: 'Islanda stă pe Dorsala Medio-Atlantică: plăcile tectonice nord-americană și eurasiatică se depărtează aici cu aproximativ 2 cm pe an, vizibil la Þingvellir.', ll: [64.26, -21.12], c: 'ISL', s: 'Parcul Național Þingvellir; UNESCO, nr. 1152' },
+    { t: 'Fenomen natural', h: 'Soarele de la miezul nopții', x: 'La nord de Cercul Polar de Nord, la 66°34′N, Soarele nu apune deloc cel puțin o zi pe an. La Tromsø, în Norvegia, rămâne pe cer din mai până în iulie.', ll: [69.65, 18.96], c: 'NOR', s: 'Institutul Meteorologic Norvegian' },
+    { t: 'Istorie', h: 'Același domn în două țări', x: 'În ianuarie 1859, Alexandru Ioan Cuza a fost ales domn în Moldova (5 ianuarie, la Iași) și în Țara Românească (24 ianuarie, la București). Așa a început unirea celor două principate.', ll: [47.16, 27.59], c: 'ROU', s: 'Academia Română, Istoria românilor, vol. VII' },
+    { t: 'Istorie', h: 'Marea Unire', x: 'La 1 decembrie 1918, Adunarea de la Alba Iulia a votat unirea Transilvaniei cu România. Ziua este astăzi Ziua Națională a României.', ll: [46.07, 23.58], c: 'ROU', s: 'Legea nr. 10/1990 privind Ziua Națională' },
+    { t: 'Istorie', h: 'Drumul scurtat spre India', x: 'Canalul Suez, deschis în 1869, leagă Marea Mediterană de Marea Roșie. Corăbiile dintre Europa și Asia nu mai trebuie să ocolească Africa.', ll: [30.6, 32.33], c: 'EGY', s: 'Suez Canal Authority' },
+    { t: 'Istorie', h: 'Între două oceane', x: 'Canalul Panama, deschis în 1914, unește Oceanul Atlantic cu Pacificul prin ecluze care ridică navele la aproximativ 26 m deasupra mării.', ll: [9.08, -79.68], c: 'PAN', s: 'Autoritatea Canalului Panama' },
+    { t: 'Hartă și coordonate', h: 'Unde începe longitudinea', x: 'Meridianul 0° trece prin Observatorul Regal din Greenwich, la Londra. A fost ales ca meridian de referință la conferința de la Washington din 1884.', ll: [51.48, 0], c: 'GBR', s: 'Royal Museums Greenwich' },
+    { t: 'Hartă și coordonate', h: 'O țară mare, o singură oră', x: 'China se întinde pe aproape cinci fusuri orare, dar folosește oficial una singură, ora Beijingului (UTC+8).', ll: [35, 103], c: 'CHN', s: 'timeanddate.com, „Time Zones in China”' },
+    { t: 'Fenomen natural', h: 'Lacul născut dintr-o alunecare', x: 'Lacul Roșu, din Munții Hășmaș, s-a format în 1837, când o alunecare de teren a barat valea Bicazului. Trunchiurile pădurii înecate se văd și azi din apă.', ll: [46.79, 25.79], c: 'ROU', s: 'Parcul Național Cheile Bicazului-Hășmaș' }
   ];
   var HOME_CATS = { zilnic: 'lume', duel: 'multi', colectie: 'lume', drum: 'harta lume', capitale: 'lume', judete: 'ro', compara: 'lume', continente: 'lume', viata: 'lume', steaguri: 'lume', vecini: 'lume', romania: 'ro', harta: 'harta lume', 'harta-judete': 'ro harta', munti: 'ro harta' };
   var HOME_FILTERS = [['all', 'Toate'], ['lume', 'Lumea'], ['ro', 'România'], ['harta', 'Pe hartă'], ['multi', 'Cu prietenii']];
@@ -3112,28 +3180,120 @@
       f.appendChild(b);
     });
   }
-  function homeQuiz() {
-    var pool = COUNTRIES.filter(function (c) { return c.k === 'E' && c.c; });
-    var q = pool[Math.floor(Math.random() * pool.length)];
-    var opts = shuffle([q].concat(shuffle(pool.filter(function (c) { return c !== q; })).slice(0, 3)));
-    hqAns = false; $('hq-fb').textContent = '';
-    $('hq-q').textContent = 'Care este capitala țării ' + q.n + '?';
-    var box = $('hq-opts'); box.textContent = '';
-    opts.forEach(function (o) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = o.c;
+  var HQ = null;
+  function hqBuild() {
+    var caps = shuffle(COUNTRIES.filter(function (c) { return c.k === 'E' && c.c; })).slice(0, 3);
+    var flags = shuffle(COUNTRIES.filter(function (c) { return c.p >= 8 && caps.indexOf(c) === -1; })).slice(0, 2);
+    var qs = [caps[0], flags[0], caps[1], flags[1], caps[2]].map(function (q, i) {
+      var flag = i % 2 === 1, pool = flag ? COUNTRIES.filter(function (c) { return c.k === q.k; }) : COUNTRIES.filter(function (c) { return c.k === 'E' && c.c; });
+      return { q: q, flag: flag, opts: shuffle([q].concat(shuffle(pool.filter(function (c) { return c !== q; })).slice(0, 3))) };
+    });
+    return { qs: qs, i: 0, score: 0, res: [] };
+  }
+  function hqProg() {
+    var ol = $('hq-prog'); ol.textContent = '';
+    HQ.qs.forEach(function (x, i) {
+      var li = document.createElement('li');
+      li.className = HQ.res[i] === true ? 'ok' : HQ.res[i] === false ? 'bad' : i === HQ.i ? 'now' : '';
+      li.setAttribute('aria-label', 'Întrebarea ' + (i + 1) + (HQ.res[i] === true ? ': corect' : HQ.res[i] === false ? ': greșit' : i === HQ.i ? ': acum' : ''));
+      ol.appendChild(li);
+    });
+    $('hq-score').textContent = HQ.score + '/' + HQ.qs.length;
+  }
+  function hqShow() {
+    var x = HQ.qs[HQ.i], q = x.q, box = $('hq-opts'), st = $('hq-stage');
+    hqAns = false; $('hq-fb').textContent = ''; $('hq-fb').className = 'hq-fb';
+    $('hq-end').hidden = true; st.hidden = false;
+    var f = $('hq-flag');
+    if (x.flag) { f.src = 'steaguri/' + q.cca.toLowerCase() + '.svg'; f.alt = 'Steagul de ghicit'; f.hidden = false; }
+    else { f.hidden = true; f.removeAttribute('src'); }
+    $('hq-q').textContent = x.flag ? 'Al cui este acest steag?' : 'Care este capitala țării ' + q.n + '?';
+    box.textContent = '';
+    x.opts.forEach(function (o) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = x.flag ? o.n : o.c;
       b.addEventListener('click', function () {
         if (hqAns) return; hqAns = true;
-        Array.prototype.forEach.call(box.children, function (x) { x.disabled = true; if (x.textContent === q.c) x.classList.add('ok'); });
-        if (o === q) { b.classList.add('ok'); $('hq-fb').textContent = 'Corect! ' + q.c + ' este capitala țării ' + q.n + '.'; }
-        else { b.classList.add('bad'); $('hq-fb').textContent = 'Nu chiar. Capitala țării ' + q.n + ' este ' + q.c + '.'; }
-        try { sfx(o === q ? 'ok' : 'bad'); } catch (e) {}
+        var right = o === q, want = x.flag ? q.n : q.c;
+        Array.prototype.forEach.call(box.children, function (y) { y.disabled = true; if (y.textContent === want) y.classList.add('ok'); });
+        if (!right) b.classList.add('bad');
+        HQ.res[HQ.i] = right; if (right) HQ.score++;
+        $('hq-fb').className = 'hq-fb ' + (right ? 'is-ok' : 'is-bad');
+        $('hq-fb').textContent = x.flag
+          ? (right ? 'Corect! Este steagul țării ' + q.n + '.' : 'Nu chiar. Este steagul țării ' + q.n + '.')
+          : (right ? 'Corect! ' + q.c + ' este capitala țării ' + q.n + '.' : 'Nu chiar. Capitala țării ' + q.n + ' este ' + q.c + '.');
+        $('hq-next').textContent = HQ.i === HQ.qs.length - 1 ? 'Vezi rezultatul' : 'Următoarea →';
+        hqProg();
+        try { sfx(right ? 'ok' : 'bad'); } catch (e) {}
       });
       box.appendChild(b);
     });
+    $('hq-next').textContent = 'Sari peste';
+    $('hq-next').hidden = false;
+    hqProg();
+    st.classList.remove('hq-in'); void st.offsetWidth; st.classList.add('hq-in');
   }
+  function hqEnd() {
+    $('hq-stage').hidden = true; $('hq-next').hidden = true; $('hq-fb').textContent = '';
+    var n = HQ.score, t = HQ.qs.length;
+    $('hq-end-n').textContent = n + '/' + t;
+    $('hq-end-m').textContent = n === t ? 'Expediție perfectă! Ești gata de o rundă întreagă.' : n >= 3 ? 'Bună expediție. O rundă întreagă are 10 întrebări și harta mereu în față.' : 'Fiecare greșeală e o țară nouă pe hartă. Încearcă o rundă întreagă.';
+    $('hq-end').hidden = false; hqProg();
+  }
+  function hqNext() {
+    if (!HQ) return homeQuiz();
+    if (!hqAns) HQ.res[HQ.i] = false;   // „Sari peste” = greșit, ca în joc
+    if (HQ.i >= HQ.qs.length - 1) return hqEnd();
+    HQ.i++; hqShow();
+  }
+  function homeQuiz() { HQ = hqBuild(); hqShow(); }
   function homeFact(step) {
-    factIdx = step ? (factIdx + 1) % HOME_FACTS.length : Math.floor(Math.random() * HOME_FACTS.length);
-    $('hf-text').textContent = HOME_FACTS[factIdx];
+    if (step || factIdx < 0) {
+      var day = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
+      factIdx = step ? (factIdx + 1) % DISCOVER.length : day % DISCOVER.length;
+    }
+    var x = DISCOVER[factIdx], G = window.HartopiaGeo;
+    $('dis-tip').textContent = x.t;
+    $('dis-coord').textContent = G ? G.fmt(x.ll[0], x.ll[1]) : '';
+    $('dis-t').textContent = x.h;
+    $('hf-text').textContent = x.x;
+    $('dis-src').textContent = 'Sursa: ' + x.s;
+    $('dis-n').textContent = (factIdx + 1) + ' din ' + DISCOVER.length;
+    var go = $('dis-go'); go.hidden = !(x.c && BYC[x.c]);
+    if (x.c && BYC[x.c]) go.textContent = 'Vezi ' + BYC[x.c].n + ' pe hartă';
+    disDraw();
+  }
+  // mini-harta „Descoperă”: aceeași hartă a lumii, mărită în jurul locului, cu un reper
+  var disSvg = null, disInit = false;
+  function disDraw() {
+    if (!disSvg || !window.HartopiaGeo) return;
+    var x = DISCOVER[factIdx], p = HartopiaGeo.proj.lume.fwd(x.ll[0], x.ll[1]), w = 260, h = 160;
+    var vx = Math.max(0, Math.min(1000 - w, p[0] - w / 2)), vy = Math.max(0, Math.min(520 - h, p[1] - h / 2));
+    disSvg.setAttribute('viewBox', [vx, vy, w, h].map(function (n) { return n.toFixed(1); }).join(' '));
+    var pin = disSvg.querySelector('.dis-pin'); pin.setAttribute('transform', 'translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ')');
+    Array.prototype.forEach.call(disSvg.querySelectorAll('.wm-p'), function (e) { e.classList.toggle('sel', e.getAttribute('data-c') === x.c); });
+    pin.classList.remove('drop'); void pin.getBoundingClientRect(); pin.classList.add('drop');
+  }
+  function disStart() {
+    if (disInit) return; disInit = true;
+    loadMap('lume').then(function (d) {
+      var NS = 'http://www.w3.org/2000/svg', box = $('dis-map'); box.textContent = '';
+      disSvg = document.createElementNS(NS, 'svg'); disSvg.setAttribute('class', 'wm-svg dis-svg'); disSvg.setAttribute('data-proj', 'lume');
+      disSvg.setAttribute('preserveAspectRatio', 'xMidYMid slice'); disSvg.setAttribute('role', 'img'); disSvg.setAttribute('aria-label', 'Locul descoperirii pe harta lumii');
+      var g = document.createElementNS(NS, 'path'), gd = '';
+      for (var lo = -180; lo <= 180; lo += 10) { for (var la = -80; la <= 80; la += 4) { var q = HartopiaGeo.proj.lume.fwd(la, lo); gd += (la === -80 ? 'M' : 'L') + q[0].toFixed(1) + ',' + q[1].toFixed(1); } }
+      for (la = -80; la <= 80; la += 10) { q = HartopiaGeo.proj.lume.fwd(la, -180); var q2 = HartopiaGeo.proj.lume.fwd(la, 180); gd += 'M' + q[0].toFixed(1) + ',' + q[1].toFixed(1) + 'L' + q2[0].toFixed(1) + ',' + q2[1].toFixed(1); }
+      g.setAttribute('d', gd); g.setAttribute('class', 'dis-grat'); disSvg.appendChild(g);
+      d.shapes.forEach(function (sh) { var p = document.createElementNS(NS, 'path'); p.setAttribute('d', sh.d); p.setAttribute('data-c', sh.c || ''); p.setAttribute('class', 'wm-p'); disSvg.appendChild(p); });
+      var pin = document.createElementNS(NS, 'g'); pin.setAttribute('class', 'dis-pin');
+      pin.innerHTML = '<circle class="dis-ring" r="7"/><circle class="dis-dot" r="2.6"/>';
+      disSvg.appendChild(pin); box.appendChild(disSvg);
+      disDraw();
+    }).catch(function () { $('dis-map').textContent = 'Harta nu a putut fi încărcată.'; });
+  }
+  function disWatch() {
+    var el = $('descopera'); if (!el) return;
+    if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); disStart(); } }, { rootMargin: '300px' }); io.observe(el); }
+    else disStart();
   }
   function homeStats() {
     var row = $('stats-row'); row.textContent = '';
@@ -3151,7 +3311,9 @@
     $('hm-status').textContent = d.status === 'done' ? 'Scorul tău de azi: ' + Number(d.total || 0).toLocaleString('ro-RO') + ' de puncte' : d.status === 'started' ? 'Ai început deja încercarea de azi.' : 'Încă nejucată azi.';
     if (!homeExtrasInit) {
       homeExtrasInit = true;
-      $('hq-next').addEventListener('click', homeQuiz);
+      $('hq-next').addEventListener('click', hqNext);
+      $('hq-again').addEventListener('click', homeQuiz);
+      $('dis-go').addEventListener('click', function () { var x = DISCOVER[factIdx]; if (x.c) showCountry(x.c); });
       $('hf-next').addEventListener('click', function () { homeFact(true); });
       $('hm-go').addEventListener('click', startDaily);
       $('hero-start').addEventListener('click', function () { openCont('capitale'); });
@@ -3170,7 +3332,7 @@
         }
       } catch (e) {}
     }
-    homeQuiz(); homeFact(false); wmWatch(); homeV3();
+    homeQuiz(); homeFact(false); wmWatch(); disWatch(); homeV3();
   }
 
   // ---------- prima pagină 3.0: navigare, recomandate, categorii, provocarea zilei ----------
@@ -3291,7 +3453,7 @@
     wmData = d; var NS = 'http://www.w3.org/2000/svg', known = knownList();
     var box = $('wm-map'); box.textContent = '';
     wmSvg = document.createElementNS(NS, 'svg'); wmSvg.setAttribute('viewBox', '0 0 ' + d.w + ' ' + d.h);
-    wmSvg.setAttribute('class', 'wm-svg'); wmSvg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    wmSvg.setAttribute('class', 'wm-svg'); wmSvg.setAttribute('data-proj', 'lume'); wmSvg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     d.shapes.forEach(function (sh) {
       var p = document.createElementNS(NS, 'path'); p.setAttribute('d', sh.d); p.setAttribute('data-c', sh.c);
       p.setAttribute('class', 'wm-p' + (known.indexOf(sh.c) !== -1 ? ' got' : ''));
@@ -3307,6 +3469,20 @@
       vw.appendChild(b);
     });
   }
+  function showCountry(cc) {
+    if (!BYC[cc]) return;
+    h3Go('exploreaza'); wmStart();
+    loadMap('lume').then(function (d) {
+      var sh = d.shapes.filter(function (s) { return s.c === cc; })[0];
+      wmGo((sh && d.views[sh.k]) || [0, 0, d.w, d.h]); wmShow(cc);
+    });
+  }
+  function playZone(game, k) {
+    if (game === 'harta') { if (!CONT[k]) return openCont('harta'); mapCont = k; store.set('hm-mapcont', k); return startGame('harta'); }
+    if (ZONED[game]) { if (k !== 'W' && !CONT[k]) return openCont(game); zone = k; store.set('hm-zone', k); return startGame(game); }
+    openGameById(game);
+  }
+  window.HartopiaHome = { play: playZone, showCountry: showCountry };
   function wmStart() {
     if (wmInit) return; wmInit = true;
     loadMap('lume').then(function (d) {
@@ -3957,9 +4133,17 @@
     if (q) { try { history.replaceState(null, '', location.pathname); } catch (e) {} duelOpen(q[1].toUpperCase()); }
     // legături directe din paginile /jocuri/…: /?joc=capitale deschide același ecran ca apăsarea cardului
     var j = /[?&]joc=([a-z-]+)/.exec(location.search);
+    var tq = /[?&]tara=([A-Z]{3})\b/.exec(location.search), cq = /[?&]cat=(lume|ro|harta|multi)\b/.exec(location.search);
+    if ((tq || cq) && !q && !j) {
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+      if (tq) showCountry(tq[1]); else h3Filter(cq[1]);
+    }
     if (j && !q) {
+      var zq = /[?&]zona=([WEAFNSO])\b/.exec(location.search);
       try { history.replaceState(null, '', location.pathname); } catch (e) {}
       if (j[1] === 'duel') duelOpen('');
+      else if (j[1] === 'colectie') openCol();
+      else if (zq && GAMES[j[1]] && (j[1] === 'harta' || ZONED[j[1]])) playZone(j[1], zq[1]);
       else if (j[1] === 'hidro') location.replace('/jocuri/hidrografia-europei/');   // jocul vechi, înlocuit de trei jocuri
       else if (GAMES[j[1]]) { if (j[1] === 'harta' || ZONED[j[1]]) openCont(j[1]); else startGame(j[1]); }
     }
