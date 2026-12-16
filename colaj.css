@@ -43,7 +43,7 @@
   --tape: #E6B13A;
   --grain-op: 0.5; --glow: rgba(255,255,255,.35);
 }
-@media (prefers-color-scheme: dark) {
+@media screen {
   :root:not([data-theme="light"]) {
     --sea: #17130F; --paper: #272017; --ink: #F1E4C8; --ink-soft: #B9A687;
     --rule: #4A3E2D; --rule-strong: #7D6B4F;
@@ -252,7 +252,7 @@ a.brand:hover .wm-a, a.brand:hover .wm-b { color: var(--ink); }
 .mp.right { fill: #8FAE5C; stroke: var(--ink); stroke-width: 1.6px; }
 .mp.wrong { fill: #C9573D; stroke: var(--ink); stroke-width: 1.6px; }
 .mlab { font-family: var(--f-head, 'Fraunces', serif); font-weight: 800; fill: var(--ink); stroke: var(--paper); stroke-width: .2em; paint-order: stroke; stroke-linejoin: round; letter-spacing: .01em; }
-@media (prefers-color-scheme: dark) {
+@media screen {
   :root:not([data-theme="light"]) { --land: #6B5B3F; --land-dim: #3A2F20; --water: #1C373B; }
   :root:not([data-theme="light"]) .mp { stroke: #B9A687; }
   :root:not([data-theme="light"]) .mp.on:hover { fill: color-mix(in srgb, var(--sun) 55%, var(--land)); }

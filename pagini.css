@@ -12,7 +12,7 @@
   --f-body: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
 }
-@media (prefers-color-scheme: dark) {
+@media screen {
   :root:not([data-theme="light"]) {
     --sea: #0A1B26; --paper: #11293A; --ink: #DCEAF0; --ink-soft: #8FA9B8;
     --rule: #14303F; --rule-strong: #2E5266; --accent: #F0589A; --accent-ink: #0A1B26;
