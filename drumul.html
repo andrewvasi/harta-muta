@@ -2,13 +2,14 @@
 <html lang="ro">
 <head>
 <meta charset="utf-8">
+<script>try{if(localStorage.getItem('h-tema')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drumul — Hartopia</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#1899D6">
+<meta name="theme-color" content="#17120F">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hartopia">
 <meta property="og:locale" content="ro_RO">
@@ -24,7 +25,7 @@
 <meta name="description" content="Treci de la o țară la alta doar prin vecini, pe cel mai scurt drum. Un joc de geografie în română.">
 <style>
 :root{--bg:#fff;--paper:#fff;--ink:#3C3C3C;--soft:#6F6F6F;--rule:#E5E5E5;--rule2:#CFCFCF;--water:#CFEFFF;--land:#fff;--stroke:#8AA0AB;--btn:#58CC02;--btnd:#46A302;--btni:#163300;--blue:#1CB0F6;--blued:#1899D6;--orange:#FF9600;--red:#FF4B4B;--sun:#FFC800;--vis:#B7F28A;--cur:#58CC02;--nb:#FFF0A8;--start:#9DDCFF;--goal:#FFC98A}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#131F24;--paper:#1F2C34;--ink:#EAF2F5;--soft:#9FB3BD;--rule:#37464F;--rule2:#4D606B;--water:#16384D;--land:#3E5560;--stroke:#6C8896;--btn:#78D820;--btnd:#58A700;--btni:#0F1A1F;--vis:#3F7A1C;--cur:#78D820;--nb:#7A6A1E;--start:#2A6C8E;--goal:#8E5A1F}}
+@media screen{:root:not([data-theme=light]){--bg:#131F24;--paper:#1F2C34;--ink:#EAF2F5;--soft:#9FB3BD;--rule:#37464F;--rule2:#4D606B;--water:#16384D;--land:#3E5560;--stroke:#6C8896;--btn:#78D820;--btnd:#58A700;--btni:#0F1A1F;--vis:#3F7A1C;--cur:#78D820;--nb:#7A6A1E;--start:#2A6C8E;--goal:#8E5A1F}}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:radial-gradient(900px 420px at 92% -8%,rgba(28,176,246,.16),transparent 70%),radial-gradient(800px 380px at -6% 6%,rgba(88,204,2,.14),transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:700 16px/1.45 Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:900px;margin:auto;padding:12px 14px 40px;display:grid;gap:12px}
@@ -99,14 +100,15 @@ h1,h2,p{margin:0}h1{font:900 clamp(1.7rem,6vw,2.4rem)/1.1 var(--f-body)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="colaj.css?v=1796481927">
+<link rel="stylesheet" href="colaj.css?v=20261216">
+<link rel="stylesheet" href="/atlas-viu.css?v=20261216">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3270533371549072"
      crossorigin="anonymous"></script>
 <style>.info{display:grid;gap:12px;margin-top:8px;padding:22px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);font:500 1rem/1.55 var(--f-body)}.info h2{margin:6px 0 0;font:800 1.35rem/1.15 var(--f-display)}.info h3{margin:4px 0 0;font:800 1.05rem var(--f-display)}.info p,.info ul,.info ol{margin:0}.info ul,.info ol{padding-left:1.2rem;display:grid;gap:5px}.info a{color:var(--accent);font-weight:700}@media print{.info{display:none!important}}</style>
 </head>
 <body>
 <main class="wrap">
-  <div class="top"><a class="back" id="back" href="./">← Hartopia</a><div class="logo">Drumul</div><button class="chip" id="snd" aria-pressed="true">Sunet: pornit</button></div>
+  <div class="top"><a class="back" id="back" href="./">← Hartopia</a><div class="logo">Drumul</div><button class="av-focus-btn" type="button" data-av-focus aria-pressed="false" title="Mod concentrare (Esc pentru ieșire)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Concentrare</span></button><button class="av-search icon-only" type="button" data-av-search aria-label="Caută în Hartopia (Ctrl+K)" title="Caută (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button><button class="chip" id="snd" aria-pressed="true">Sunet: pornit</button></div>
 
   <section id="home" class="home">
     <div class="hcopy">
@@ -267,5 +269,6 @@ const k=w/(r.width||600),d='M'+pts.map(p=>p.join(',')).join(' L');
 el('path',{d,class:'route',style:'stroke-width:3.5px'},pv);const dot=el('g',{},pv);el('circle',{r:16*k,fill:'none',stroke:'#1CB0F6','stroke-width':3*k,opacity:.5},dot);el('circle',{r:9*k,class:'body',fill:'#1CB0F6',stroke:'#fff','stroke-width':3*k},dot);
 if(!REDUCED){const am=el('animateMotion',{path:d,dur:'10s',repeatCount:'indefinite',calcMode:'linear'},dot)}else dot.setAttribute('transform','translate('+pts[0].join(' ')+')')}catch(e){}})();
 </script>
+<script src="/atlas-viu.js?v=20261216" defer></script>
 </body>
 </html>
