@@ -11,7 +11,7 @@
     var self = this, old = this.map, oldStrat = this.strat, ents = (date.e || []).concat(date.dis || []);
     var strat = document.createElement('div'); strat.className = 'at-strat';
     this.host.appendChild(strat);
-    var m = new HidroHarta(strat, { base: { w: uscat.w, h: uscat.h, tari: ents }, layer: [], kind: 'area', cls: 'at', decor: { ape: [{ p0: uscat.p, p1: uscat.p }] } });
+    var m = new HidroHarta(strat, { proj: ctx.tip === 'ro' ? 'romania-istoric' : 'lume', base: { w: uscat.w, h: uscat.h, tari: ents }, layer: [], kind: 'area', cls: 'at', decor: { ape: [{ p0: uscat.p, p1: uscat.p }] } });
     m.svg.setAttribute('aria-label', ctx.eticheta || 'Harta politică');
     this.ents = {};
     ents.forEach(function (e) {

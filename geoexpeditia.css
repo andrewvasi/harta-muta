@@ -7,7 +7,7 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
   --kb: 0px;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --night: #13303F; --badge-ink: #1A120C; --r1: #B9A687; --r2: #8CC59A; --r3: #6BB0D6; --r4: #C79BC0; } }
+@media screen { :root:not([data-theme="light"]) { --night: #13303F; --badge-ink: #1A120C; --r1: #B9A687; --r2: #8CC59A; --r3: #6BB0D6; --r4: #C79BC0; } }
 :root[data-theme="dark"] { --night: #13303F; --badge-ink: #1A120C; --r1: #B9A687; --r2: #8CC59A; --r3: #6BB0D6; --r4: #C79BC0; }
 
 * { box-sizing: border-box; }

@@ -1,0 +1,200 @@
+/* Hartopia — „Atlasul viu”: sistemul de design comun.
+   Se încarcă ULTIMUL pe toate paginile (după colaj.css și CSS-ul propriu al paginii).
+   1. Jetoane: culori, tipografie, spațiu, colțuri, mișcare.  2. Tema implicită: atlasul de noapte.
+   3. Componente comune (butoane, etichete, câmpuri, mesaje, încărcare).  4. Ecranele de joc.
+   5. Componente noi: bara de sus a paginilor, căutarea (Ctrl+K), modul concentrare, cursorul geografic.
+   Tema „hârtie” rămâne disponibilă: <html data-theme="light">. */
+
+/* ---------- 1. jetoane ---------- */
+:root {
+  /* paleta atlasului */
+  --av-midnight: #17120F; --av-deep: #292016; --av-deep-2: #33281C; --av-cream: #F1E5C8; --av-beige: #C9B99A;
+  --av-coral: #E96F54; --av-coral-d: #B9503A; --av-terrain: #5D9C78; --av-ocean: #398CB3; --av-gold: #D1B77A;
+  --av-line: color-mix(in srgb, var(--ink) 22%, transparent);
+  --av-line-strong: color-mix(in srgb, var(--ink) 55%, transparent);
+  /* tipografie: serif expresiv pentru titluri, sans lizibil pentru text, etichete tehnice, cifre mari */
+  --av-fs-label: .72rem; --av-fs-sm: .9rem; --av-fs-base: 1rem; --av-fs-lg: 1.2rem;
+  --av-fs-h3: clamp(1.2rem, 1.05rem + .6vw, 1.45rem);
+  --av-fs-h2: clamp(1.7rem, 1.3rem + 1.6vw, 2.5rem);
+  --av-fs-h1: clamp(2.4rem, 1.6rem + 3.6vw, 4.6rem);
+  --av-fs-num: clamp(2.4rem, 1.8rem + 2.6vw, 4rem);
+  /* spațiu pe grilă de 8 px, colțuri, mișcare */
+  --av-s1: 4px; --av-s2: 8px; --av-s3: 12px; --av-s4: 16px; --av-s5: 24px; --av-s6: 32px; --av-s7: 48px; --av-s8: 72px;
+  --av-r-sm: 8px; --av-r: 12px; --av-r-lg: 18px; --av-r-xl: 24px;
+  --av-ease: cubic-bezier(.2, .7, .2, 1); --av-ease-out: cubic-bezier(.16, 1, .3, 1);
+  --av-t-fast: .14s; --av-t: .24s; --av-t-slow: .5s;
+  --av-shadow: 4px 4px 0 var(--ink);
+  --av-shadow-sm: 2px 2px 0 var(--ink);
+  --av-focus: 0 0 0 3px var(--sea), 0 0 0 6px var(--sun);
+}
+
+/* ---------- 2. tema implicită: atlasul de noapte (pe ecran; la tipar rămâne hârtia) ---------- */
+@media screen {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --sea: var(--av-midnight); --paper: var(--av-deep); --ink: var(--av-cream); --ink-soft: var(--av-beige);
+    --rule: #43372A; --rule-strong: #7D6B4F;
+    --accent: var(--av-coral); --accent-ink: var(--av-midnight);
+    --good: #7DBB93; --good-bg: #1D3226; --bad: #F08A7B; --bad-bg: #3B1E19;
+    --btn: var(--av-coral); --btn-d: var(--av-coral-d); --btn-ink: var(--av-midnight);
+    --blue: #6BB0D6; --sun: var(--av-gold); --tape: var(--av-gold);
+    --sheet-ok: #1D3226; --sheet-bad: #3B1E19;
+  }
+}
+
+/* ---------- 3. componente comune ---------- */
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+::selection { background: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--ink); }
+
+/* butoane: aceeași formă ca pe prima pagină (colț 12, umbră decalată, fără majuscule) */
+.btn, .avmenu .btn, .acct-body .btn { border-radius: var(--av-r); text-transform: none; letter-spacing: .01em; transition: transform var(--av-t-fast) var(--av-ease), box-shadow var(--av-t-fast) var(--av-ease), background-color var(--av-t-fast); }
+.btn:hover:not(:disabled), .avmenu .btn:hover, .acct-body .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.btn:focus-visible { outline: none; box-shadow: var(--av-focus); }
+.btn.ghost { background: var(--paper); color: var(--ink); }
+.chip { border-radius: 999px; }
+
+/* etichete tehnice și cifre mari */
+.av-label { font: 800 var(--av-fs-label)/1.2 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.av-num { font: 900 var(--av-fs-num)/1 var(--f-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.kicker { font: 800 var(--av-fs-label)/1.2 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); background: transparent; border: 1.5px solid color-mix(in srgb, var(--accent) 60%, transparent); border-radius: 999px; padding: .3rem .75rem; transform: none; }
+
+/* câmpuri și selectoare */
+input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { border-radius: var(--av-r-sm); }
+input:not([type=checkbox]):not([type=radio]):not([type=range]):focus-visible, select:focus-visible, textarea:focus-visible { outline: none; box-shadow: var(--av-focus); }
+
+/* mesaje */
+.toast { border-radius: var(--av-r); }
+
+/* încărcare: curbe de nivel care „respiră”, în loc de text simplu */
+.wm-load, .av-loading { position: relative; display: grid; place-items: center; min-height: 160px; color: var(--ink-soft); font: 800 var(--av-fs-label)/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; }
+.wm-load::before, .av-loading::before { content: ''; width: 64px; height: 64px; margin-bottom: 12px; border-radius: 50%; border: 2px solid var(--av-line-strong); box-shadow: 0 0 0 8px color-mix(in srgb, var(--ink) 8%, transparent), 0 0 0 16px color-mix(in srgb, var(--ink) 5%, transparent); animation: av-breathe 1.6s var(--av-ease) infinite; }
+@keyframes av-breathe { 50% { transform: scale(.86); opacity: .6; } }
+
+/* ---------- 4. ecranele de joc (index.html: #play, #cont, #end) ---------- */
+.tile, .opt { border-radius: var(--av-r); }
+.opt { transition: transform var(--av-t-fast) var(--av-ease), box-shadow var(--av-t-fast) var(--av-ease), background-color var(--av-t-fast), opacity var(--av-t); }
+.opt.right { animation: av-pop .42s var(--av-ease-out); }
+.opt.wrong { animation: av-shake .38s var(--av-ease); }
+@keyframes av-pop { 40% { transform: scale(1.04); } }
+@keyframes av-shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+.tick { border-radius: 999px; height: 8px; border-color: var(--av-line-strong); transition: background-color var(--av-t); }
+.tick.now { background: var(--accent); border-color: var(--accent); }
+.tick.good { background: var(--good); border-color: var(--good); }
+.tick.bad { background: var(--bad); border-color: var(--bad); }
+.stats b { font-variant-numeric: tabular-nums; }
+.mapbox { border-radius: var(--av-r-lg); overflow: hidden; }
+.mbtn { border-radius: var(--av-r-sm); }
+.feedback { border-radius: var(--av-r-lg) var(--av-r-lg) 0 0; }
+.score { text-shadow: 4px 4px 0 color-mix(in srgb, var(--accent) 55%, transparent); font-variant-numeric: tabular-nums; }
+#cont-tiles .tile { overflow: hidden; }
+.av-cont-map { display: block; width: 100%; height: 86px; margin: -4px 0 10px; }
+.av-cont-map path { fill: color-mix(in srgb, var(--ink) 30%, transparent); stroke: none; transition: fill var(--av-t); }
+.tile:hover .av-cont-map path, .tile:focus-visible .av-cont-map path { fill: var(--accent); }
+.play-tools { display: flex; gap: 8px; align-items: center; }
+
+/* ---------- 5a. bara de sus a paginilor secundare (aceeași familie cu prima pagină) ---------- */
+.av-bar { position: relative; z-index: 5; display: flex; align-items: center; gap: 16px; max-width: 1240px; margin: 0 auto 20px; padding: 10px 12px 10px 18px; border: 2px solid var(--ink); border-radius: var(--av-r-lg); background: var(--paper); box-shadow: var(--av-shadow); }
+.av-brand { display: inline-flex; align-items: center; text-decoration: none; font: 900 1.5rem/1 var(--f-display); letter-spacing: -.03em; color: var(--ink); view-transition-name: av-brand; }
+.av-brand .a { color: var(--blue); } .av-brand .b { color: var(--accent); }
+.av-brand svg { width: 1.05em; height: 1.05em; margin: 0 .02em; transform: translateY(.06em); }
+.av-nav { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
+.av-nav a { padding: 8px 10px; border-radius: var(--av-r-sm); color: var(--ink); font: 800 .9rem/1 var(--f-body); text-decoration: none; }
+.av-nav a:hover, .av-nav a[aria-current] { background: color-mix(in srgb, var(--ink) 10%, transparent); }
+.av-search { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 999px; background: var(--sea); color: var(--ink); font: 800 .88rem/1 var(--f-body); cursor: pointer; }
+.av-search svg { width: 18px; height: 18px; }
+.av-search kbd { font: 800 .7rem/1 var(--f-body); padding: 3px 6px; border: 1px solid var(--av-line-strong); border-radius: 6px; color: var(--ink-soft); }
+.av-search:hover { background: color-mix(in srgb, var(--accent) 18%, var(--sea)); }
+.av-search.icon-only { width: 44px; padding: 0; justify-content: center; }
+@media (max-width: 760px) {
+  .av-bar { padding: 8px 8px 8px 14px; gap: 8px; }
+  .av-nav { display: none; }
+  .av-search { margin-left: auto; }
+  .av-search span, .av-search kbd { display: none; }
+  .av-search { width: 44px; padding: 0; justify-content: center; }
+}
+@media (hover: none) { .av-search kbd { display: none; } }
+
+/* ---------- 5b. căutarea rapidă (Ctrl+K) ---------- */
+.av-cmd { width: min(640px, calc(100vw - 24px)); max-height: min(560px, calc(100dvh - 48px)); margin: 8vh auto auto; padding: 0; border: 2px solid var(--ink); border-radius: var(--av-r-lg); background: var(--paper); color: var(--ink); box-shadow: 8px 8px 0 color-mix(in srgb, var(--ink) 80%, transparent); overflow: hidden; }
+.av-cmd[open] { display: flex; flex-direction: column; animation: av-rise var(--av-t) var(--av-ease-out); }
+.av-cmd::backdrop { background: color-mix(in srgb, var(--av-midnight) 72%, transparent); backdrop-filter: blur(2px); }
+@keyframes av-rise { from { opacity: 0; transform: translateY(10px) scale(.985); } }
+.av-cmd-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1.5px solid var(--av-line); }
+.av-cmd-head svg { width: 20px; height: 20px; flex: none; color: var(--ink-soft); }
+.av-cmd-in { flex: 1; min-width: 0; border: 0 !important; background: transparent; color: var(--ink); font: 700 1.1rem/1.4 var(--f-body); padding: 8px 2px; box-shadow: none !important; }
+.av-cmd-in:focus { outline: none; }
+.av-cmd-x { border: 1.5px solid var(--av-line-strong); background: transparent; color: var(--ink-soft); border-radius: 6px; font: 800 .72rem/1 var(--f-body); padding: 5px 7px; cursor: pointer; }
+.av-cmd-list { list-style: none; margin: 0; padding: 6px; overflow-y: auto; overscroll-behavior: contain; }
+.av-cmd-grp { padding: 12px 10px 4px; }
+.av-cmd-item a { display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 12px; padding: 9px 10px; border-radius: var(--av-r); color: var(--ink); text-decoration: none; }
+.av-cmd-item[aria-selected="true"] a { background: color-mix(in srgb, var(--accent) 20%, var(--paper)); box-shadow: inset 3px 0 0 var(--accent); }
+.av-cmd-ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; border: 1.5px solid var(--av-line-strong); font: 900 .8rem/1 var(--f-display); color: var(--ink-soft); overflow: hidden; }
+.av-cmd-ic img { width: 100%; height: 100%; object-fit: cover; }
+.av-cmd-t { min-width: 0; }
+.av-cmd-t strong { display: block; font: 800 .98rem/1.25 var(--f-body); }
+.av-cmd-t small { display: block; color: var(--ink-soft); font: 600 .82rem/1.3 var(--f-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.av-cmd-t mark { background: none; color: var(--accent); }
+.av-cmd-k { color: var(--ink-soft); }
+.av-cmd-empty { padding: 28px 16px; text-align: center; color: var(--ink-soft); }
+.av-cmd-foot { display: flex; gap: 16px; flex-wrap: wrap; padding: 9px 14px; border-top: 1.5px solid var(--av-line); color: var(--ink-soft); font: 700 .76rem/1.2 var(--f-body); }
+.av-cmd-foot kbd { font: inherit; padding: 1px 5px; border: 1px solid var(--av-line-strong); border-radius: 4px; }
+@media (max-width: 600px) { .av-cmd { margin-top: 12px; max-height: calc(100dvh - 24px); } .av-cmd-foot { display: none; } }
+
+/* ---------- 5c. modul concentrare ---------- */
+.av-focus-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink); font: 800 .85rem/1 var(--f-body); cursor: pointer; }
+.av-focus-btn svg { width: 16px; height: 16px; }
+.av-focus-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+html.av-focus body::before, html.av-focus .topbar, html.av-focus .site-foot, html.av-focus .ad-slot, html.av-focus ins.adsbygoogle,
+html.av-focus .coach, html.av-focus .av-bar, html.av-focus .to-top, html.av-focus .hx-related, html.av-focus .hx-foot, html.av-focus footer { display: none !important; }
+html.av-focus { background-image: none !important; }
+html.av-focus #play { max-width: 1400px; margin-inline: auto; }
+html.av-focus #play .mapbox svg { max-height: calc(100dvh - 280px); }
+html.av-focus .wrap { padding-top: 8px; }
+
+/* ---------- 5d. cursorul geografic: coordonate, scară, nord ---------- */
+.av-hud { position: absolute; left: 10px; bottom: 10px; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 6px 10px; border: 1.5px solid var(--av-line-strong); border-radius: 999px; background: color-mix(in srgb, var(--sea) 84%, transparent); color: var(--ink); font: 800 .72rem/1 var(--f-body); letter-spacing: .06em; font-variant-numeric: tabular-nums; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity var(--av-t), transform var(--av-t) var(--av-ease); }
+.av-hud.on { opacity: 1; transform: none; }
+.av-hud-n { display: inline-grid; place-items: center; width: 18px; height: 18px; }
+.av-hud-n svg { width: 18px; height: 18px; }
+.av-hud-sc { display: inline-flex; flex-direction: column; gap: 3px; align-items: flex-start; color: var(--ink-soft); }
+.av-hud-sc i { display: block; height: 4px; border: 1.5px solid currentColor; border-top: 0; }
+@media (max-width: 600px) { .av-hud { left: 6px; bottom: 6px; padding: 5px 8px; gap: 8px; } }
+
+/* ---------- 5e. navigare fără rupturi între pagini ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; animation-timing-function: var(--av-ease); }
+.brand { view-transition-name: av-brand; }
+
+/* ---------- mișcare redusă ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  @view-transition { navigation: none; }
+}
+
+/* ---------- hărțile primei pagini („Atinge lumea”, „Descoperă”): aceleași culori ca harta din joc ---------- */
+.wm-p { fill: var(--land); stroke: var(--rule-strong); }
+.wm-p.got { fill: color-mix(in srgb, var(--sun) 70%, var(--land)); }
+.wm-p:hover { fill: color-mix(in srgb, var(--accent) 55%, var(--land)); }
+.wm-p.sel { fill: var(--accent); stroke: var(--ink); }
+
+/* ---------- uneltele comune în barele proprii (hidrografie, Atlasul Timpului, GeoExpediția, Drumul) ---------- */
+.av-tools { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; }
+.hx-top .av-tools, .at-top .av-tools { flex: none; }
+.at-pres-top .av-search, .g2-top .av-search, .top .av-search { margin-left: 8px; }
+.g2-top .av-focus-btn, .top .av-focus-btn { margin-left: auto; }
+@media (max-width: 600px) { .av-focus-btn span { display: none; } .av-focus-btn { width: 40px; padding: 0; justify-content: center; } }
+html.av-focus .hx-crumbs, html.av-focus .hx-others, html.av-focus .at-modes, html.av-focus .g2-logo, html.av-focus .top .logo { opacity: .4; }
+html.av-focus .hx-main, html.av-focus .at-main { max-width: none; }
+.av-tools > *, .g2-top .av-search, .g2-top .av-focus-btn, .top .av-search, .top .av-focus-btn { flex: none; }
+@media (max-width: 600px) { .g2-top .av-focus-btn, .top .av-focus-btn { display: none; } .top .av-search { margin-left: auto; } .wrap > .top { flex-wrap: wrap; row-gap: 8px; } }
+
+/* modul concentrare: când jocul e doar pe hartă (fără variante), harta ia toată lățimea */
+html.av-focus #play:has(> .opts:empty) > .mapbox, html.av-focus #play:has(> .opts:empty) > .q { grid-column: 1 / -1; }
+html.av-focus #play .mapbox svg { max-height: calc(100dvh - 250px); }
+
+/* alegerea zonei: aceeași familie cu cardurile primei pagini (fără bandă adezivă și rotiri) */
+#cont-tiles .tile, #cont-tiles .tile:nth-child(n) { transform: none; border-radius: var(--av-r-lg); padding: 16px 18px 14px; box-shadow: var(--av-shadow); transition: transform var(--av-t-fast) var(--av-ease), box-shadow var(--av-t-fast) var(--av-ease), border-color var(--av-t); }
+#cont-tiles .tile::before { display: none; }
+#cont-tiles .tile:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); border-color: var(--accent); }
+#cont-tiles .tile h2 { margin: 0; }
+#cont-tiles .tile .record { font: 800 var(--av-fs-label)/1.2 var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }

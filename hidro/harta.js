@@ -58,7 +58,7 @@
     this.mode = 'none'; this.multi = false;
     var W = opts.base.w, H = opts.base.h;
     this.full = [0, 0, W, H];
-    var svg = this.svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'hx-svg', role: 'img', 'aria-label': 'Harta Europei', preserveAspectRatio: 'xMidYMid meet' });
+    var svg = this.svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'hx-svg', role: 'img', 'aria-label': 'Harta Europei', preserveAspectRatio: 'xMidYMid meet', 'data-proj': opts.proj || 'europa' });
     el('rect', { x: -W, y: -H, width: W * 3, height: H * 3, class: 'hx-ocean' }, svg);
     this.paths = [];   // toate căile, ca să schimbăm nivelul de detaliu
     function addPath(parent, shp, close, cls) {

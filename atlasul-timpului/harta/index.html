@@ -2,6 +2,7 @@
 <html lang="ro">
 <head>
 <meta charset="utf-8">
+<script>try{if(localStorage.getItem('h-tema')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Atlasul Timpului: harta politică interactivă a lumii, din 3000 î.Hr. până azi | Hartopia</title>
 <meta name="description" content="Harta politică a lumii de-a lungul istoriei: alege un an, vezi imperiile și statele de atunci, compară două momente și urmărește evoluția spațiului românesc. Granițe din surse deschise, cu nivelul de precizie marcat.">
@@ -9,7 +10,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#0B1626">
+<meta name="theme-color" content="#17120F">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hartopia">
 <meta property="og:locale" content="ro_RO">
@@ -20,8 +21,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/karla-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/colaj.css?v=1796481927">
+<link rel="stylesheet" href="/colaj.css?v=20261216">
 <link rel="stylesheet" href="/atlas/atlas.css?v=20261215">
+<link rel="stylesheet" href="/atlas-viu.css?v=20261216">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Hartopia – Atlasul Timpului","url":"https://hartopia.ro/atlasul-timpului/harta/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"ro","isAccessibleForFree":true,"description":"Harta politică interactivă a lumii de-a lungul istoriei, cu axă temporală, comparații și evoluția spațiului românesc.","offers":{"@type":"Offer","price":"0","priceCurrency":"RON"}}</script>
 </head>
 <body class="at at-app">
@@ -33,6 +35,7 @@
     <button type="button" data-mod="romania" aria-pressed="false">Evoluția României</button>
     <button type="button" data-mod="quiz" aria-pressed="false">Quiz</button>
   </nav>
+  <div class="av-tools"><button class="av-focus-btn" type="button" data-av-focus aria-pressed="false" title="Mod concentrare (Esc pentru ieșire)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Concentrare</span></button><button class="av-search icon-only" type="button" data-av-search aria-label="Caută în Hartopia (Ctrl+K)" title="Caută (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button></div>
   <a class="at-home" href="/">Hartopia</a>
 </header>
 
@@ -85,11 +88,13 @@
   </div>
 </footer>
 
-<script src="/hidro/harta.js?v=20261215"></script>
+<script src="/hidro/harta.js?v=20261216"></script>
 <script src="/atlas/js/date.js?v=20261215"></script>
-<script src="/atlas/js/harta.js?v=20261215"></script>
+<script src="/atlas/js/harta.js?v=20261216"></script>
 <script src="/atlas/js/atlas.js?v=20261215"></script>
 <script src="/atlas/js/quiz.js?v=20261215"></script>
 <script src="/cont.js?v=20261204a"></script>
+<script src="/geo-proiectii.js?v=20261216" defer></script>
+<script src="/atlas-viu.js?v=20261216" defer></script>
 </body>
 </html>
